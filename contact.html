@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Abroad Assessment & Contact | Star Overseas</title>
+
+    <!-- Google Font: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Shared & Page Styles -->
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="sections/header.css">
+    <link rel="stylesheet" href="sections/footer.css">
+
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="style/contact.css">
+    <link rel="stylesheet" href="style/motion.css">
+</head>
+
+<body>
+
+        <!-- ================= HEADER START ================= -->
+    <header class="site-header">
+        <!-- Top Bar (Desktop) -->
+        <div class="top-bar">
+            <ul class="top-bar-links">
+                <li><a href="#">News &amp; Updates</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="lang-select">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>English</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <nav class="main-nav">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="asset/images/logo.png" alt="Star Overseas Education Consultants">
+                </a>
+            </div>
+
+            <!-- Backdrop Overlay for Mobile Menu -->
+            <div class="nav-overlay" id="navOverlay"></div>
+
+            <!-- Nav Menu Items -->
+            <ul class="nav-menu" id="navMenu">
+                <!-- Mobile Close Button -->
+                <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- 1. Courses (Direct Link) -->
+                <li class="nav-item">
+                    <a href="courses.html" class="nav-link">
+                        Courses
+                    </a>
+                </li>
+
+                <!-- 2. Universities (Direct Link) -->
+                <li class="nav-item">
+                    <a href="universities.html" class="nav-link">
+                        Universities
+                    </a>
+                </li>
+
+                <!-- 3. Destinations (Direct Link) -->
+                <li class="nav-item">
+                    <a href="destinations.html" class="nav-link">
+                        Destinations
+                    </a>
+                </li>
+
+                <!-- 4. Essential Guides (Direct Link) -->
+                <li class="nav-item">
+                    <a href="guides.html" class="nav-link">
+                        Essential Guides
+                    </a>
+                </li>
+
+                <!-- 5. Student Support (Dropdown) -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        Student Support <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="enquiry.html?service=visa">Visa Assistance</a></li>
+                        <li><a href="enquiry.html?service=loan">Education Loans</a></li>
+                        <li><a href="enquiry.html?service=accommodation">Accommodation</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="nav-actions">
+                <button class="header-search-btn search-trigger-btn" id="globalSearchTrigger" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="enquiry.html" class="cta-btn">Get Free Counselling</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <!-- ================= HEADER END ================= -->
+
+    <!-- MAIN ASSESSMENT FORM CONTENT -->
+    <main class="assessment-section">
+        <div class="assessment-container">
+
+            <!-- Top Progress / Header Bar -->
+            <div class="assessment-topbar">
+                <div class="brand-info">
+                    <span class="trust-badge"><i class="fa-solid fa-shield-halved"></i> Private & Secure</span>
+                    <span class="time-badge"><i class="fa-regular fa-clock"></i> Takes 3–5 mins</span>
+                </div>
+                <!-- Progress Bar Tracker -->
+                <div class="progress-box" id="progress-box" style="display: none;">
+                    <div class="progress-labels">
+                        <span id="step-indicator-text">Step 1 of 8</span>
+                        <span id="progress-percent">12%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Assessment Form Engine Container -->
+            <div class="assessment-card-wrapper" id="assessment-card-wrapper">
+
+                <!-- STEP 0: Welcome / Onboarding Screen -->
+                <div class="step-pane active" data-step="0">
+                    <div class="welcome-content">
+                        <div class="decor-hero-icon">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h1 class="welcome-title">Personalised Study Abroad Assessment</h1>
+                        <p class="welcome-subtitle">
+                            Not sure where to start? Tell us a bit about your goals and current profile so our senior
+                            counsellors can prepare a tailored roadmap for you.
+                        </p>
+                        <div class="trust-bullets">
+                            <div class="trust-item"><i class="fa-solid fa-check"></i> No fixed choices required — "Not
+                                sure" is valid!</div>
+                            <div class="trust-item"><i class="fa-solid fa-check"></i> 100% Free guidance session
+                                included</div>
+                            <div class="trust-item"><i class="fa-solid fa-check"></i> Instant Counsellor Matching</div>
+                        </div>
+                        <button class="btn-primary-start" onclick="nextStep(1)">
+                            Start Assessment <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 1: Persona Identification -->
+                <div class="step-pane" data-step="1">
+                    <h2 class="step-heading">Who is this enquiry for?</h2>
+                    <p class="step-subheading">We will tailor the questions based on your response.</p>
+
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="persona" value="student" onclick="setPersona('student')">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                                <div class="card-text">
+                                    <strong>I am the Student</strong>
+                                    <span>Planning my own study abroad journey</span>
+                                </div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="persona" value="parent" onclick="setPersona('parent')">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-users-between-lines"></i></div>
+                                <div class="card-text">
+                                    <strong>I am a Parent / Guardian</strong>
+                                    <span>Enquiring for my son, daughter, or ward</span>
+                                </div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="persona" value="other" onclick="setPersona('other')">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-handshake"></i></div>
+                                <div class="card-text">
+                                    <strong>On behalf of someone else</strong>
+                                    <span>Friend, relative, or student referral</span>
+                                </div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Personal Information -->
+                <div class="step-pane" data-step="2">
+                    <h2 class="step-heading" id="personal-step-title">Your Basic Information</h2>
+                    <p class="step-subheading">So we know who to contact and share the profile assessment with.</p>
+
+                    <div class="form-inputs-stack">
+                        <div class="input-field">
+                            <label id="lbl-fullname">Full Name *</label>
+                            <input type="text" id="inp-fullname" placeholder="e.g. Rahul Sharma" required>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="input-field">
+                                <label>Phone / WhatsApp Number *</label>
+                                <input type="tel" id="inp-phone" placeholder="+91 98765 43210" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Email Address *</label>
+                                <input type="email" id="inp-email" placeholder="rahul@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Current City / Location *</label>
+                            <input type="text" id="inp-city" placeholder="e.g. Mumbai, Maharashtra">
+                        </div>
+
+                        <div id="parent-extra-fields" class="conditional-box" style="display: none;">
+                            <div class="input-field">
+                                <label>Student's (Child's) Full Name *</label>
+                                <input type="text" id="inp-child-name" placeholder="Child's Name">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Academic Standing -->
+                <div class="step-pane" data-step="3">
+                    <h2 class="step-heading">Academic Profile & Target Study Level</h2>
+                    <p class="step-subheading">Help us understand the current educational standing.</p>
+
+                    <div class="form-inputs-stack">
+                        <div class="input-field">
+                            <label>Current Highest Qualification Completed or Pursuing *</label>
+                            <select id="sel-qualification" onchange="toggleWorkExpField()">
+                                <option value="" disabled selected>Select qualification...</option>
+                                <option value="10th">Class 10th / O-Levels</option>
+                                <option value="12th">Class 12th / A-Levels / IB</option>
+                                <option value="Diploma">Diploma / Vocational</option>
+                                <option value="Bachelors">Bachelor's Degree (Pursuing / Completed)</option>
+                                <option value="Masters">Master's Degree</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="input-field">
+                                <label>CGPA / Percentage (Approx)</label>
+                                <input type="text" id="inp-academic-score" placeholder="e.g. 78% or 8.2 CGPA">
+                            </div>
+                            <div class="input-field">
+                                <label>Completion Year / Expected Passout</label>
+                                <input type="text" id="inp-passout-year" placeholder="e.g. 2025 or 2026">
+                            </div>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Level of Study Planning to Pursue Abroad *</label>
+                            <div class="options-grid grid-2-col">
+                                <label class="option-pill">
+                                    <input type="radio" name="target_level" value="Undergraduate">
+                                    <span>Undergraduate (Bachelor's)</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="radio" name="target_level" value="Postgraduate">
+                                    <span>Postgraduate (Master's / PG Diploma)</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="radio" name="target_level" value="Doctorate">
+                                    <span>Doctorate / PhD</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="radio" name="target_level" value="Not Sure">
+                                    <span>Not decided yet / Need guidance</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="work-exp-box" class="conditional-box" style="display: none;">
+                            <div class="input-field">
+                                <label>Relevant Work Experience (If applicable)</label>
+                                <select id="sel-work-exp">
+                                    <option value="None">No work experience (Fresher)</option>
+                                    <option value="Under 1 year">Less than 1 Year</option>
+                                    <option value="1-3 years">1 – 3 Years</option>
+                                    <option value="3+ years">More than 3 Years</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Course Field -->
+                <div class="step-pane" data-step="4">
+                    <h2 class="step-heading">Course / Field of Interest</h2>
+                    <p class="step-subheading">Which discipline or domain are you aiming for?</p>
+
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="course_field" value="Engineering & IT">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                                <div class="card-text"><strong>Engineering, CS & IT</strong></div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="course_field" value="Business & Management">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                                <div class="card-text"><strong>Business, MBA & Management</strong></div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="course_field" value="Healthcare & Medical">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                                <div class="card-text"><strong>Medical, Health & Life Sciences</strong></div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="course_field" value="Aviation & Logistics">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                                <div class="card-text"><strong>Aviation & Pilot Training</strong></div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="course_field" value="Other/Not Sure">
+                            <div class="card-inner">
+                                <div class="card-icon"><i class="fa-solid fa-question-circle"></i></div>
+                                <div class="card-text"><strong>I don't know where to start / Need Counselling</strong>
+                                </div>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- STEP 5: English Test -->
+                <div class="step-pane" data-step="5">
+                    <h2 class="step-heading">English Language & Entrance Tests</h2>
+                    <p class="step-subheading">Have you taken any test or planning to appear?</p>
+
+                    <div class="form-inputs-stack">
+                        <div class="input-field">
+                            <label>English Proficiency Status *</label>
+                            <select id="sel-english-status" onchange="toggleIeltsScoreField()">
+                                <option value="Not taken yet">Not taken yet / Planning to take</option>
+                                <option value="Taken IELTS">Appeared for IELTS</option>
+                                <option value="Taken TOEFL/PTE/Duolingo">Appeared for PTE / TOEFL / Duolingo</option>
+                                <option value="Exempt/Medium of Instruction">Studied in English Medium (Seeking
+                                    Exemption)</option>
+                                <option value="Need Guidance">Need guidance on test preparation</option>
+                            </select>
+                        </div>
+
+                        <div id="english-score-box" class="conditional-box" style="display: none;">
+                            <div class="form-row-2">
+                                <div class="input-field">
+                                    <label>Overall Band / Score Achieved</label>
+                                    <input type="text" id="inp-english-score" placeholder="e.g. 6.5 or 7.0">
+                                </div>
+                                <div class="input-field">
+                                    <label>Any section below 6.0?</label>
+                                    <select id="sel-score-section">
+                                        <option value="No">No, all sections clear</option>
+                                        <option value="Yes">Yes, 1 or more module below 6.0</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 6: Destination & Intake -->
+                <div class="step-pane" data-step="6">
+                    <h2 class="step-heading">Preferred Countries & Intake Timeline</h2>
+                    <p class="step-subheading">Select all countries you are considering (Multi-select supported).</p>
+
+                    <div class="form-inputs-stack">
+                        <div class="input-field">
+                            <label>Target Destinations</label>
+                            <div class="checkbox-cards-grid">
+                                <label class="check-pill">
+                                    <input type="checkbox" name="destinations" value="Germany">
+                                    <span>🇩🇪 Germany</span>
+                                </label>
+                                <label class="check-pill">
+                                    <input type="checkbox" name="destinations" value="UK">
+                                    <span>🇬🇧 United Kingdom</span>
+                                </label>
+                                <label class="check-pill">
+                                    <input type="checkbox" name="destinations" value="Australia">
+                                    <span>🇦🇺 Australia</span>
+                                </label>
+                                <label class="check-pill">
+                                    <input type="checkbox" name="destinations" value="Not Sure">
+                                    <span>🌐 Not decided yet / Need Suggestion</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Target Intake *</label>
+                            <select id="sel-intake">
+                                <option value="Sep 2026">September / Fall 2026</option>
+                                <option value="Jan 2027">January / Spring 2027</option>
+                                <option value="Late 2027">Late 2027 or Later</option>
+                                <option value="Not Sure">Not sure / As soon as possible</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 7: Budget & Visas -->
+                <div class="step-pane" data-step="7">
+                    <h2 class="step-heading">Budget, Funding & Application History</h2>
+                    <p class="step-subheading">This helps us match tuition fee limits and scholarship opportunities.</p>
+
+                    <div class="form-inputs-stack">
+                        <div class="input-field">
+                            <label>Annual Tuition Budget Estimate *</label>
+                            <select id="sel-budget">
+                                <option value="Low/Free (Germany Focus)">Under ₹10 Lakhs/yr (or Low/Zero Tuition)
+                                </option>
+                                <option value="10-18 Lakhs">₹10 Lakhs – ₹18 Lakhs/yr</option>
+                                <option value="18-25 Lakhs">₹18 Lakhs – ₹25 Lakhs/yr</option>
+                                <option value="25+ Lakhs">₹25+ Lakhs/yr</option>
+                                <option value="Need Guidance">Need guidance on overall expenses</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Funding Source Plan</label>
+                            <select id="sel-funding">
+                                <option value="Self/Family Funded">Self / Family Savings</option>
+                                <option value="Education Loan Required">Education Loan Needed</option>
+                                <option value="Scholarship Dependent">Seeking Full / Partial Scholarship</option>
+                                <option value="Not Sure">Not decided yet</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Any Previous Visa Refusals for Study Destinations?</label>
+                            <select id="sel-visa-history">
+                                <option value="None">No, first-time applicant</option>
+                                <option value="Yes - Student Visa">Yes, had a student visa refusal previously</option>
+                                <option value="Yes - Tourist/Other">Yes, visitor / tourist visa refusal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 8: Review -->
+                <div class="step-pane" data-step="8">
+                    <h2 class="step-heading">Assessment Review</h2>
+                    <p class="step-subheading">Please verify your details before submitting to our senior team.</p>
+
+                    <div class="review-summary-card" id="review-summary-box">
+                        <!-- Dynamically populated via JS -->
+                    </div>
+                </div>
+
+                <!-- STEP 9: Confirmation -->
+                <div class="step-pane" data-step="9">
+                    <div class="success-screen">
+                        <div class="success-icon-animation">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h2 class="success-title">Assessment Submitted Successfully!</h2>
+                        <p class="success-desc">
+                            Thank you! Your profile has been analyzed and queued for counsellor allocation.
+                        </p>
+
+                        <div class="lead-ticket-box">
+                            <div class="ticket-header">
+                                <span class="ticket-id" id="display-lead-id">LEAD-8921</span>
+                                <span class="priority-badge" id="display-priority">HIGH PRIORITY</span>
+                            </div>
+                            <p id="display-summary-text">Profile evaluated for Germany/UK Intake. Senior Counsellor
+                                assigned.</p>
+                        </div>
+
+                        <div class="next-steps-timeline">
+                            <h3>What happens next?</h3>
+                            <div class="timeline-step">
+                                <div class="time-circle">1</div>
+                                <div class="time-content">
+                                    <strong>Profile Review (Within 2 Hours)</strong>
+                                    <p>Our team checks university entry criteria against your academic score.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-step">
+                                <div class="time-circle">2</div>
+                                <div class="time-content">
+                                    <strong>Personalised Guidance Call</strong>
+                                    <p>A senior counsellor reaches out on your preferred WhatsApp/Phone to share
+                                        university options.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="index.html" class="btn-home-return">Return to Home</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sticky Controls Bar -->
+            <div class="assessment-controls" id="controls-bar" style="display: none;">
+                <button class="btn-control-back" id="btn-back" onclick="prevStep()">
+                    <i class="fa-solid fa-chevron-left"></i> Back
+                </button>
+                <button class="btn-control-next" id="btn-next" onclick="validateAndNext()">
+                    Continue <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <button class="btn-control-submit" id="btn-submit" onclick="submitAssessment()" style="display: none;">
+                    Submit Assessment <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+        <!-- ================= FOOTER SECTION ================= -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Main Footer 2-Column Grid (Brand Left + Links Right) -->
+            <div class="footer-main-grid">
+
+                <!-- Left Column: Brand, Tagline & Socials -->
+                <div class="footer-brand-col">
+                    <a href="index.html">
+                        <img src="asset/images/logo.png" alt="Star Overseas Education Consultants Mumbai"
+                            class="footer-logo" />
+                    </a>
+                    <p class="footer-tagline">
+                        Guiding students towards global opportunities with trusted counselling, university
+                        selection, visa assistance and pre-departure support.
+                    </p>
+                    <div class="social-links-row">
+                        <a href="#" class="social-circle" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><i
+                                class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-circle" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Links Accordion/Grid -->
+                <div class="footer-links-grid">
+
+                    <!-- Group 1: Quick Links -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Quick Links</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="courses.html">All Courses</a></li>
+                            <li><a href="universities.html">Universities</a></li>
+                            <li><a href="destinations.html">Destinations</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2: Our Services -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Our Services</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="enquiry.html">Career Counselling</a></li>
+                            <li><a href="universities.html">University Selection</a></li>
+                            <li><a href="enquiry.html?service=visa">Visa Assistance</a></li>
+                            <li><a href="enquiry.html?service=predeparture">Pre-Departure Support</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3: Study Abroad -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Study Abroad</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="countries/russia.html">Study in Russia</a></li>
+                            <li><a href="countries/georgia.html">Study in Georgia</a></li>
+                            <li><a href="countries/egypt.html">Study in Egypt</a></li>
+                            <li><a href="countries/kazakhstan.html">Study in Kazakhstan</a></li>
+                            <li><a href="countries/nepal.html">Study in Nepal</a></li>
+                            <li><a href="countries/uzbekistan.html">Study in Uzbekistan</a></li>
+                            <li><a href="countries/bangladesh.html">Study in Bangladesh</a></li>
+                            <li><a href="countries/uae.html">Study in UAE</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 4: Get in Touch -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Get in Touch</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+                            <li><a href="mailto:info@staroverseas.in"><i class="fa-solid fa-envelope"></i> info@staroverseas.in</a></li>
+                            <li><a href="contact.html"><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra</a></li>
+                            <li><a href="enquiry.html" style="color: #0046ad; font-weight: 700;"><i class="fa-solid fa-paper-plane"></i> Book Free Consultation</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom-bar">
+                <p class="copyright-text">
+                    © 2026 Star Overseas Education Consultants Mumbai.<br>
+                    <span>Haji Sultan Ahmed Educational Social Welfare Society's</span>
+                </p>
+
+                <div class="legal-links">
+                    <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('refund')">Refund Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+
+    <!-- ================= GLOBAL SEARCH POPUP MODAL ================= -->
+    <div class="search-modal-overlay" id="searchModalOverlay">
+        <div class="search-modal-card">
+
+            <div class="mobile-drag-pill"></div>
+            <button class="search-modal-close" id="searchModalClose" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="search-modal-header">
+                <h2>Find Your Study Path</h2>
+                <p>Search courses, universities or destinations and explore global opportunities.</p>
+            </div>
+
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder='Try "Germany", "Computer Science" or "TU Munich"'
+                    id="popupSearchInput" />
+                <button class="popup-search-btn">
+                    <span>Search</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="search-filter-pills">
+                <button class="filter-pill active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i> All
+                </button>
+                <button class="filter-pill" data-filter="destinations">
+                    <i class="fa-solid fa-location-dot"></i> Destinations
+                </button>
+                <button class="filter-pill" data-filter="universities">
+                    <i class="fa-solid fa-building-columns"></i> Universities
+                </button>
+                <button class="filter-pill" data-filter="courses">
+                    <i class="fa-solid fa-graduation-cap"></i> Courses
+                </button>
+            </div>
+
+            <div class="search-modal-body">
+                <div class="popup-section" data-section="destinations">
+                    <div class="popup-section-head">
+                        <h3>Popular Destinations</h3>
+                        <a href="destinations.html" class="view-all-btn">View All <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="popup-destinations-slider">
+                        <button class="slider-arrow prev-arrow" id="popupDestPrev"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+
+                        <div class="popup-destinations-track" id="popupDestTrack">
+                            <a href="destinations.html#germany" class="dest-mini-card">
+                                <img src="asset/images/germany-bg.jpg" alt="Germany" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" />
+                                    <span>Germany</span>
+                                </div>
+                            </a>
+
+                            <a href="destinations.html#uk" class="dest-mini-card">
+                                <img src="asset/images/uk-bg.jpg" alt="UK" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/gb.png" alt="UK Flag" />
+                                    <span>United Kingdom</span>
+                                </div>
+                            </a>
+
+                            <a href="destinations.html#australia" class="dest-mini-card">
+                                <img src="asset/images/australia-bg.jpg" alt="Australia" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" />
+                                    <span>Australia</span>
+                                </div>
+                            </a>
+
+</div>
+
+                        <button class="slider-arrow next-arrow" id="popupDestNext"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="popup-split-row">
+                    <div class="popup-section" data-section="universities">
+                        <div class="popup-section-head">
+                            <h3>Popular Universities</h3>
+                            <a href="universities.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="popup-list">
+                            <a href="universities/middlesex-uni-dubai.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="asset/images/middlesex-logo.png" alt="Middlesex University Dubai" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>Middlesex University Dubai</h4>
+                                    <p><img src="https://flagcdn.com/w40/ae.png" alt="AE" /> Dubai, UAE</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="universities.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="asset/images/tum-logo.png" alt="TU Munich" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>Technical University of Munich</h4>
+                                    <p><img src="https://flagcdn.com/w40/de.png" alt="DE" /> Germany</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="universities.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="asset/images/manchester-logo.png" alt="University of Manchester" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>University of Manchester</h4>
+                                    <p><img src="https://flagcdn.com/w40/gb.png" alt="UK" /> United Kingdom</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="popup-section" data-section="courses">
+                        <div class="popup-section-head">
+                            <h3>Popular Courses</h3>
+                            <a href="courses.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="popup-list">
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box blue-icon">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Computer Science & IT</h4>
+                                    <p>1200+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box green-icon">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Business Management</h4>
+                                    <p>900+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box purple-icon">
+                                    <i class="fa-solid fa-user-nurse"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Healthcare & Medicine</h4>
+                                    <p>700+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM FLOATING COUNSELLOR BAR ================= -->
+    <div class="floating-counsel-bar" id="floatingCounselBar">
+        <div class="floating-bar-inner">
+
+            <!-- Left Info Section -->
+            <div class="counsel-left">
+                <div class="counsel-headset-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="counsel-vertical-divider"></div>
+                <div class="counsel-text">
+                    <span>Need Guidance?</span>
+                    <h4><span class="counsel-desktop-words">Talk to our expert counsellors today!</span><span class="counsel-mobile-words">Talk to our experts.</span></h4>
+                </div>
+            </div>
+
+            <div class="counsel-divider"></div>
+
+            <!-- Center Features Checklist (Desktop View) -->
+            <div class="counsel-features">
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Course Selection</span>
+                </div>
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>University Shortlisting</span>
+                </div>
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Visa Guidance</span>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="counsel-right-actions">
+                <a href="enquiry.html" class="floating-cta-btn">
+                    <span class="cta-text-full">Get Free Counselling</span><span class="cta-text-short">Free Counselling</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <!-- Scroll To Top Button -->
+                <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+    <script src="js/custom-select.js"></script>
+    <script src="js/motion.js"></script>
+</body>
+
+</html>

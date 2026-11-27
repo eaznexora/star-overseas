@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Partner Universities | Star Overseas</title>
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/universities.css">
+    <link rel="stylesheet" href="sections/header.css">
+    <link rel="stylesheet" href="sections/footer.css">
+    <link rel="stylesheet" href="style/motion.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER START ================= -->
+    <header class="site-header">
+        <!-- Top Bar (Desktop) -->
+        <div class="top-bar">
+            <ul class="top-bar-links">
+                <li><a href="#">News &amp; Updates</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="lang-select">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>English</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <nav class="main-nav">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="asset/images/logo.png" alt="Star Overseas Education Consultants">
+                </a>
+            </div>
+
+            <!-- Backdrop Overlay for Mobile Menu -->
+            <div class="nav-overlay" id="navOverlay"></div>
+
+            <!-- Nav Menu Items -->
+            <ul class="nav-menu" id="navMenu">
+                <!-- Mobile Close Button -->
+                <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- 1. Courses (Direct Link) -->
+                <li class="nav-item">
+                    <a href="courses.html" class="nav-link">
+                        Courses
+                    </a>
+                </li>
+
+                <!-- 2. Universities (Direct Link) -->
+                <li class="nav-item">
+                    <a href="universities.html" class="nav-link active">
+                        Universities
+                    </a>
+                </li>
+
+                <!-- 3. Destinations (Direct Link) -->
+                <li class="nav-item">
+                    <a href="destinations.html" class="nav-link">
+                        Destinations
+                    </a>
+                </li>
+
+                <!-- 4. Essential Guides (Direct Link) -->
+                <li class="nav-item">
+                    <a href="guides.html" class="nav-link">
+                        Essential Guides
+                    </a>
+                </li>
+
+                <!-- 5. Student Support (Dropdown) -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        Student Support <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="enquiry.html?service=visa">Visa Assistance</a></li>
+                        <li><a href="enquiry.html?service=loan">Education Loans</a></li>
+                        <li><a href="enquiry.html?service=accommodation">Accommodation</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="nav-actions">
+                <button class="header-search-btn search-trigger-btn" id="globalSearchTrigger" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="enquiry.html" class="cta-btn">Get Free Counselling</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <!-- ================= HEADER END ================= -->
+
+
+    <!-- ================= BREADCRUMB & HERO BANNER ================= -->
+    <section class="uni-hero-section">
+        <div class="uni-hero-container">
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="active">Universities</li>
+            </ul>
+
+            <h1 class="uni-hero-title">Our <span>Partner Universities</span></h1>
+            <p class="uni-hero-subtitle">
+                Explore 50+ partner universities across top destinations. Find the right courses, compare options and
+                take the next step towards your global future.
+            </p>
+
+            <!-- Main Filter Bar (Search + Dropdowns) -->
+            <div class="uni-search-bar-wrapper">
+                <div class="search-input-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search university, course or country..." id="uniSearchInput" />
+                </div>
+
+                <div class="filter-dropdowns-row">
+                    <select class="custom-filter-select">
+                        <option value="">Country</option>
+                        <option value="bangladesh">Bangladesh</option>
+                        <option value="uae">UAE</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="australia">Australia</option>
+                        <option value="germany">Germany</option>
+                    </select>
+
+                    <select class="custom-filter-select">
+                        <option value="">Course Area</option>
+                        <option value="business">Business & Management</option>
+                        <option value="cs">Computer Science & IT</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="health">Healthcare & Medicine</option>
+                    </select>
+
+                    <select class="custom-filter-select">
+                        <option value="">Study Level</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="phd">PhD / Doctorate</option>
+                    </select>
+
+                    <select class="custom-filter-select">
+                        <option value="">Budget</option>
+                        <option value="low">Under $15,000 / yr</option>
+                        <option value="mid">$15,000 - $30,000 / yr</option>
+                        <option value="high">Above $30,000 / yr</option>
+                    </select>
+
+                    <select class="custom-filter-select desktop-only-select">
+                        <option value="">Intake</option>
+                        <option value="sep2026">September 2026</option>
+                        <option value="jan2027">January 2027</option>
+                    </select>
+
+                    <button class="uni-search-btn">
+                        Search <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flag Quick Filter Pills -->
+            <div class="country-pills-scroll">
+                <button class="country-pill active" data-country="all">
+                    <i class="fa-solid fa-border-all"></i> All Countries (50+)
+                </button>
+                <button class="country-pill" data-country="bangladesh">
+                    <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                </button>
+                <button class="country-pill" data-country="russia">
+                    <img src="https://flagcdn.com/w40/ru.png" alt="Russia" /> Russia
+                </button>
+                <button class="country-pill" data-country="georgia">
+                    <img src="https://flagcdn.com/w40/ge.png" alt="Georgia" /> Georgia
+                </button>
+                <button class="country-pill" data-country="egypt">
+                    <img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt
+                </button>
+                <button class="country-pill" data-country="kazakhstan">
+                    <img src="https://flagcdn.com/w40/kz.png" alt="Kazakhstan" /> Kazakhstan
+                </button>
+                <button class="country-pill" data-country="nepal">
+                    <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                </button>
+                <button class="country-pill" data-country="uzbekistan">
+                    <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan" /> Uzbekistan
+                </button>
+                <button class="country-pill" data-country="uae">
+                    <img src="https://flagcdn.com/w40/ae.png" alt="UAE" /> UAE
+                </button>
+                <button class="country-pill" data-country="uk">
+                    <img src="https://flagcdn.com/w40/gb.png" alt="UK" /> UK
+                </button>
+                <button class="country-pill" data-country="australia">
+                    <img src="https://flagcdn.com/w40/au.png" alt="Australia" /> Australia
+                </button>
+                <button class="country-pill" data-country="germany">
+                    <img src="https://flagcdn.com/w40/de.png" alt="Germany" /> Germany
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= MAIN CONTENT AREA (FILTERS + GRID) ================= -->
+    <section class="uni-listing-section">
+        <div class="uni-listing-container">
+
+            <!-- Mobile Filter Trigger Button -->
+            <div class="mobile-filter-bar">
+                <button class="mobile-filter-btn" id="openMobileFilterBtn">
+                    <i class="fa-solid fa-sliders"></i> Filters
+                </button>
+                <div class="sort-wrapper">
+                    <span>Sort by:</span>
+                    <select class="sort-select">
+                        <option value="recommended">Recommended</option>
+                        <option value="ranking">Top Ranked</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Left Sidebar Filters (Desktop) -->
+            <aside class="sidebar-filters" id="sidebarFilters">
+                <div class="sidebar-header">
+                    <h3>Filters</h3>
+                    <button class="clear-all-btn">Clear All</button>
+                    <button class="close-sidebar-btn" id="closeMobileFilterBtn"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Filter Accordion 1: Country -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Country <i class="fa-solid fa-chevron-up"></i></h4>
+                    <div class="filter-options">
+                        <label class="checkbox-item"><input type="checkbox" /> UAE (8)</label>
+                        <label class="checkbox-item"><input type="checkbox" /> UK (12)</label>
+                        <label class="checkbox-item"><input type="checkbox" /> Australia (7)</label>
+                        <button class="show-more-btn">+ Show More</button>
+                    </div>
+                </div>
+
+                <!-- Filter Accordion 2: Course Area -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Course Area <i class="fa-solid fa-chevron-up"></i></h4>
+                    <div class="filter-options">
+                        <label class="checkbox-item"><input type="checkbox" /> Business & Management</label>
+                        <label class="checkbox-item"><input type="checkbox" /> Computer Science & IT</label>
+                        <label class="checkbox-item"><input type="checkbox" /> Engineering</label>
+                        <label class="checkbox-item"><input type="checkbox" /> Healthcare & Medicine</label>
+                        <label class="checkbox-item"><input type="checkbox" /> Design & Creative Arts</label>
+                        <button class="show-more-btn">+ Show More</button>
+                    </div>
+                </div>
+
+                <!-- Filter Accordion 3: Study Level -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Study Level <i class="fa-solid fa-chevron-down"></i></h4>
+                </div>
+
+                <!-- Filter Accordion 4: Tuition Fee -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Annual Tuition Fee <i class="fa-solid fa-chevron-down"></i></h4>
+                </div>
+
+                <!-- Filter Accordion 5: Intake -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Intake <i class="fa-solid fa-chevron-down"></i></h4>
+                </div>
+            </aside>
+
+            <!-- Right Main Grid Wrapper -->
+            <main class="uni-grid-main">
+
+                <!-- Header Info bar above grid (Desktop) -->
+                <div class="grid-top-bar desktop-only-flex">
+                    <span class="showing-results-text">Showing 50+ universities</span>
+                    <div class="sort-wrapper">
+                        <span>Sort by:</span>
+                        <select class="sort-select">
+                            <option value="recommended">Recommended</option>
+                            <option value="ranking">Top Ranked</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- University Cards Grid (12 on PC, 8 on Mobile) -->
+                <div class="uni-cards-grid">
+
+
+                    <!-- RUSSIA (5) -->
+                    <!-- Card: Kazan Federal University -->
+                    <div class="uni-card" data-country="russia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Kazan Federal University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ru.png" alt="Russia" /> Russia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Kazan Federal University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Kazan, Tatarstan, Russia</p>
+                                </div>
+                                <a href="universities/kazan-federal-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Federal University</span>
+                                <span class="tag-pill">1,200 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Kazan State Medical University -->
+                    <div class="uni-card" data-country="russia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Kazan State Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ru.png" alt="Russia" /> Russia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Kazan State Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Kazan, Tatarstan, Russia</p>
+                                </div>
+                                <a href="universities/kazan-state-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">210+ Yrs Est.</span>
+                                <span class="tag-pill">NMC &amp; WHO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: South Ural State University -->
+                    <div class="uni-card" data-country="russia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="South Ural State University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ru.png" alt="Russia" /> Russia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>South Ural State University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Chelyabinsk, Russia</p>
+                                </div>
+                                <a href="universities/south-ural-state-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS / Medicine</span>
+                                <span class="tag-pill">National Research</span>
+                                <span class="tag-pill">Modern Labs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Ural State Medical University -->
+                    <div class="uni-card" data-country="russia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Ural State Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ru.png" alt="Russia" /> Russia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Ural State Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Yekaterinburg, Russia</p>
+                                </div>
+                                <a href="universities/ural-state-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Premier State</span>
+                                <span class="tag-pill">WHO Recognised</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Orenburg State Medical University -->
+                    <div class="uni-card" data-country="russia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Orenburg State Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ru.png" alt="Russia" /> Russia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Orenburg State Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Orenburg, Russia</p>
+                                </div>
+                                <a href="universities/orenburg-state-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">1,200+ Indians</span>
+                                <span class="tag-pill">NMC Approved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GEORGIA (2) -->
+                    <!-- Card: Tbilisi State Medical University -->
+                    <div class="uni-card" data-country="georgia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Tbilisi State Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ge.png" alt="Georgia" /> Georgia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Tbilisi State Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Tbilisi, Georgia</p>
+                                </div>
+                                <a href="universities/tbilisi-state-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MD / MBBS (6 Yrs)</span>
+                                <span class="tag-pill">95+ Yrs Est.</span>
+                                <span class="tag-pill">WFME &amp; ECFMG</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: SEU Georgian National University -->
+                    <div class="uni-card" data-country="georgia">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="SEU Georgian National University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ge.png" alt="Georgia" /> Georgia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>SEU Georgian National University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Tbilisi, Georgia</p>
+                                </div>
+                                <a href="universities/seu-georgian-national-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MD / MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Largest Campus</span>
+                                <span class="tag-pill">Simulation Center</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EGYPT (5) -->
+                    <!-- Card: Cairo University -->
+                    <div class="uni-card" data-country="egypt">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Egypt/Cario University/Cario University.png"
+                                alt="Cairo University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Cairo University (Kasr Alainy)</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Cairo, Egypt</p>
+                                </div>
+                                <a href="universities/cairo-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+2 Yrs)</span>
+                                <span class="tag-pill">5,000+ Beds</span>
+                                <span class="tag-pill">Top Arab Medical</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Ain Shams University -->
+                    <div class="uni-card" data-country="egypt">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Egypt/Ain shams medical college/Ain shams medical college.png"
+                                alt="Ain Shams University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Ain Shams University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Abbassia, Cairo, Egypt</p>
+                                </div>
+                                <a href="universities/ain-shams-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+2 Yrs)</span>
+                                <span class="tag-pill">9 Hospitals</span>
+                                <span class="tag-pill">Highly Ranked</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Alexandria University -->
+                    <div class="uni-card" data-country="egypt">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Egypt/Alexanderia medical university/Alexandra Medical University.png"
+                                alt="Alexandria University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Alexandria University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Alexandria, Egypt</p>
+                                </div>
+                                <a href="universities/alexandria-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+2 Yrs)</span>
+                                <span class="tag-pill">Mediterranean Coast</span>
+                                <span class="tag-pill">NMC &amp; WHO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Mansoura University -->
+                    <div class="uni-card" data-country="egypt">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Egypt/Mansoora medical university/Mansoora Medical University.png"
+                                alt="Mansoura University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Mansoura University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Mansoura, Egypt</p>
+                                </div>
+                                <a href="universities/mansoura-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+2 Yrs)</span>
+                                <span class="tag-pill">Medical Capital</span>
+                                <span class="tag-pill">Transplant Center</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Nahda University in Beni Suef -->
+                    <div class="uni-card" data-country="egypt">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Egypt/Nahda medical university/Nahda Medical University.png"
+                                alt="Nahda University in Beni Suef" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/eg.png" alt="Egypt" /> Egypt
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Nahda University in Beni Suef</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Beni Suef, Egypt</p>
+                                </div>
+                                <a href="universities/nahda-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+2 Yrs)</span>
+                                <span class="tag-pill">Premier Private</span>
+                                <span class="tag-pill">English Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KAZAKHSTAN (4) -->
+                    <!-- Card: Al-Farabi Kazakh National University -->
+                    <div class="uni-card" data-country="kazakhstan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Kazakstan/Alfarabi kazak National university/Alfrabi Kazak University.png"
+                                alt="Al-Farabi Kazakh National University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/kz.png" alt="Kazakhstan" /> Kazakhstan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Al-Farabi Kazakh National University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Almaty, Kazakhstan</p>
+                                </div>
+                                <a href="universities/al-farabi-kazakh-national-university.html"
+                                    class="uni-arrow-link"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5 Yrs)</span>
+                                <span class="tag-pill">QS Top 200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Kazakh National Medical University -->
+                    <div class="uni-card" data-country="kazakhstan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Kazakstan/Kazakh National Medical University/Kazakh National Medical University.png"
+                                alt="Kazakh National Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/kz.png" alt="Kazakhstan" /> Kazakhstan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Kazakh National Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Almaty, Kazakhstan</p>
+                                </div>
+                                <a href="universities/kazakh-national-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5 Yrs)</span>
+                                <span class="tag-pill">11,000+ Students</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: South Kazakhstan Medical Academy -->
+                    <div class="uni-card" data-country="kazakhstan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Kazakstan/South kazakh/South Kazakh National Medical University.png"
+                                alt="South Kazakhstan Medical Academy" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/kz.png" alt="Kazakhstan" /> Kazakhstan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>South Kazakhstan Medical Academy</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Shymkent, Kazakhstan</p>
+                                </div>
+                                <a href="universities/south-kazakhstan-medical-academy.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5 Yrs)</span>
+                                <span class="tag-pill">Affordable Tuition</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Astana Medical University -->
+                    <div class="uni-card" data-country="kazakhstan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Kazakstan/Asthana medical university/Asthana Medical University.png"
+                                alt="Astana Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/kz.png" alt="Kazakhstan" /> Kazakhstan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Astana Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Astana, Kazakhstan</p>
+                                </div>
+                                <a href="universities/astana-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5 Yrs)</span>
+                                <span class="tag-pill">Capital City</span>
+                                <span class="tag-pill">Simulation Center</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEPAL (6) -->
+                    <!-- Card: B.P. Koirala Institute of Health Sciences -->
+                    <div class="uni-card" data-country="nepal">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="B.P. Koirala Institute of Health Sciences" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>B.P. Koirala Institute of Health Sciences</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Dharan, Nepal</p>
+                                </div>
+                                <a href="universities/bp-koirala-institute-of-health-sciences.html"
+                                    class="uni-arrow-link"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5.5 Yrs)</span>
+                                <span class="tag-pill">Autonomous Health Sci.</span>
+                                <span class="tag-pill">Top FMGE Results</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Kathmandu University School of Medical Sciences -->
+                    <div class="uni-card" data-country="nepal">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg"
+                                alt="Kathmandu University School of Medical Sciences" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Kathmandu University SMS</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Dhulikhel, Nepal</p>
+                                </div>
+                                <a href="universities/kathmandu-university-school-of-medical-sciences.html"
+                                    class="uni-arrow-link"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5.5 Yrs)</span>
+                                <span class="tag-pill">Kathmandu Univ.</span>
+                                <span class="tag-pill">Dhulikhel Hospital</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Lumbini Medical College -->
+                    <div class="uni-card" data-country="nepal">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Lumbini Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Lumbini Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Palpa, Nepal</p>
+                                </div>
+                                <a href="universities/lumbini-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5.5 Yrs)</span>
+                                <span class="tag-pill">KU Affiliated</span>
+                                <span class="tag-pill">600 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Janaki Medical College -->
+                    <div class="uni-card" data-country="nepal">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Janaki Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Janaki Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Janakpur, Nepal</p>
+                                </div>
+                                <a href="universities/janaki-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5.5 Yrs)</span>
+                                <span class="tag-pill">TU Affiliated</span>
+                                <span class="tag-pill">Near Bihar Border</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: KIST Medical College -->
+                    <div class="uni-card" data-country="nepal">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="KIST Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>KIST Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Lalitpur, Kathmandu Valley, Nepal</p>
+                                </div>
+                                <a href="universities/kist-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5.5 Yrs)</span>
+                                <span class="tag-pill">TU Affiliated</span>
+                                <span class="tag-pill">550 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Chitwan Medical College -->
+                    <div class="uni-card" data-country="nepal">
+                        <div class="uni-thumb">
+                            <img src="asset/images/medical-bg.jpg" alt="Chitwan Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/np.png" alt="Nepal" /> Nepal
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Chitwan Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Bharatpur, Chitwan, Nepal</p>
+                                </div>
+                                <a href="universities/chitwan-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5.5 Yrs)</span>
+                                <span class="tag-pill">750 Beds Hospital</span>
+                                <span class="tag-pill">TU Affiliated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Dhaka National Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Dhaka medical college/dhaka-national-medical-college.webp"
+                                alt="Dhaka National Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Dhaka National Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Johnson Road, Old Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/dhaka-national-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Univ. of Dhaka</span>
+                                <span class="tag-pill">650 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Anwar Khan Modern Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Anwar khan modern Medical college/Anwar khan modern Medical college.jpg"
+                                alt="Anwar Khan Modern Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Anwar Khan Modern Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Dhanmondi, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/anwar-khan-modern-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Univ. of Dhaka</span>
+                                <span class="tag-pill">750 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Ad-din Women's Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Addin Women’s medical college/Addin Women’s medical college.webp"
+                                alt="Ad-din Women's Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Ad-din Women's Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Moghbazar, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/ad-din-womens-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Women's Campus</span>
+                                <span class="tag-pill">500 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Uttara Adhunik Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Uttra Dhaka women’s college/Uttra Dhaka women’s college.jpg"
+                                alt="Uttara Adhunik Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Uttara Adhunik Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Uttara, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/uttara-adhunik-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Univ. of Dhaka</span>
+                                <span class="tag-pill">500 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Z. H. Sikder Women's Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Z H Sikder Women's medical college/Z H Sikdar WOMEN’S medical college.jpg"
+                                alt="Z. H. Sikder Women's Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Z. H. Sikder Women's Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Dhanmondi, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/zh-sikder-womens-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Estd. 1992</span>
+                                <span class="tag-pill">500 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Enam Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Enam medical college/Enam medical college.png"
+                                alt="Enam Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Enam Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Savar, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/enam-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">1,000 Beds</span>
+                                <span class="tag-pill">Trauma Care</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Ad-din Sakina Women's Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Addin Sakina women’s medical college/Addin Sakina women’s medical college.png"
+                                alt="Ad-din Sakina Women's Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Ad-din Sakina Women's Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Jashore, Bangladesh</p>
+                                </div>
+                                <a href="universities/ad-din-sakina-womens-medical-college.html"
+                                    class="uni-arrow-link"><i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Budget Friendly</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Shahabuddin Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Shahabuddin Medical college/Shahabuddin Medical college.png"
+                                alt="Shahabuddin Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Shahabuddin Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Gulshan-2, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/shahabuddin-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">Diplomatic Zone</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Monno Medical College -->
+                    <div class="uni-card" data-country="bangladesh">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Bangladesh/Monno medical college/Monno medical college.png"
+                                alt="Monno Medical College" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh" /> Bangladesh
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Monno Medical College</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Manikganj, Dhaka, Bangladesh</p>
+                                </div>
+                                <a href="universities/monno-medical-college.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (5+1 Yrs)</span>
+                                <span class="tag-pill">100-Acre Campus</span>
+                                <span class="tag-pill">500 Beds</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UZBEKISTAN (4) -->
+                    <!-- Card: Tashkent State Medical University -->
+                    <div class="uni-card" data-country="uzbekistan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Uzbekistan/Tashkent state medical university/Tashkent State Medical University.png"
+                                alt="Tashkent State Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan" /> Uzbekistan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Tashkent State Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Tashkent, Uzbekistan</p>
+                                </div>
+                                <a href="universities/tashkent-state-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Dentistry</span>
+                                <span class="tag-pill">Pharmacy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Samarkand State Medical University -->
+                    <div class="uni-card" data-country="uzbekistan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Uzbekistan/Samarkand state medical university/Samarkand State Medical University.png"
+                                alt="Samarkand State Medical University" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan" /> Uzbekistan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Samarkand State Medical University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Samarkand, Uzbekistan</p>
+                                </div>
+                                <a href="universities/samarkand-state-medical-university.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Pediatrics</span>
+                                <span class="tag-pill">Dentistry</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Bukhara State Medical Institute -->
+                    <div class="uni-card" data-country="uzbekistan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Uzbekistan/Bukhara state medical institute/Bukhara State Medical Institutte.png"
+                                alt="Bukhara State Medical Institute" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan" /> Uzbekistan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Bukhara State Medical Institute</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Bukhara, Uzbekistan</p>
+                                </div>
+                                <a href="universities/bukhara-state-medical-institute.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Dentistry</span>
+                                <span class="tag-pill">Nursing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card: Andijan State Medical Institute -->
+                    <div class="uni-card" data-country="uzbekistan">
+                        <div class="uni-thumb">
+                            <img src="asset/images/universities/Uzbekistan/Andijan state medical institute/Andijan State Medical Institute.png"
+                                alt="Andijan State Medical Institute" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan" /> Uzbekistan
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <div class="uni-titles">
+                                    <h3>Andijan State Medical Institute</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Andijan, Uzbekistan</p>
+                                </div>
+                                <a href="universities/andijan-state-medical-institute.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">MBBS (6 Yrs)</span>
+                                <span class="tag-pill">Pediatrics</span>
+                                <span class="tag-pill">Dentistry</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 1 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/mdx-dubai-thumb.jpg" alt="Middlesex University Dubai" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ae.png" alt="UAE" /> UAE
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/middlesex-logo.png" alt="Middlesex Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>Middlesex University Dubai</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Dubai, UAE</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill">IT & Data Science</span>
+                                <span class="tag-pill extra-tag">+3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/birmingham-thumb.jpg" alt="University of Birmingham" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="UK" /> UK
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/birmingham-logo.png" alt="Birmingham Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>University of Birmingham</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Birmingham, UK</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Engineering</span>
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill extra-tag">+4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/ucl-thumb.jpg" alt="UCL London" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="UK" /> UK
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/ucl-logo.png" alt="UCL Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>University College London (UCL)</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> London, UK</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill">Life Sciences</span>
+                                <span class="tag-pill extra-tag">+4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/melbourne-thumb.jpg" alt="University of Melbourne" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/au.png" alt="Australia" /> Australia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/melbourne-logo.png" alt="Melbourne Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>The University of Melbourne</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Melbourne, Australia</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill">Engineering</span>
+                                <span class="tag-pill extra-tag">+3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/iu-thumb.jpg" alt="IU Germany" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/de.png" alt="Germany" /> Germany
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/iu-thumb.jpg" alt="IU Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>IU International University</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Berlin, Germany</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill">IT & Data Science</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/sydney-thumb.jpg" alt="University of Sydney" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/au.png" alt="Australia" /> Australia
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/sydney-thumb.jpg" alt="Sydney Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>University of Sydney</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Sydney, Australia</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill">Data Science</span>
+                                <span class="tag-pill extra-tag">+3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="uni-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/aud-thumb.jpg" alt="American University in Dubai" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/ae.png" alt="UAE" /> UAE
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/aud-thumb.jpg" alt="AUD Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>American University in Dubai</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Dubai, UAE</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Business</span>
+                                <span class="tag-pill">Engineering</span>
+                                <span class="tag-pill extra-tag">+3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 9 (Hidden on Mobile) -->
+                    <div class="uni-card desktop-only-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/manchester-thumb.jpg" alt="University of Manchester" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/gb.png" alt="UK" /> UK
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/manchester-logo.png" alt="Manchester Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>University of Manchester</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Manchester, UK</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Computer Science</span>
+                                <span class="tag-pill">Business</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 10 (Hidden on Mobile) -->
+                    <div class="uni-card desktop-only-card">
+                        <div class="uni-thumb">
+                            <img src="asset/images/tum-thumb.jpg" alt="TU Munich" />
+                            <span class="country-badge">
+                                <img src="https://flagcdn.com/w40/de.png" alt="Germany" /> Germany
+                            </span>
+                        </div>
+                        <div class="uni-card-body">
+                            <div class="uni-brand-header">
+                                <img src="asset/images/tum-logo.png" alt="TUM Logo" class="uni-logo" />
+                                <div class="uni-titles">
+                                    <h3>Technical University of Munich</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i> Munich, Germany</p>
+                                </div>
+                                <a href="universities/middlesex-uni-dubai.html" class="uni-arrow-link"><i
+                                        class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="uni-tags-row">
+                                <span class="tag-pill">Engineering</span>
+                                <span class="tag-pill">Robotics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="pagination-wrapper">
+                    <button class="page-arrow disabled"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="page-num active">1</button>
+                    <button class="page-num">2</button>
+                    <button class="page-num">3</button>
+                    <button class="page-num">4</button>
+                    <button class="page-num">5</button>
+                    <button class="page-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+            </main>
+
+        </div>
+    </section>
+
+
+    <!-- ================= FOOTER SECTION ================= -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Main Footer 2-Column Grid (Brand Left + Links Right) -->
+            <div class="footer-main-grid">
+
+                <!-- Left Column: Brand, Tagline & Socials -->
+                <div class="footer-brand-col">
+                    <a href="index.html">
+                        <img src="asset/images/logo.png" alt="Star Overseas Education Consultants Mumbai"
+                            class="footer-logo" />
+                    </a>
+                    <p class="footer-tagline">
+                        Guiding students towards global opportunities with trusted counselling, university
+                        selection, visa assistance and pre-departure support.
+                    </p>
+                    <div class="social-links-row">
+                        <a href="#" class="social-circle" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-circle" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Links Accordion/Grid -->
+                <div class="footer-links-grid">
+
+                    <!-- Group 1: Quick Links -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Quick Links</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="courses.html">All Courses</a></li>
+                            <li><a href="universities.html">Universities</a></li>
+                            <li><a href="destinations.html">Destinations</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2: Our Services -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Our Services</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="enquiry.html">Career Counselling</a></li>
+                            <li><a href="universities.html">University Selection</a></li>
+                            <li><a href="enquiry.html?service=visa">Visa Assistance</a></li>
+                            <li><a href="enquiry.html?service=predeparture">Pre-Departure Support</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3: Study Abroad -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Study Abroad</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="countries/russia.html">Study in Russia</a></li>
+                            <li><a href="countries/georgia.html">Study in Georgia</a></li>
+                            <li><a href="countries/egypt.html">Study in Egypt</a></li>
+                            <li><a href="countries/kazakhstan.html">Study in Kazakhstan</a></li>
+                            <li><a href="countries/nepal.html">Study in Nepal</a></li>
+                            <li><a href="countries/uzbekistan.html">Study in Uzbekistan</a></li>
+                            <li><a href="countries/bangladesh.html">Study in Bangladesh</a></li>
+                            <li><a href="countries/uae.html">Study in UAE</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 4: Get in Touch -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Get in Touch</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+                            <li><a href="mailto:info@staroverseas.in"><i class="fa-solid fa-envelope"></i>
+                                    info@staroverseas.in</a></li>
+                            <li><a href="contact.html"><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra</a>
+                            </li>
+                            <li><a href="enquiry.html" style="color: #0046ad; font-weight: 700;"><i
+                                        class="fa-solid fa-paper-plane"></i> Book Free Consultation</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom-bar">
+                <p class="copyright-text">
+                    Â© 2026 Star Overseas Education Consultants Mumbai.<br>
+                    <span>Haji Sultan Ahmed Educational Social Welfare Society's</span>
+                </p>
+
+                <div class="legal-links">
+                    <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('refund')">Refund Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- Main JavaScript File -->
+    <script src="js/main.js"></script>
+    <script src="js/universities.js"></script>
+
+    <!-- ================= GLOBAL SEARCH POPUP MODAL ================= -->
+    <div class="search-modal-overlay" id="searchModalOverlay">
+        <div class="search-modal-card">
+
+            <div class="mobile-drag-pill"></div>
+            <button class="search-modal-close" id="searchModalClose" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="search-modal-header">
+                <h2>Find Your Study Path</h2>
+                <p>Search courses, universities or destinations and explore global opportunities.</p>
+            </div>
+
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder='Try "Germany", "Computer Science" or "TU Munich"'
+                    id="popupSearchInput" />
+                <button class="popup-search-btn">
+                    <span>Search</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="search-filter-pills">
+                <button class="filter-pill active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i> All
+                </button>
+                <button class="filter-pill" data-filter="destinations">
+                    <i class="fa-solid fa-location-dot"></i> Destinations
+                </button>
+                <button class="filter-pill" data-filter="universities">
+                    <i class="fa-solid fa-building-columns"></i> Universities
+                </button>
+                <button class="filter-pill" data-filter="courses">
+                    <i class="fa-solid fa-graduation-cap"></i> Courses
+                </button>
+            </div>
+
+            <div class="search-modal-body">
+                <div class="popup-section" data-section="destinations">
+                    <div class="popup-section-head">
+                        <h3>Popular Destinations</h3>
+                        <a href="destinations.html" class="view-all-btn">View All <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="popup-destinations-slider">
+                        <button class="slider-arrow prev-arrow" id="popupDestPrev"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+
+                        <div class="popup-destinations-track" id="popupDestTrack">
+                            <a href="destinations.html#germany" class="dest-mini-card">
+                                <img src="asset/images/germany-bg.jpg" alt="Germany" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" />
+                                    <span>Germany</span>
+                                </div>
+                            </a>
+
+                            <a href="destinations.html#uk" class="dest-mini-card">
+                                <img src="asset/images/uk-bg.jpg" alt="UK" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/gb.png" alt="UK Flag" />
+                                    <span>United Kingdom</span>
+                                </div>
+                            </a>
+
+                            <a href="destinations.html#australia" class="dest-mini-card">
+                                <img src="asset/images/australia-bg.jpg" alt="Australia" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" />
+                                    <span>Australia</span>
+                                </div>
+                            </a>
+
+</div>
+
+                        <button class="slider-arrow next-arrow" id="popupDestNext"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="popup-split-row">
+                    <div class="popup-section" data-section="universities">
+                        <div class="popup-section-head">
+                            <h3>Popular Universities</h3>
+                            <a href="universities.html" class="view-all-btn">View All <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="popup-list">
+                            <a href="universities/middlesex-uni-dubai.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="asset/images/middlesex-logo.png" alt="Middlesex University Dubai" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>Middlesex University Dubai</h4>
+                                    <p><img src="https://flagcdn.com/w40/ae.png" alt="AE" /> Dubai, UAE</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="universities.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="asset/images/tum-logo.png" alt="TU Munich" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>Technical University of Munich</h4>
+                                    <p><img src="https://flagcdn.com/w40/de.png" alt="DE" /> Germany</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="universities.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="asset/images/manchester-logo.png" alt="University of Manchester" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>University of Manchester</h4>
+                                    <p><img src="https://flagcdn.com/w40/gb.png" alt="UK" /> United Kingdom</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="popup-section" data-section="courses">
+                        <div class="popup-section-head">
+                            <h3>Popular Courses</h3>
+                            <a href="courses.html" class="view-all-btn">View All <i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="popup-list">
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box blue-icon">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Computer Science & IT</h4>
+                                    <p>1200+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box green-icon">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Business Management</h4>
+                                    <p>900+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box purple-icon">
+                                    <i class="fa-solid fa-user-nurse"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Healthcare & Medicine</h4>
+                                    <p>700+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM FLOATING COUNSELLOR BAR ================= -->
+    <div class="floating-counsel-bar" id="floatingCounselBar">
+        <div class="floating-bar-inner">
+
+            <!-- Left Info Section -->
+            <div class="counsel-left">
+                <div class="counsel-headset-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="counsel-vertical-divider"></div>
+                <div class="counsel-text">
+                    <span>Need Guidance?</span>
+                    <h4><span class="counsel-desktop-words">Talk to our expert counsellors today!</span><span
+                            class="counsel-mobile-words">Talk to our experts.</span></h4>
+                </div>
+            </div>
+
+            <div class="counsel-divider"></div>
+
+            <!-- Center Features Checklist (Desktop View) -->
+            <div class="counsel-features">
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Course Selection</span>
+                </div>
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>University Shortlisting</span>
+                </div>
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Visa Guidance</span>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="counsel-right-actions">
+                <a href="enquiry.html" class="floating-cta-btn">
+                    <span class="cta-text-full">Get Free Counselling</span><span class="cta-text-short">Free
+                        Counselling</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <!-- Scroll To Top Button -->
+                <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/custom-select.js"></script>
+    <script src="js/motion.js"></script>
+</body>
+
+</html>

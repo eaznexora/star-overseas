@@ -1,0 +1,2562 @@
+/* ==========================================================================
+   STAR OVERSEAS — STUDY IN UZBEKISTAN DESTINATION PAGE STYLES
+   ========================================================================== */
+
+/* Universal Box Sizing & Font Inherit */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   1. HERO SECTION
+   ========================================== */
+.uzb-hero-section, .uae-hero-section {
+    position: relative;
+    width: 100%;
+    padding: 72px 5% 48px;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #f0f7ff;
+}
+
+/* Background Image with Gradient Overlay */
+.uzb-hero-bg, .uae-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.uzb-hero-bg img, .uae-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+
+.uzb-hero-overlay, .uae-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(240, 247, 255, 0.96) 0%,
+        rgba(240, 247, 255, 0.90) 45%,
+        rgba(240, 247, 255, 0.65) 75%,
+        rgba(240, 247, 255, 0.35) 100%
+    );
+}
+
+.uzb-hero-container, .uae-hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 48px;
+    align-items: center;
+}
+
+/* Left Content */
+.uzb-hero-left, .uae-hero-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.uzb-hero-title, .uae-hero-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.uzb-hero-title, .uae-hero-title span {
+    color: #0046ad;
+}
+
+.uzb-hero-subtitle, .uae-hero-subtitle {
+    font-size: 17px;
+    color: #475569;
+    line-height: 1.6;
+    max-width: 540px;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* CTAs */
+.uzb-hero-ctas, .uae-hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.btn-primary-blue {
+    background: #0046ad;
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: none;
+    transition: all 0.25s ease;
+}
+
+.btn-primary-blue:hover {
+    background: #003380;
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.btn-secondary-white {
+    background: #ffffff;
+    color: #0046ad;
+    border: 1.5px solid #0046ad;
+    padding: 14px 26px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-secondary-white:hover {
+    background: #f0f7ff;
+    transform: translateY(-2px);
+}
+
+/* Student Badge */
+.uzb-students-badge, .uae-students-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.avatar-group {
+    display: flex;
+    align-items: center;
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    margin-left: -10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.avatar-circle:first-child {
+    margin-left: 0;
+}
+
+.avatar-1 {
+    background: linear-gradient(135deg, #0046ad 0%, #1d4ed8 100%);
+    color: #ffffff;
+}
+
+.avatar-2 {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+}
+
+.avatar-3 {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    color: #ffffff;
+}
+
+.students-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.students-text strong {
+    font-size: 16px;
+    color: #0f172a;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.students-text span {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Right Floating Glass Card */
+.uzb-hero-right, .uae-hero-right {
+    position: relative;
+    width: 100%;
+}
+
+.uzb-info-card, .uae-info-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+}
+
+.flag-box img {
+    width: 38px;
+    height: 26px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    display: block;
+    object-fit: cover;
+}
+
+.head-text h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+}
+
+.head-text p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.info-card-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.feature-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #eef4ff;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 70, 173, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.feature-item:hover .feature-thumb {
+    transform: scale(1.05);
+}
+
+.thumb-city {
+    background: #eef4ff;
+    color: #0046ad;
+}
+
+.thumb-globe {
+    background: #f0fdf4;
+    color: #16a34a;
+    border-color: rgba(22, 163, 74, 0.12);
+}
+
+.thumb-career {
+    background: #faf5ff;
+    color: #7c3aed;
+    border-color: rgba(124, 58, 237, 0.12);
+}
+
+.feature-item h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+}
+
+.feature-item p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.35;
+}
+
+/* Bottom Floating Stats Strip */
+.uzb-stats-bar-wrapper, .uae-stats-bar-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 44px auto 0;
+    width: 100%;
+}
+
+.uzb-stats-bar, .uae-stats-bar {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 70, 173, 0.06);
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid #f1f5f9;
+    padding: 0 12px;
+}
+
+.stat-box:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.stat-top {
+    margin-bottom: 4px;
+}
+
+.stat-top strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 4px 0;
+    line-height: 1.35;
+}
+
+.stat-source {
+    font-size: 10px;
+    color: #94a3b8;
+    line-height: 1.25;
+}
+
+
+/* ==========================================
+   2. POPULAR COURSES IN UAE
+   ========================================== */
+.pop-courses-section {
+    width: 100%;
+    padding: 80px 5%;
+    background: #ffffff;
+}
+
+.pop-courses-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.pop-courses-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.pop-courses-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: normal;
+}
+
+.pop-courses-header h2 span {
+    color: #0046ad;
+}
+
+.pop-courses-header p {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+/* 4-Column Cards Grid */
+.courses-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.pop-course-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pop-course-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 30px rgba(0, 70, 173, 0.08);
+}
+
+.course-card-thumb {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    background: #f1f5f9;
+    position: relative;
+}
+
+.course-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    transition: transform 0.3s ease;
+}
+
+.pop-course-card:hover .course-thumb-placeholder {
+    transform: scale(1.06);
+}
+
+.thumb-tech {
+    background: linear-gradient(135deg, #eef4ff 0%, #dbeafe 100%);
+    color: #0046ad;
+}
+
+.thumb-eng {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    color: #15803d;
+}
+
+.thumb-business {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    color: #b91c1c;
+}
+
+.thumb-finance {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    color: #b45309;
+}
+
+.thumb-data {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+    color: #7e22ce;
+}
+
+.thumb-arts {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    color: #be185d;
+}
+
+.thumb-health {
+    background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+    color: #0e7490;
+}
+
+.thumb-bio {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+    color: #0f766e;
+}
+
+.course-card-body {
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    flex: 1;
+}
+
+.course-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.course-info h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.course-info span {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.arrow-icon-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eef4ff;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+}
+
+.pop-course-card:hover .arrow-icon-circle {
+    background: #0046ad;
+    color: #ffffff;
+}
+
+.bottom-courses-cta-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.explore-courses-btn {
+    background: #0046ad;
+    color: #ffffff;
+    padding: 14px 34px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: none;
+    transition: all 0.25s ease;
+}
+
+.explore-courses-btn:hover {
+    background: #003380;
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   3. ELIGIBILITY CRITERIA
+   ========================================== */
+.eligibility-section {
+    position: relative;
+    width: 100%;
+    padding: 80px 5%;
+    background: #f8fafc;
+}
+
+.eligibility-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.eligibility-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.eligibility-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: normal;
+}
+
+.eligibility-header h2 span {
+    color: #0046ad;
+}
+
+.eligibility-header p {
+    font-size: 15px;
+    color: #475569;
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+.eligibility-card-wrapper {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+/* DESKTOP TABS LAYOUT */
+.desktop-tabs-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 36px;
+}
+
+.tabs-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tab-nav-btn {
+    background: transparent;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    font-family: inherit;
+    width: 100%;
+}
+
+.tab-nav-btn .tab-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.tab-nav-btn .tab-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.tab-nav-btn:hover {
+    background: #f1f5f9;
+}
+
+.tab-nav-btn.active {
+    background: #eef4ff;
+    box-shadow: none;
+}
+
+.tab-nav-btn.active .tab-label,
+.tab-nav-btn.active .tab-num {
+    color: #0046ad;
+}
+
+.tabs-content-area {
+    padding-left: 16px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.tab-pane {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tab-pane.active {
+    display: flex;
+}
+
+.pane-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.tab-pane h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.pane-desc {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.check-list-box {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1px solid #f1f5f9;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.check-item span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.45;
+}
+
+/* MOBILE ACCORDION (HIDDEN ON DESKTOP) */
+.mobile-accordion-layout {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Bottom Counselling Strip */
+.eligibility-counselling-strip {
+    background: #eef4ff;
+    border: 1px solid #c7dcfd;
+    border-radius: 20px;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.strip-text h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+}
+
+.strip-text p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.check-eligibility-btn {
+    background: #0046ad;
+    color: #ffffff;
+    padding: 12px 26px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: all 0.25s ease;
+}
+
+.check-eligibility-btn:hover {
+    background: #003380;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   4. INTAKES & TIMELINE
+   ========================================== */
+.intakes-timeline-section {
+    width: 100%;
+    padding: 80px 5%;
+    background: #ffffff;
+}
+
+.intakes-timeline-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.section-top-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.section-top-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.section-top-header h2 span {
+    color: #0046ad;
+}
+
+.section-top-header p {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.6;
+}
+
+/* Desktop Grid */
+.intakes-desktop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.intake-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.intake-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+    box-shadow: 0 12px 30px rgba(0, 70, 173, 0.08);
+}
+
+.intake-thumb {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.intake-thumb-autumn {
+    background: linear-gradient(135deg, #eef4ff 0%, #dbeafe 100%);
+}
+
+.intake-thumb-winter {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.intake-thumb-spring {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.intake-icon-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.intake-thumb-autumn .intake-icon-badge {
+    color: #0046ad;
+}
+
+.intake-thumb-winter .intake-icon-badge {
+    color: #0284c7;
+}
+
+.intake-thumb-spring .intake-icon-badge {
+    color: #d97706;
+}
+
+.intake-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.intake-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.intake-title-row h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.intake-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.badge-primary {
+    background: #e0ebff;
+    color: #0046ad;
+}
+
+.badge-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.badge-limited {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.intake-desc {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.intake-period {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.intake-period label {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.intake-period strong {
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+/* Mobile Intakes Accordion */
+.intakes-mobile-accordion {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.intake-acc-item {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.intake-acc-header {
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.acc-thumb-mini {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.acc-thumb-mini.intake-thumb-autumn {
+    color: #0046ad;
+}
+
+.acc-thumb-mini.intake-thumb-winter {
+    color: #0284c7;
+}
+
+.acc-thumb-mini.intake-thumb-spring {
+    color: #d97706;
+}
+
+.acc-header-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.acc-header-info h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.acc-toggle-icon {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.intake-acc-body {
+    padding: 0 16px 16px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #64748b;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 12px;
+}
+
+.intake-acc-item.active .intake-acc-body {
+    display: flex;
+}
+
+/* Application Timeline Glass Card */
+.timeline-glass-card {
+    background: #f8fafc;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    padding: 32px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.timeline-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.01em;
+}
+
+.timeline-header h2 span {
+    color: #0046ad;
+}
+
+.timeline-header p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.55;
+}
+
+.timeline-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.timeline-step {
+    display: grid;
+    grid-template-columns: 200px 36px 1fr;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.time-pill {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0046ad;
+    background: #eef4ff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+.timeline-line-node {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timeline-line-node .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0046ad;
+}
+
+.step-details h4 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 2px 0;
+}
+
+.step-details p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Guidance Banner */
+.intake-guidance-banner {
+    background: linear-gradient(90deg, #e0ebff 0%, #f0f7ff 100%);
+    border: 1px solid #c7dcfd;
+    border-radius: 20px;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.banner-text h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+}
+
+.banner-text p {
+    font-size: 13px;
+    color: #475569;
+    margin: 0;
+}
+
+.banner-btn {
+    background: #0046ad;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: all 0.25s ease;
+}
+
+.banner-btn:hover {
+    background: #003380;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   5. COST OF STUDYING & LIVE CONVERTER
+   ========================================== */
+.cost-study-section {
+    width: 100%;
+    padding: 80px 5%;
+    background: #f8fafc;
+}
+
+.cost-study-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 56px;
+    align-items: flex-start;
+}
+
+.cost-study-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cost-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: normal;
+}
+
+.cost-title span {
+    color: #0046ad;
+}
+
+.cost-desc {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.currency-converter-box {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    margin-top: 8px;
+}
+
+.currency-converter-box label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.currency-pills-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.curr-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.curr-pill:hover {
+    background: #e2e8f0;
+}
+
+.curr-pill.active {
+    background: #0046ad;
+    color: #ffffff;
+    border-color: #0046ad;
+    box-shadow: 0 4px 12px rgba(0, 70, 173, 0.2);
+}
+
+.cost-study-right {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.cost-table-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cost-group-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.cost-group-title span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.cost-card-table {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+}
+
+.cost-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 16px;
+}
+
+.cost-row:last-child {
+    border-bottom: none;
+}
+
+.program-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.cost-value {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cost-disclaimer {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   6. PERSONALIZED GUIDANCE FORM
+   ========================================== */
+.guidance-form-section {
+    width: 100%;
+    padding: 80px 5%;
+    background: #ffffff;
+}
+
+.guidance-form-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.guidance-info-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.guidance-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.guidance-title span {
+    color: #0046ad;
+}
+
+.guidance-subtitle {
+    font-size: 15px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.guidance-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.guidance-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eef4ff;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.guidance-feature-list span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.guidance-form-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 36px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(0, 70, 173, 0.06);
+}
+
+#leadCaptureForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-input {
+    width: 100%;
+    min-height: 48px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f172a;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: #0046ad;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 70, 173, 0.1);
+}
+
+.custom-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px;
+    padding-right: 36px;
+}
+
+.phone-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.country-code-select-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0 10px 0 12px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.flag-icon-mini {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    object-fit: cover;
+    margin-right: 6px;
+}
+
+.code-select {
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    padding-right: 14px;
+}
+
+.code-arrow {
+    font-size: 10px;
+    color: #64748b;
+    position: absolute;
+    right: 8px;
+    pointer-events: none;
+}
+
+.phone-number-input {
+    flex: 1;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 84px;
+    padding-top: 12px;
+}
+
+.submit-guidance-btn {
+    background: #0046ad;
+    color: #ffffff;
+    border: none;
+    min-height: 50px;
+    padding: 14px 24px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+    margin-top: 4px;
+}
+
+.submit-guidance-btn:hover {
+    background: #003380;
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.form-footer-note {
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* ==========================================
+   7. RESPONSIVE BREAKPOINTS
+   ========================================== */
+
+/* Tablet & Small Laptop (1024px) */
+@media (max-width: 1024px) {
+    .uzb-hero-container, .uae-hero-container {
+        grid-template-columns: 1fr 340px;
+        gap: 32px;
+    }
+
+    .courses-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .desktop-tabs-layout {
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+    }
+
+    .cost-study-container {
+        grid-template-columns: 360px 1fr;
+        gap: 36px;
+    }
+
+    .guidance-form-container {
+        grid-template-columns: 380px 1fr;
+        gap: 36px;
+    }
+}
+
+/* Tablet (992px & below) */
+@media (max-width: 992px) {
+    .uzb-hero-section, .uae-hero-section {
+        padding: 50px 5% 40px;
+    }
+
+    .uzb-hero-overlay, .uae-hero-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(240, 247, 255, 0.96) 0%,
+            rgba(240, 247, 255, 0.92) 60%,
+            rgba(240, 247, 255, 0.85) 100%
+        );
+    }
+
+    .uzb-hero-container, .uae-hero-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .uzb-hero-title, .uae-hero-title {
+        font-size: 40px;
+    }
+
+    .uzb-stats-bar, .uae-stats-bar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .stat-box:nth-child(3) {
+        border-right: none;
+    }
+
+    .stat-box:nth-child(4),
+    .stat-box:nth-child(5) {
+        border-right: 1px solid #f1f5f9;
+    }
+
+    .stat-box:last-child {
+        border-right: none;
+    }
+
+    .pop-courses-section,
+    .eligibility-section,
+    .intakes-timeline-section,
+    .cost-study-section,
+    .guidance-form-section {
+        padding: 60px 5%;
+    }
+
+    .pop-courses-header h2,
+    .eligibility-header h2,
+    .section-top-header h2,
+    .cost-title,
+    .guidance-title {
+        font-size: 28px;
+    }
+
+    /* Eligibility: Switch to Mobile Accordion */
+    .desktop-tabs-layout {
+        display: none;
+    }
+
+    .mobile-accordion-layout {
+        display: flex;
+    }
+
+    .accordion-item {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+    }
+
+    .accordion-header {
+        width: 100%;
+        padding: 16px 18px;
+        background: #ffffff;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+    }
+
+    .accordion-item.active .accordion-header {
+        background: #eef4ff;
+    }
+
+    .acc-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .accordion-item.active .acc-title {
+        color: #0046ad;
+    }
+
+    .acc-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .acc-num {
+        font-size: 12px;
+        color: #94a3b8;
+        font-weight: 600;
+    }
+
+    .acc-icon {
+        font-size: 12px;
+        color: #0046ad;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #eef4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .accordion-body {
+        padding: 16px 18px 20px;
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .accordion-item.active .accordion-body {
+        display: flex;
+    }
+
+    .eligibility-counselling-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .check-eligibility-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Intakes: Switch to Mobile Accordion */
+    .intakes-desktop-grid {
+        display: none;
+    }
+
+    .intakes-mobile-accordion {
+        display: flex;
+    }
+
+    .timeline-step {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px 16px;
+    }
+
+    .timeline-line-node {
+        display: none;
+    }
+
+    .intake-guidance-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .banner-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Cost split to stacked */
+    .cost-study-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* Guidance Form stacked */
+    .guidance-form-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .guidance-form-card {
+        padding: 26px;
+    }
+}
+
+/* Mobile & Small Screens (768px & below) */
+@media (max-width: 768px) {
+    .uzb-hero-title, .uae-hero-title {
+        font-size: 34px;
+    }
+
+    .uzb-stats-bar, .uae-stats-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .stat-box {
+        border-right: none;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 8px 6px;
+    }
+
+    .stat-box:nth-child(odd) {
+        border-right: 1px solid #f1f5f9;
+    }
+
+    .stat-box:last-child {
+        grid-column: span 2;
+        border-bottom: none;
+        border-right: none;
+    }
+
+    .courses-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-row-2col {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-input {
+        font-size: 16px; /* Prevents auto-zoom on iOS Safari */
+    }
+
+    .explore-courses-btn {
+        width: 100%;
+    }
+}
+
+/* Small Mobile (390px & 360px) */
+@media (max-width: 480px) {
+    .uzb-hero-section, .uae-hero-section {
+        padding: 36px 4% 32px;
+    }
+
+    .uzb-hero-title, .uae-hero-title {
+        font-size: 30px;
+    }
+
+    .uzb-hero-subtitle, .uae-hero-subtitle {
+        font-size: 15px;
+    }
+
+    .uzb-hero-ctas, .uae-hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-primary-blue,
+    .btn-secondary-white {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .uzb-info-card, .uae-info-card {
+        padding: 18px;
+    }
+
+    .uzb-stats-bar, .uae-stats-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-box,
+    .stat-box:nth-child(odd) {
+        border-right: none;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 10px;
+    }
+
+    .stat-box:last-child {
+        grid-column: span 1;
+        border-bottom: none;
+    }
+
+    .pop-courses-header h2,
+    .eligibility-header h2,
+    .section-top-header h2,
+    .cost-title,
+    .guidance-title {
+        font-size: 24px;
+    }
+
+    .cost-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 14px 16px;
+    }
+
+    .cost-value {
+        text-align: left;
+    }
+
+    .guidance-form-card {
+        padding: 20px 16px;
+    }
+
+    .currency-pills-row {
+        gap: 6px;
+    }
+
+    .curr-pill {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================================================================
+   STAR OVERSEAS — EMBEDDED COUNTRY COMMON STYLES FOR KAZAKHSTAN
+   ========================================================================== */
+/* ==========================================================================
+   STAR OVERSEAS — DESTINATION PAGES COMMON ENHANCED STYLING
+   ========================================================================== */
+
+/* Universal Typography & Box Sizing */
+html, body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Thumb category placeholder gradients */
+.thumb-science { background: linear-gradient(135deg, #e0f2fe, #bae6fd) !important; color: #0284c7 !important; }
+.thumb-creative { background: linear-gradient(135deg, #fef3c7, #fde68a) !important; color: #d97706 !important; }
+.thumb-law { background: linear-gradient(135deg, #f3e8ff, #e9d5ff) !important; color: #7c3aed !important; }
+.thumb-health { background: linear-gradient(135deg, #e0e7ff, #c7d2fe) !important; color: #4338ca !important; }
+.thumb-business { background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important; color: #16a34a !important; }
+.thumb-tech { background: linear-gradient(135deg, #ffedd5, #fed7aa) !important; color: #ea580c !important; }
+
+/* ==========================================
+   1. WHY STUDY IN DESTINATION (WHY-CARDS-GRID)
+   ========================================== */
+.why-uae-section {
+    padding: 72px 5%;
+    background-color: #ffffff;
+    width: 100%;
+}
+
+.why-uae-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.why-uae-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.why-uae-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.25;
+}
+
+.why-uae-header h2 span {
+    color: #0046ad;
+}
+
+.why-uae-header p {
+    font-size: 15px;
+    color: #64748b;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.why-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.why-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 32px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.3s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-5px);
+    background: #ffffff;
+    border-color: #0046ad;
+    box-shadow: 0 14px 35px rgba(0, 70, 173, 0.08);
+}
+
+.card-icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #eef4ff;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.why-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.why-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ==========================================
+   2. ELIGIBILITY CRITERIA CARDS (COST-CARDS-GRID)
+   ========================================== */
+.living-costs-section {
+    padding: 72px 5%;
+    background-color: #f8fafc;
+    width: 100%;
+}
+
+.living-costs-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.living-costs-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.living-costs-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.25;
+}
+
+.living-costs-header h2 span {
+    color: #0046ad;
+}
+
+.living-costs-header p {
+    font-size: 15px;
+    color: #64748b;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.cost-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.cost-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.25s ease;
+}
+
+.cost-card:hover {
+    transform: translateY(-4px);
+    border-color: #0046ad;
+    box-shadow: 0 12px 30px rgba(0, 70, 173, 0.07);
+}
+
+.cost-card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #eef4ff;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.cost-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.cost-card p {
+    font-size: 13.5px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ==========================================
+   3. ACADEMIC INTAKES SECTION (INTAKES-GRID)
+   ========================================== */
+.intakes-section {
+    padding: 72px 5%;
+    background-color: #ffffff;
+    width: 100%;
+}
+
+.intakes-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.intakes-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.intakes-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.25;
+}
+
+.intakes-header h2 span {
+    color: #0046ad;
+}
+
+.intakes-header p {
+    font-size: 15px;
+    color: #64748b;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.intakes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.intake-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: all 0.25s ease;
+}
+
+.intake-card:hover {
+    border-color: #0046ad;
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(0, 70, 173, 0.08);
+}
+
+.intake-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.intake-tag {
+    align-self: flex-start;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #eef4ff;
+    color: #0046ad;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.intake-card-top h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.intake-dates {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0046ad;
+}
+
+.intake-desc {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.intake-period {
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.intake-period label {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.intake-period strong {
+    font-size: 14.5px;
+    color: #0f172a;
+    font-weight: 800;
+}
+
+/* ==========================================
+   4. COST OF STUDY TABLE & CURRENCY SWITCHER
+   ========================================== */
+.cost-study-section {
+    padding: 72px 5%;
+    background-color: #f8fafc;
+    width: 100%;
+}
+
+.cost-study-container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.cost-study-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.cost-study-header h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.25;
+}
+
+.cost-study-header h2 span {
+    color: #0046ad;
+}
+
+.cost-study-header p {
+    font-size: 15px;
+    color: #64748b;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.cost-currency-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.currency-toggle-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.currency-toggle-btn.active,
+.currency-toggle-btn:hover {
+    background: #0046ad;
+    color: #ffffff;
+    border-color: #0046ad;
+}
+
+.cost-table-wrapper {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    text-align: left;
+}
+
+.cost-table thead tr {
+    background: #f1f5f9;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+
+.cost-table th {
+    padding: 18px 24px;
+    font-weight: 800;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.cost-table td {
+    padding: 18px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 14.5px;
+}
+
+.cost-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cost-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ==========================================
+   5. COUNSELLING BANNER SECTION
+   ========================================== */
+.counsel-banner-section {
+    padding: 72px 5%;
+    background-color: #f0f7ff;
+    width: 100%;
+}
+
+.counsel-banner-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 56px 40px;
+    box-shadow: 0 12px 40px rgba(0, 70, 173, 0.08);
+    border: 1px solid #dbeafe;
+    text-align: center;
+}
+
+.counsel-banner-content {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.counsel-banner-content h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+}
+
+.counsel-banner-content h2 span {
+    color: #0046ad;
+}
+
+.counsel-banner-content p {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.7;
+    margin: 0 auto 24px;
+}
+
+/* ==========================================
+   6. RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 992px) {
+    .why-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .cost-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .why-cards-grid,
+    .cost-cards-grid,
+    .intakes-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .why-uae-section,
+    .living-costs-section,
+    .intakes-section,
+    .counsel-banner-section,
+    .cost-study-section {
+        padding: 48px 16px;
+    }
+    .counsel-banner-container {
+        padding: 36px 20px;
+    }
+    .why-uae-header h2,
+    .living-costs-header h2,
+    .intakes-header h2,
+    .cost-study-header h2,
+    .counsel-banner-content h2 {
+        font-size: 26px;
+    }
+    .cost-table th,
+    .cost-table td {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   7. TABLE CURRENCY COLUMNS & UTILITIES
+   ========================================== */
+.col-cost-egp-head, .col-cost-gel-head, .col-cost-kzt-head, .col-cost-npr-head, .col-cost-rub-head,
+.col-cost-inr-head {
+    font-weight: 800;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.col-cost-egp, .col-cost-gel, .col-cost-kzt, .col-cost-npr, .col-cost-rub,
+.col-cost-inr {
+    font-weight: 600;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.col-cost-active {
+    background-color: #eef4ff !important;
+    color: #0046ad !important;
+    font-weight: 700 !important;
+}
+
+.search-trigger-btn {
+    cursor: pointer;
+}
+
+.popup-section {
+    margin-bottom: 24px;
+}
+
+.acc-title-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* ==========================================
+   UNIVERSITY CARD THUMBNAIL REAL IMAGES
+   ========================================== */
+.course-card-thumb {
+    width: 100% !important;
+    height: 170px !important;
+    overflow: hidden !important;
+    background: #e2e8f0 !important;
+    position: relative !important;
+}
+
+.course-card-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.4s ease !important;
+}
+
+.pop-course-card:hover .course-card-thumb img {
+    transform: scale(1.08) !important;
+}

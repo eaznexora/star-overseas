@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enquiry Portal | Star Overseas Education Consultants</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/enquiry.css">
+    <link rel="stylesheet" href="style/motion.css">
+</head>
+
+<body class="enquiry-page-body">
+
+    <!-- BRAND TOP HEADER -->
+    <header class="enquiry-brand-header">
+        <div class="brand-header-container">
+            <a href="index.html" class="brand-logo-link">
+                <img src="asset/images/star-overseas-logo.png" alt="Star Overseas Education Consultants"
+                    class="brand-logo-img" />
+            </a>
+            <div class="brand-badge-right">
+                <i class="fa-solid fa-shield-halved"></i> Official Application Portal
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER WITH FIXED CARD HEIGHT -->
+    <main class="enquiry-portal-wrapper">
+        <div class="enquiry-card">
+
+            <!-- CARD HEADER & PROGRESS BAR -->
+            <div class="enquiry-card-header">
+                <a href="index.html" class="brand-back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Website
+                </a>
+                <div class="step-progress-wrapper">
+                    <div class="progress-bar-track">
+                        <div class="progress-bar-fill" id="progressBarFill" style="width: 6.25%;"></div>
+                    </div>
+                    <span class="step-counter-text" id="stepCounterText">Step 1 of 16</span>
+                </div>
+            </div>
+
+            <!-- PREFILL CONTEXT BADGE -->
+            <div class="context-prefill-badge hidden" id="contextPrefillBadge">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="contextBadgeText">Enquiring for Middlesex University Dubai</span>
+            </div>
+
+            <!-- FORM & SLIDES VIEWPORT -->
+            <form id="starEnquiryForm" novalidate onsubmit="return false;">
+                <div class="enquiry-viewport">
+
+                    <!-- STEP 1: STUDY GOAL -->
+                    <div class="enquiry-step active" data-step="1">
+                        <h1 class="step-title">What would you like to study abroad for?</h1>
+                        <p class="step-desc">Select your target academic degree level to customize your evaluation.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="studyGoal" value="Undergraduate degree" required />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-graduation-cap choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Undergraduate degree</strong>
+                                        <span>Bachelor's programs (3-4 years)</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="studyGoal" value="Master's / postgraduate degree" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-user-graduate choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Master's / postgraduate degree</strong>
+                                        <span>MSc, MA, MEng programs (1-2 years)</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="studyGoal" value="MBA" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-briefcase choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>MBA</strong>
+                                        <span>Master of Business Administration</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="studyGoal" value="MBBS / Medicine" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-user-doctor choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>MBBS / Medicine</strong>
+                                        <span>Medical degree programs</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="studyGoal" value="Foundation / pathway programme" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-book-open choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Foundation / pathway programme</strong>
+                                        <span>Preparatory diploma routes</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="studyGoal" value="I'm exploring my options" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-compass choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>I'm exploring my options</strong>
+                                        <span>Need expert counseling to decide</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step1Error"></span>
+                    </div>
+
+                    <!-- STEP 2: PREFERRED DESTINATIONS -->
+                    <div class="enquiry-step" data-step="2">
+                        <h2 class="step-title">Where would you like to study?</h2>
+                        <p class="step-desc">Select one or more preferred country destinations.</p>
+
+                        <div class="options-grid-3col">
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="UK" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/gb.png" alt="UK Flag" />
+                                    <span>UK</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Australia" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" />
+                                    <span>Australia</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Germany" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" />
+                                    <span>Germany</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Bangladesh" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/bd.png" alt="Bangladesh Flag" />
+                                    <span>Bangladesh</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Uzbekistan" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan Flag" />
+                                    <span>Uzbekistan</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="UAE" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/ae.png" alt="UAE Flag" />
+                                    <span>UAE</span>
+                                </div>
+                            </label>
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Russia" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/ru.png" alt="Russia Flag" />
+                                    <span>Russia</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Georgia" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/ge.png" alt="Georgia Flag" />
+                                    <span>Georgia</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Egypt" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/eg.png" alt="Egypt Flag" />
+                                    <span>Egypt</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Kazakhstan" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/kz.png" alt="Kazakhstan Flag" />
+                                    <span>Kazakhstan</span>
+                                </div>
+                            </label>
+
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="destinations" value="Nepal" />
+                                <div class="choice-box-mini">
+                                    <img src="https://flagcdn.com/w40/np.png" alt="Nepal Flag" />
+                                    <span>Nepal</span>
+                                </div>
+                            </label>
+
+                        </div>
+
+                        <div class="not-sure-option-row">
+                            <label class="choice-card-checkbox single-check">
+                                <input type="checkbox" name="destinations" value="Not sure — help me choose"
+                                    id="destNotSure" />
+                                <div class="choice-box-strip">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    <span>Not sure — help me choose during counselling</span>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step2Error"></span>
+                    </div>
+
+                    <!-- STEP 3: SUBJECT AREA -->
+                    <div class="enquiry-step" data-step="3">
+                        <h2 class="step-title">What would you like to study?</h2>
+                        <p class="step-desc">Select your target field or specific course discipline.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="MBBS / Medicine & Healthcare" required />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-user-doctor choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>MBBS / Medicine & Healthcare</strong>
+                                        <span>Clinical & medical programs</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Computer Science / IT" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-laptop-code choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Computer Science / IT</strong>
+                                        <span>Software, web & cloud systems</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Artificial Intelligence / Data Science" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-brain choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>AI & Data Science</strong>
+                                        <span>Machine learning & analytics</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Engineering" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-gears choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Engineering</strong>
+                                        <span>Mechanical, civil, electrical & more</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Business / Management" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-chart-line choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Business / Management</strong>
+                                        <span>Finance, marketing & management</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Law" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-scale-balanced choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Law & Legal Studies</strong>
+                                        <span>LLB, LLM & international law</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Arts / Design / Media" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-palette choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Arts / Design / Media</strong>
+                                        <span>Architecture, media & creative arts</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="subjectArea" value="Not decided" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-compass choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Not decided yet</strong>
+                                        <span>Need expert counseling to choose</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step3Error"></span>
+                    </div>
+
+                    <!-- STEP 4: BOARD / QUALIFICATION -->
+                    <div class="enquiry-step" data-step="4">
+                        <h2 class="step-title">Your Qualification Background</h2>
+                        <p class="step-desc">Select your current or completed qualification board/type.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="boardType" value="CBSE Board" required />
+                                <div class="choice-box"><strong>CBSE Board</strong></div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="boardType" value="ICSE / ISC Board" />
+                                <div class="choice-box"><strong>ICSE / ISC Board</strong></div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="boardType" value="State Board" />
+                                <div class="choice-box"><strong>State Board</strong></div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="boardType" value="IB Diploma / A Levels" />
+                                <div class="choice-box"><strong>IB Diploma / A Levels</strong></div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="boardType" value="Bachelor's Degree" />
+                                <div class="choice-box"><strong>Bachelor's Degree</strong></div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="boardType" value="Other" />
+                                <div class="choice-box"><strong>Other</strong></div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step4Error"></span>
+                    </div>
+
+                    <!-- STEP 5: ACADEMIC MARKS & LEVEL -->
+                    <div class="enquiry-step" data-step="5">
+                        <h2 class="step-title">Academic Result / Percentage</h2>
+                        <p class="step-desc">Select the academic level and enter your achieved percentage/marks.</p>
+
+                        <div class="form-fields-stack">
+                            <div class="form-group">
+                                <label class="input-label">Select Academic Level *</label>
+                                <div class="options-grid-2col">
+                                    <label class="choice-card">
+                                        <input type="radio" name="academicLevel" value="Grade 12th" checked required />
+                                        <div class="choice-box mini-card"><strong>Grade 12th / High School</strong>
+                                        </div>
+                                    </label>
+                                    <label class="choice-card">
+                                        <input type="radio" name="academicLevel" value="Bachelor's Degree" />
+                                        <div class="choice-box mini-card"><strong>Bachelor's Degree</strong></div>
+                                    </label>
+                                    <label class="choice-card">
+                                        <input type="radio" name="academicLevel" value="Grade 10th" />
+                                        <div class="choice-box mini-card"><strong>Grade 10th</strong></div>
+                                    </label>
+                                    <label class="choice-card">
+                                        <input type="radio" name="academicLevel" value="Master's Degree" />
+                                        <div class="choice-box mini-card"><strong>Master's Degree</strong></div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="scoreInputWrapper">
+                                <label class="input-label" id="scoreInputLabel">Percentage / Marks Obtained (%)
+                                    *</label>
+                                <input type="text" name="academicScore" id="academicScoreInput"
+                                    class="standard-text-input numbers-only-field" placeholder="e.g. 85"
+                                    maxlength="5" />
+                                <span class="input-hint">Numbers only (e.g. 85 or 85.5).</span>
+                            </div>
+
+                            <div class="checkbox-option-wrapper">
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" name="resultsAwaited" id="resultsAwaitedCheck"
+                                        value="Results awaited" />
+                                    <span>My final results are currently awaited / pending</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span class="field-error-msg" id="step5Error"></span>
+                    </div>
+
+                    <!-- STEP 6: ENGLISH TEST -->
+                    <div class="enquiry-step" data-step="6">
+                        <h2 class="step-title">Have you taken an English language test?</h2>
+                        <p class="step-desc">Select your status regarding standardized English proficiency tests.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="englishTest" value="IELTS" required />
+                                <div class="choice-box"><strong>IELTS Academic</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="englishTest" value="TOEFL" />
+                                <div class="choice-box"><strong>TOEFL iBT</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="englishTest" value="PTE" />
+                                <div class="choice-box"><strong>PTE Academic</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="englishTest" value="Not yet" />
+                                <div class="choice-box"><strong>Not taken yet</strong></div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step6Error"></span>
+                    </div>
+
+                    <!-- STEP 7: INTAKE -->
+                    <div class="enquiry-step" data-step="7">
+                        <h2 class="step-title">When would you like to start your studies?</h2>
+                        <p class="step-desc">Select your target intake semester.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="targetIntake" value="September 2026" required />
+                                <div class="choice-box">
+                                    <div class="choice-text-col"><strong>September 2026</strong><span>Autumn
+                                            Intake</span></div>
+                                </div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="targetIntake" value="January 2027" />
+                                <div class="choice-box">
+                                    <div class="choice-text-col"><strong>January 2027</strong><span>Winter / Spring
+                                            Intake</span></div>
+                                </div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="targetIntake" value="May 2027" />
+                                <div class="choice-box">
+                                    <div class="choice-text-col"><strong>May 2027</strong><span>Summer Intake</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="targetIntake" value="Flexible / Not decided" />
+                                <div class="choice-box">
+                                    <div class="choice-text-col"><strong>Flexible / Not decided</strong><span>Planning
+                                            for future terms</span></div>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step7Error"></span>
+                    </div>
+
+                    <!-- STEP 8: BUDGET -->
+                    <div class="enquiry-step" data-step="8">
+                        <h2 class="step-title">What is your approximate annual study budget?</h2>
+                        <p class="step-desc">Select currency and estimated annual tuition budget.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="tuitionBudget" value="Under ₹12 Lakhs / $15,000" required />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-wallet choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Under ₹12 Lakhs / $15,000</strong>
+                                        <span>Affordable & budget-friendly universities</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="tuitionBudget" value="₹12 – ₹20 Lakhs / $15,000 – $25,000" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-coins choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>₹12 – ₹20 Lakhs / $15,000 – $25,000</strong>
+                                        <span>Mid-range tuition & public/private options</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="tuitionBudget" value="₹20 Lakhs+ / $25,000+" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-building-columns choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>₹20 Lakhs+ / $25,000+</strong>
+                                        <span>Top-ranked & premier global universities</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="tuitionBudget" value="Flexible / Need guidance" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-hand-holding-dollar choice-icon"></i>
+                                    <div class="choice-text-col">
+                                        <strong>Flexible / Need guidance</strong>
+                                        <span>Open to scholarship & loan options</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step8Error"></span>
+                    </div>
+
+                    <!-- STEP 9: FUNDING PLAN -->
+                    <div class="enquiry-step" data-step="9">
+                        <h2 class="step-title">How do you plan to fund your education?</h2>
+                        <p class="step-desc">Select primary financial funding source.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="fundingPlan" value="Family / self-funded" required />
+                                <div class="choice-box"><strong>Family / Self-funded</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="fundingPlan" value="Education loan" />
+                                <div class="choice-box"><strong>Education Loan Assistance</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="fundingPlan" value="Scholarship" />
+                                <div class="choice-box"><strong>Scholarship / Merit Grant</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="fundingPlan" value="Combination" />
+                                <div class="choice-box"><strong>Combination of Sources</strong></div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step9Error"></span>
+                    </div>
+
+                    <!-- STEP 10: JOURNEY STAGE -->
+                    <div class="enquiry-step" data-step="10">
+                        <h2 class="step-title">Where are you in your study-abroad journey?</h2>
+                        <p class="step-desc">Help us understand your current application readiness.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="journeyStage" value="Just exploring" required />
+                                <div class="choice-box"><strong>Just exploring options</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="journeyStage" value="Shortlisting universities" />
+                                <div class="choice-box"><strong>Shortlisting universities</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="journeyStage" value="Preparing documents" />
+                                <div class="choice-box"><strong>Preparing documents</strong></div>
+                            </label>
+                            <label class="choice-card">
+                                <input type="radio" name="journeyStage" value="Ready to apply" />
+                                <div class="choice-box"><strong>Ready to submit applications</strong></div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step10Error"></span>
+                    </div>
+
+                    <!-- STEP 11: PREFERRED SUPPORT -->
+                    <div class="enquiry-step" data-step="11">
+                        <h2 class="step-title">What would you like help with?</h2>
+                        <p class="step-desc">Select all services you require guidance on.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="supportNeeded" value="University selection" />
+                                <div class="choice-box"><span>University selection</span></div>
+                            </label>
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="supportNeeded" value="Course selection" />
+                                <div class="choice-box"><span>Course selection</span></div>
+                            </label>
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="supportNeeded" value="Scholarships" />
+                                <div class="choice-box"><span>Scholarship options</span></div>
+                            </label>
+                            <label class="choice-card-checkbox">
+                                <input type="checkbox" name="supportNeeded" value="Visa guidance" />
+                                <div class="choice-box"><span>Visa guidance</span></div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step11Error"></span>
+                    </div>
+
+                    <!-- STEP 12: REFERRAL SOURCE -->
+                    <div class="enquiry-step" data-step="12">
+                        <h2 class="step-title">Where did you hear about us?</h2>
+                        <p class="step-desc">Help us understand how you discovered Star Overseas.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="referralSource" value="Instagram / Social Media" required />
+                                <div class="choice-box">
+                                    <i class="fa-brands fa-instagram choice-icon"></i>
+                                    <div class="choice-text-col"><strong>Instagram / Social Media</strong></div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="referralSource" value="Google Search" />
+                                <div class="choice-box">
+                                    <i class="fa-brands fa-google choice-icon"></i>
+                                    <div class="choice-text-col"><strong>Google Search</strong></div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="referralSource" value="Friend or Family Referral" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-users choice-icon"></i>
+                                    <div class="choice-text-col"><strong>Friend / Family Recommendation</strong></div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="referralSource" value="Educational Fair / Event" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-calendar-check choice-icon"></i>
+                                    <div class="choice-text-col"><strong>Education Fair / Seminar</strong></div>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step12Error"></span>
+                    </div>
+
+                    <!-- STEP 13: CONTACT DETAILS -->
+                    <div class="enquiry-step" data-step="13">
+                        <h2 class="step-title">Your Contact Details</h2>
+                        <p class="step-desc">Enter your verified details so our advisors can contact you.</p>
+
+                        <div class="form-fields-stack">
+                            <div class="form-group">
+                                <label class="input-label">Full Name *</label>
+                                <input type="text" name="fullName" id="fullNameInput" class="standard-text-input"
+                                    placeholder="e.g. Mohammed Ameen Khan" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="input-label">Email Address *</label>
+                                <input type="email" name="emailAddress" id="emailInput" class="standard-text-input"
+                                    placeholder="name@example.com" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label class="input-label">Phone / WhatsApp Number *</label>
+                                <div class="phone-input-group">
+                                    <div class="country-code-selector">
+                                        <img src="https://flagcdn.com/w40/in.png" alt="India Flag" id="phoneFlagImg"
+                                            class="mini-flag-icon" />
+                                        <select name="countryCode" id="countryCodeSelect" class="code-select-native">
+                                            <option value="+91" data-flag="in" selected>+91 (IND)</option>
+                                            <option value="+971" data-flag="ae">+971 (UAE)</option>
+                                            <option value="+1" data-flag="us">+1 (USA/CAN)</option>
+                                            <option value="+44" data-flag="gb">+44 (UK)</option>
+                                        </select>
+                                    </div>
+                                    <input type="text" name="phoneNumber" id="phoneNumberInput"
+                                        class="standard-text-input phone-field numbers-only-field"
+                                        placeholder="9876543210" required />
+                                </div>
+                            </div>
+                        </div>
+                        <span class="field-error-msg" id="step13Error"></span>
+                    </div>
+
+                    <!-- STEP 14: PREFERRED CONTACT METHOD -->
+                    <div class="enquiry-step" data-step="14">
+                        <h2 class="step-title">How would you prefer us to reach you?</h2>
+                        <p class="step-desc">Select your preferred channel of communication.</p>
+
+                        <div class="options-grid-2col">
+                            <label class="choice-card">
+                                <input type="radio" name="contactMethod" value="WhatsApp" required />
+                                <div class="choice-box">
+                                    <i class="fa-brands fa-whatsapp choice-icon green-icon"></i>
+                                    <div class="choice-text-col"><strong>WhatsApp Message</strong></div>
+                                </div>
+                            </label>
+
+                            <label class="choice-card">
+                                <input type="radio" name="contactMethod" value="Phone call" />
+                                <div class="choice-box">
+                                    <i class="fa-solid fa-phone choice-icon blue-icon"></i>
+                                    <div class="choice-text-col"><strong>Direct Phone Call</strong></div>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step14Error"></span>
+                    </div>
+
+                    <!-- STEP 15: REVIEW & SUMMARY TABLE (RESTORED TABLE GRID) -->
+                    <div class="enquiry-step" data-step="15">
+                        <h2 class="step-title">Review Your Application Summary</h2>
+                        <p class="step-desc">Verify your entered information before submitting.</p>
+
+                        <div class="review-summary-table-box" id="reviewSummaryContent">
+                            <!-- Summary Table Auto-Generated via JS Engine -->
+                        </div>
+
+                        <div class="consent-checkbox-stack">
+                            <label class="checkbox-inline required-consent">
+                                <input type="checkbox" name="privacyConsent" id="privacyConsentCheck" required />
+                                <span>I agree to the <a href="#" target="_blank">Privacy Policy</a> and consent to be
+                                    contacted by Star Overseas counsellors regarding this enquiry. *</span>
+                            </label>
+                        </div>
+                        <span class="field-error-msg" id="step15Error"></span>
+                    </div>
+
+                    <!-- STEP 16: SUBMISSION CONFIRMATION -->
+                    <div class="enquiry-step" data-step="16">
+                        <div class="confirmation-success-box">
+                            <div class="success-icon-badge">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h2 class="success-title">Enquiry Submitted Successfully!</h2>
+                            <p class="success-desc">
+                                Thank you for reaching out to Star Overseas. Your enquiry reference number is: <strong
+                                    id="referenceNumDisplay">SOE-892401</strong>.
+                            </p>
+
+                            <div class="next-steps-info-card">
+                                <h4>What happens next?</h4>
+                                <ul>
+                                    <li>Our senior study abroad counselor will review your profile.</li>
+                                    <li>You will receive a personalized response via your selected preferred contact
+                                        method within 24 business hours.</li>
+                                </ul>
+                            </div>
+
+                            <div class="confirmation-cta-actions">
+                                <a href="index.html" class="btn-return-home">Return to Homepage</a>
+                                <a href="https://wa.me/97141234567" target="_blank" class="btn-whatsapp-direct">
+                                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CONTROLS FOOTER (FIXED STICKY AT BOTTOM OF CONTAINER) -->
+                <footer class="enquiry-controls-footer" id="formControlsFooter">
+                    <button type="button" class="btn-step-prev" id="prevStepBtn" disabled>
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+
+                    <button type="button" class="btn-step-next" id="nextStepBtn">
+                        Continue <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button type="button" class="btn-step-submit hidden" id="submitFormBtn">
+                        Submit Enquiry <i class="fa-solid fa-check"></i>
+                    </button>
+                </footer>
+
+            </form>
+
+        </div>
+    </main>
+
+    <script src="js/enquiry-engine.js"></script>
+    <script src="js/custom-select.js"></script>
+    <script src="js/motion.js"></script>
+</body>
+
+</html>

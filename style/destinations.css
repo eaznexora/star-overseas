@@ -1,0 +1,393 @@
+/* ==========================================
+   DESTINATIONS PAGE STYLES (CLEAN & MINIMAL)
+   ========================================== */
+
+/* Hero Section */
+.dest-hero-section {
+    width: 100%;
+    padding: 40px 5% 50px;
+    background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.dest-hero-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 580px;
+    gap: 40px;
+    align-items: center;
+}
+
+.dest-hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.breadcrumb i {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.breadcrumb .active {
+    color: #0046ad;
+    font-weight: 700;
+}
+
+.dest-hero-title {
+    font-size: 46px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    line-height: 1.15;
+}
+
+.dest-hero-title span {
+    color: #0046ad;
+}
+
+.dest-hero-subtitle {
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0;
+}
+
+/* Map Image Box (No Pins or Overlays Coded) */
+.dest-map-wrapper {
+    width: 100%;
+    max-width: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.full-map-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 70, 173, 0.05));
+}
+
+/* ==========================================
+   CARDS GRID SECTION
+   ========================================== */
+.dest-grid-section {
+    width: 100%;
+    padding: 50px 5% 80px;
+    background: #ffffff;
+}
+
+.dest-grid-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.dest-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.sub-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0046ad;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.head-left h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+}
+
+.head-right-text {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    max-width: 480px;
+    line-height: 1.5;
+}
+
+/* 3-Columns Grid Desktop */
+.dest-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.dest-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dest-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 70, 173, 0.1);
+}
+
+.card-image-box {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.dest-card:hover .card-image-box img {
+    transform: scale(1.05);
+}
+
+.card-content-box {
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    flex: 1;
+}
+
+.flag-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.flag-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-text-group {
+    flex: 1;
+    padding-right: 36px;
+}
+
+.card-text-group h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 4px 0;
+}
+
+.card-text-group p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.arrow-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    transition: all 0.25s ease;
+}
+
+.dest-card:hover .arrow-circle {
+    background: #0046ad;
+    color: #ffffff;
+}
+
+/* Bottom Counselling Banner Strip */
+.dest-counselling-strip {
+    background: linear-gradient(135deg, #eef5ff 0%, #ffffff 100%);
+    border: 1px solid #dbeaff;
+    border-radius: 24px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 10px 30px rgba(0, 70, 173, 0.05);
+}
+
+.strip-icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0046ad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 15px rgba(0, 70, 173, 0.1);
+    flex-shrink: 0;
+}
+
+.strip-text-box {
+    flex: 1;
+}
+
+.strip-text-box h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 4px 0;
+}
+
+.strip-text-box p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.strip-cta-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #0046ad;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    box-shadow: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.strip-cta-btn:hover {
+    background: #003380;
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE (MAX-WIDTH: 992PX)
+   ========================================== */
+@media (max-width: 992px) {
+    .dest-hero-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .dest-hero-title {
+        font-size: 32px;
+    }
+
+    .dest-map-wrapper {
+        max-width: 100%;
+    }
+
+    .dest-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .dest-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .card-image-box {
+        height: 150px;
+    }
+
+    .card-content-box {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .card-text-group h3 {
+        font-size: 16px;
+    }
+
+    .card-text-group p {
+        font-size: 11px;
+    }
+
+    .arrow-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+        right: 14px;
+        top: 14px;
+    }
+
+    .dest-counselling-strip {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .strip-icon-box {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .strip-text-box h3 {
+        font-size: 16px;
+    }
+
+    .strip-text-box p {
+        font-size: 12px;
+    }
+
+    .strip-cta-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dest-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

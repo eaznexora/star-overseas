@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massachusetts Institute of Technology (MIT) | Star Overseas</title>
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/university.css">
+    <link rel="stylesheet" href="../sections/header.css">
+    <link rel="stylesheet" href="../sections/footer.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER SECTION ================= -->
+    <!-- HEADER START -->
+    <header>
+        <!-- Paste your existing Header HTML code here -->
+    </header>
+    <!-- HEADER END -->
+
+
+    <!-- ================= UNIVERSITY HERO SECTION ================= -->
+    <section class="uni-hero-section">
+        <div class="uni-hero-container">
+
+            <!-- Breadcrumb Navigation -->
+            <ul class="breadcrumb animated-fade-in">
+                <li><a href="index.html">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li><a href="universities.html">Universities</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li><a href="#">United States</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="active">Massachusetts Institute of Technology</li>
+            </ul>
+
+            <!-- Main Banner Image Box -->
+            <div class="uni-banner-wrapper animated-fade-in delay-1">
+                <img src="asset/images/mit-campus.jpg" alt="Massachusetts Institute of Technology"
+                    class="uni-banner-img" />
+
+                <!-- Floating Logo Badge -->
+                <div class="uni-logo-badge">
+                    <img src="asset/images/mit-logo.png" alt="MIT Logo" />
+                </div>
+
+                <!-- View Gallery Button -->
+                <button class="gallery-trigger-btn">
+                    <i class="fa-regular fa-images"></i>
+                    <div>
+                        <strong>View Gallery</strong>
+                        <span>5 Photos</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow-mini"></i>
+                </button>
+            </div>
+
+            <!-- Main Content & CTA Grid -->
+            <div class="uni-hero-body-grid animated-fade-in delay-2">
+
+                <!-- Left Main Information Column -->
+                <div class="uni-info-col">
+
+                    <h1 class="uni-title">Massachusetts Institute of Technology</h1>
+
+                    <!-- Sub Meta Info Row -->
+                    <div class="uni-meta-row">
+                        <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Cambridge, Massachusetts,
+                            USA</span>
+                        <span class="meta-divider">|</span>
+                        <span class="meta-item star-rating"><i class="fa-solid fa-star"></i> 4.8/5 <u>(1.2K
+                                Reviews)</u></span>
+                        <span class="meta-divider">|</span>
+                        <span class="meta-item"><i class="fa-regular fa-comment-dots"></i> 344 Student Q&A</span>
+                    </div>
+
+                    <!-- Rankings Banner Strip -->
+                    <div class="rankings-strip">
+                        <div class="rank-item">
+                            <strong>#1</strong> <span>in World Rankings</span>
+                        </div>
+                        <div class="rank-item">
+                            <strong>#1</strong> <span>in USA</span>
+                        </div>
+                        <a href="#" class="rankings-link">View ranking details <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Study at MIT Key Stats Card -->
+                    <div class="study-stats-card">
+                        <h3 class="card-head-title">Study at MIT</h3>
+                        <div class="stats-grid-4col">
+
+                            <div class="stat-cell">
+                                <label>Annual Tuition Fees</label>
+                                <strong>USD 60,000 – 62,000</strong>
+                                <small>(Approx.)</small>
+                            </div>
+
+                            <div class="stat-cell">
+                                <label>Living Cost (Cambridge)</label>
+                                <strong>USD 20,000 – 25,000</strong>
+                                <small>(Approx.)</small>
+                            </div>
+
+                            <div class="stat-cell">
+                                <label>Popular Scholarships</label>
+                                <strong>1,000+</strong>
+                                <small>Options available</small>
+                            </div>
+
+                            <div class="stat-cell">
+                                <label>Intakes</label>
+                                <strong>Jan • Sep</strong>
+                                <small>Main intakes</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Tags Pills Row -->
+                    <div class="uni-tags-row">
+                        <span class="tag-pill"><i class="fa-regular fa-building"></i> Private University</span>
+                        <span class="tag-pill"><i class="fa-solid fa-tree"></i> 168 acre campus</span>
+                        <span class="tag-pill"><i class="fa-regular fa-calendar-check"></i> Estd. 1861</span>
+                    </div>
+
+                </div>
+
+                <!-- Right Action Buttons Column (No Glow CTA) -->
+                <div class="uni-actions-col">
+                    <a href="#" class="btn-primary-blue-cta">
+                        <i class="fa-regular fa-circle-question"></i> Get Free Guidance <i
+                            class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="btn-secondary-outline">
+                        <i class="fa-solid fa-download"></i> Download Brochure
+                    </a>
+                    <a href="#" class="btn-secondary-outline">
+                        <i class="fa-solid fa-code-compare"></i> Compare University
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Full-Width & Center-Aligned Sub-Navigation Bar -->
+    <div class="uni-subnav-fullwidth">
+        <ul class="subnav-center-list">
+            <li class="active"><a href="#overview">Overview</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#fees">Fees</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#campus">Campus</a></li>
+        </ul>
+    </div>
+
+    <!-- ================= SECTION: ABOUT & QUICK FACTS ================= -->
+    <section class="uni-overview-section" id="overview">
+        <div class="uni-overview-container">
+
+            <!-- Left Column: About & Media -->
+            <div class="overview-main-col">
+                <span class="overview-eyebrow">OVERVIEW</span>
+                <h2 class="overview-title">About Middlesex University Dubai</h2>
+
+                <div class="overview-text-block">
+                    <p>
+                        Middlesex University Dubai is a globally recognised UK university, offering career-focused
+                        programmes in the heart of Dubai. The university provides a truly international learning
+                        experience with a diverse student community and strong industry connections.
+                    </p>
+                    <p>
+                        With a modern campus and a wide range of undergraduate and postgraduate programmes, Middlesex
+                        University Dubai focuses on practical learning, industry-relevant skills and global career
+                        opportunities.
+                    </p>
+                </div>
+
+                <!-- Exact 3-Image Grid Layout -->
+                <div class="overview-image-grid">
+                    <div class="grid-main-img">
+                        <img src="asset/images/mdx-building-front.jpg" alt="Middlesex University Dubai Campus" />
+                    </div>
+                    <div class="grid-side-imgs">
+                        <div class="side-img-box">
+                            <img src="asset/images/mdx-students-hall.jpg" alt="Students in Campus Hall" />
+                        </div>
+                        <div class="side-img-box">
+                            <img src="asset/images/mdx-students-group.jpg" alt="Students Working Together" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why Choose Middlesex University Dubai? -->
+                <div class="why-choose-wrapper">
+                    <h3 class="why-title">Why choose Middlesex University Dubai?</h3>
+
+                    <div class="why-cards-grid">
+
+                        <div class="why-card">
+                            <div class="why-icon-box">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div class="why-card-text">
+                                <h4>International learning environment</h4>
+                                <p>A diverse student community from around the world.</p>
+                            </div>
+                        </div>
+
+                        <div class="why-card">
+                            <div class="why-icon-box">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <div class="why-card-text">
+                                <h4>Industry-relevant programmes</h4>
+                                <p>Courses designed with a focus on real-world skills.</p>
+                            </div>
+                        </div>
+
+                        <div class="why-card">
+                            <div class="why-icon-box">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="why-card-text">
+                                <h4>Study in Dubai</h4>
+                                <p>Experience a vibrant city with global opportunities.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar: Quick Facts & Lead Box -->
+            <div class="overview-sidebar-col">
+
+                <div class="quick-facts-card">
+                    <h3 class="sidebar-head-title">Quick Facts</h3>
+
+                    <div class="facts-list">
+
+                        <div class="fact-item">
+                            <div class="fact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="fact-text">
+                                <label>Location</label>
+                                <strong>Dubai, United Arab Emirates</strong>
+                            </div>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-icon"><i class="fa-solid fa-building-columns"></i></div>
+                            <div class="fact-text">
+                                <label>University Type</label>
+                                <strong>International branch campus (UK)</strong>
+                            </div>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-icon"><i class="fa-regular fa-calendar-days"></i></div>
+                            <div class="fact-text">
+                                <label>Established</label>
+                                <strong>2005</strong>
+                            </div>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="fact-text">
+                                <label>Study Levels</label>
+                                <strong>Undergraduate • Postgraduate</strong>
+                            </div>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="fact-text">
+                                <label>Student Community</label>
+                                <strong>Diverse international students</strong>
+                            </div>
+                        </div>
+
+                        <div class="fact-item">
+                            <div class="fact-icon"><i class="fa-solid fa-city"></i></div>
+                            <div class="fact-text">
+                                <label>Campus</label>
+                                <strong>Modern campus in Dubai</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Planning to Apply Blue Card -->
+                    <div class="planning-apply-card">
+                        <div class="apply-card-top">
+                            <div class="apply-icon"><i class="fa-solid fa-user-group"></i></div>
+                            <div class="apply-text">
+                                <h4>Planning to apply?</h4>
+                                <p>Get expert guidance on courses, eligibility and the application process.</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn-guidance-blue">
+                            Get Free Guidance <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SECTION: COURSES & FEES LISTING ================= -->
+    <section class="uni-courses-section" id="courses">
+        <div class="uni-courses-container">
+
+            <!-- Category Filter Pills Row (Search Panel Removed) -->
+            <div class="courses-category-pills">
+                <button class="cat-pill active">All Courses</button>
+                <button class="cat-pill">Business & Management</button>
+                <button class="cat-pill">Computing & IT</button>
+                <button class="cat-pill">Media & Design</button>
+                <button class="cat-pill">Law</button>
+                <button class="cat-pill">Psychology</button>
+                <button class="cat-pill">Engineering</button>
+                <button class="cat-pill">Health</button>
+                <button class="cat-pill">Education</button>
+                <button class="cat-pill more-pill">More <i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+
+            <!-- Results Meta Row (Count & Sort) -->
+            <div class="courses-results-meta">
+                <span class="showing-count-text">Showing 12 courses</span>
+
+                <div class="sort-by-wrapper">
+                    <label>Sort by</label>
+                    <select class="sort-select">
+                        <option value="popular" selected>Most Popular</option>
+                        <option value="fee-low">Tuition Fee: Low to High</option>
+                        <option value="fee-high">Tuition Fee: High to Low</option>
+                        <option value="duration">Duration</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Course Cards Stack -->
+            <div class="courses-cards-stack">
+
+                <!-- Course Card 1 -->
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb">
+                        <img src="asset/images/business-class-thumb.jpg" alt="BSc (Hons) Business Management" />
+                    </div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">BSc (Hons) Business Management</h3>
+                        <div class="course-card-meta">
+                            <span><i class="fa-solid fa-graduation-cap"></i> Undergraduate</span>
+                            <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+                        </div>
+                        <p class="course-card-desc">
+                            Develop core business knowledge and practical skills for global career opportunities.
+                        </p>
+                        <div class="course-card-tags">
+                            <span class="c-tag">Business Strategy</span>
+                            <span class="c-tag">Marketing</span>
+                            <span class="c-tag">Leadership</span>
+                            <span class="c-tag">Global Business</span>
+                        </div>
+                    </div>
+                    <div class="card-right-pricing">
+                        <div class="price-box">
+                            <label>Annual Tuition Fee</label>
+                            <strong>AED 45,000</strong>
+                            <small>(Approx.)</small>
+                        </div>
+                        <a href="#" class="view-course-link">
+                            View Course Details <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb">
+                        <img src="asset/images/cs-lab-thumb.jpg" alt="BSc (Hons) Computer Science" />
+                    </div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">BSc (Hons) Computer Science</h3>
+                        <div class="course-card-meta">
+                            <span><i class="fa-solid fa-graduation-cap"></i> Undergraduate</span>
+                            <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+                        </div>
+                        <p class="course-card-desc">
+                            Gain technical and problem-solving skills for a career in technology and innovation.
+                        </p>
+                        <div class="course-card-tags">
+                            <span class="c-tag">Programming</span>
+                            <span class="c-tag">Data Structures</span>
+                            <span class="c-tag">Software Development</span>
+                            <span class="c-tag">AI & ML</span>
+                        </div>
+                    </div>
+                    <div class="card-right-pricing">
+                        <div class="price-box">
+                            <label>Annual Tuition Fee</label>
+                            <strong>AED 45,000</strong>
+                            <small>(Approx.)</small>
+                        </div>
+                        <a href="#" class="view-course-link">
+                            View Course Details <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb">
+                        <img src="asset/images/media-studio-thumb.jpg" alt="BA (Hons) Media and Communications" />
+                    </div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">BA (Hons) Media and Communications</h3>
+                        <div class="course-card-meta">
+                            <span><i class="fa-solid fa-graduation-cap"></i> Undergraduate</span>
+                            <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+                        </div>
+                        <p class="course-card-desc">
+                            Explore media, digital content and strategic communication in a global context.
+                        </p>
+                        <div class="course-card-tags">
+                            <span class="c-tag">Digital Media</span>
+                            <span class="c-tag">Journalism</span>
+                            <span class="c-tag">Public Relations</span>
+                            <span class="c-tag">Content Production</span>
+                        </div>
+                    </div>
+                    <div class="card-right-pricing">
+                        <div class="price-box">
+                            <label>Annual Tuition Fee</label>
+                            <strong>AED 45,000</strong>
+                            <small>(Approx.)</small>
+                        </div>
+                        <a href="#" class="view-course-link">
+                            View Course Details <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb">
+                        <img src="asset/images/psychology-class-thumb.jpg" alt="BSc (Hons) Psychology" />
+                    </div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">BSc (Hons) Psychology</h3>
+                        <div class="course-card-meta">
+                            <span><i class="fa-solid fa-graduation-cap"></i> Undergraduate</span>
+                            <span><i class="fa-regular fa-clock"></i> 3 Years</span>
+                        </div>
+                        <p class="course-card-desc">
+                            Understand human behaviour and develop skills for a variety of careers in psychology.
+                        </p>
+                        <div class="course-card-tags">
+                            <span class="c-tag">Psychology</span>
+                            <span class="c-tag">Research Methods</span>
+                            <span class="c-tag">Behavioral Science</span>
+                            <span class="c-tag">Human Development</span>
+                        </div>
+                    </div>
+                    <div class="card-right-pricing">
+                        <div class="price-box">
+                            <label>Annual Tuition Fee</label>
+                            <strong>AED 45,000</strong>
+                            <small>(Approx.)</small>
+                        </div>
+                        <a href="#" class="view-course-link">
+                            View Course Details <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Rounded Pagination Component -->
+            <div class="courses-pagination-wrapper">
+                <button class="pagination-btn prev-btn" disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="pagination-numbers">
+                    <button class="page-num-pill active">1</button>
+                    <button class="page-num-pill">2</button>
+                    <button class="page-num-pill">3</button>
+                    <span class="pagination-dots">...</span>
+                    <button class="page-num-pill">10</button>
+                </div>
+
+                <button class="pagination-btn next-btn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SECTION: FEES & COST OF LIVING ================= -->
+    <section class="uni-fees-living-section" id="fees">
+        <div class="uni-fees-living-container">
+
+            <!-- ================= PART 1: COURSE-WISE TUITION FEES ================= -->
+            <div class="fees-card-wrapper">
+
+                <!-- Fees Header & Currency Toggle -->
+                <div class="fees-card-header">
+                    <div class="header-text-block">
+                        <h2>Course-wise Tuition Fees</h2>
+                        <p>Annual tuition fees for popular undergraduate and postgraduate programmes at Middlesex
+                            University Dubai.</p>
+                    </div>
+                    <div class="currency-toggle-pill" id="feesCurrencyToggle">
+                        <button class="curr-toggle-btn active" data-curr="aed">AED</button>
+                        <button class="curr-toggle-btn" data-curr="inr">INR</button>
+                    </div>
+                </div>
+
+                <!-- Fees Responsive Table Wrapper -->
+                <div class="table-responsive-box">
+                    <table class="fees-data-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Study Level</th>
+                                <th>Duration</th>
+                                <th>Annual Fee (AED)</th>
+                                <th>Annual Fee (INR)<br><small>(Approx.)</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>BSc (Hons) Business Management</strong></td>
+                                <td>Undergraduate</td>
+                                <td>3 Years</td>
+                                <td class="fee-aed">AED 45,000</td>
+                                <td class="fee-inr">₹ 10,12,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BSc (Hons) Computer Science</strong></td>
+                                <td>Undergraduate</td>
+                                <td>3 Years</td>
+                                <td class="fee-aed">AED 45,000</td>
+                                <td class="fee-inr">₹ 10,12,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BA (Hons) Media and Communications</strong></td>
+                                <td>Undergraduate</td>
+                                <td>3 Years</td>
+                                <td class="fee-aed">AED 45,000</td>
+                                <td class="fee-inr">₹ 10,12,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BSc (Hons) Psychology</strong></td>
+                                <td>Undergraduate</td>
+                                <td>3 Years</td>
+                                <td class="fee-aed">AED 45,000</td>
+                                <td class="fee-inr">₹ 10,12,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MSc Management</strong></td>
+                                <td>Postgraduate</td>
+                                <td>1 Year</td>
+                                <td class="fee-aed">AED 60,000</td>
+                                <td class="fee-inr">₹ 13,50,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MSc Computer Science</strong></td>
+                                <td>Postgraduate</td>
+                                <td>1 Year</td>
+                                <td class="fee-aed">AED 60,000</td>
+                                <td class="fee-inr">₹ 13,50,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Fees Table Rounded Pagination -->
+                <div class="fees-pagination-wrapper">
+                    <button class="pagination-btn prev-btn" disabled>
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="pagination-numbers">
+                        <button class="page-num-pill active">1</button>
+                        <button class="page-num-pill">2</button>
+                        <button class="page-num-pill">3</button>
+                    </div>
+
+                    <button class="pagination-btn next-btn">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- ================= PART 2: COST OF LIVING IN POPULAR CITIES ================= -->
+            <div class="living-cost-card-wrapper">
+
+                <!-- Living Cost Header & Duration Toggle -->
+                <div class="fees-card-header">
+                    <div class="header-text-block">
+                        <h2>Cost of Living in Popular Cities (For Students)</h2>
+                        <p>Estimated monthly and annual living expenses for international students. Costs may vary based
+                            on lifestyle and accommodation type.</p>
+                    </div>
+                    <div class="living-toggle-pill" id="livingPeriodToggle">
+                        <button class="living-toggle-btn active" data-period="monthly">Monthly</button>
+                        <button class="living-toggle-btn" data-period="yearly">Yearly</button>
+                    </div>
+                </div>
+
+                <!-- Living Cost Responsive Table -->
+                <div class="table-responsive-box">
+                    <table class="living-data-table">
+                        <thead>
+                            <tr>
+                                <th>City / Area</th>
+                                <th>Accommodation<br><small>(AED)</small></th>
+                                <th>Food<br><small>(AED)</small></th>
+                                <th>Transport<br><small>(AED)</small></th>
+                                <th>Other Expenses<br><small>(AED)</small></th>
+                                <th>Total (AED)</th>
+                                <th>Total (INR)<br><small>(Approx.)</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="city-cell">
+                                        <img src="asset/images/dubai-marina-thumb.jpg" alt="Dubai Downtown"
+                                            class="city-thumb" />
+                                        <div>
+                                            <strong>Dubai</strong>
+                                            <span>(Downtown/Marina)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-m="2,500 – 4,000" data-y="30,000 – 48,000" class="col-acc">2,500 – 4,000</td>
+                                <td data-m="1,000 – 1,500" data-y="12,000 – 18,000" class="col-food">1,000 – 1,500</td>
+                                <td data-m="300 – 500" data-y="3,600 – 6,000" class="col-trans">300 – 500</td>
+                                <td data-m="800 – 1,200" data-y="9,600 – 14,400" class="col-other">800 – 1,200</td>
+                                <td class="total-aed-cell"><strong data-m="4,600 – 7,200" data-y="55,200 – 86,400"
+                                        class="col-tot-aed">4,600 – 7,200</strong></td>
+                                <td class="total-inr-cell"><span data-m="₹ 1,03,500 – 1,62,000"
+                                        data-y="₹ 12,42,000 – 19,44,000" class="col-tot-inr">₹ 1,03,500 –
+                                        1,62,000</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="city-cell">
+                                        <img src="asset/images/dubai-barsha-thumb.jpg" alt="Dubai Al Barsha"
+                                            class="city-thumb" />
+                                        <div>
+                                            <strong>Dubai</strong>
+                                            <span>(Al Barsha)</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-m="1,800 – 2,800" data-y="21,600 – 33,600" class="col-acc">1,800 – 2,800</td>
+                                <td data-m="800 – 1,200" data-y="9,600 – 14,400" class="col-food">800 – 1,200</td>
+                                <td data-m="250 – 400" data-y="3,000 – 4,800" class="col-trans">250 – 400</td>
+                                <td data-m="600 – 1,000" data-y="7,200 – 12,000" class="col-other">600 – 1,000</td>
+                                <td class="total-aed-cell"><strong data-m="3,450 – 5,400" data-y="41,400 – 64,800"
+                                        class="col-tot-aed">3,450 – 5,400</strong></td>
+                                <td class="total-inr-cell"><span data-m="₹ 77,600 – 1,21,500"
+                                        data-y="₹ 9,31,200 – 14,58,000" class="col-tot-inr">₹ 77,600 – 1,21,500</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="city-cell">
+                                        <img src="asset/images/sharjah-thumb.jpg" alt="Sharjah" class="city-thumb" />
+                                        <div>
+                                            <strong>Sharjah</strong>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-m="1,200 – 1,800" data-y="14,400 – 21,600" class="col-acc">1,200 – 1,800</td>
+                                <td data-m="700 – 1,000" data-y="8,400 – 12,000" class="col-food">700 – 1,000</td>
+                                <td data-m="300 – 500" data-y="3,600 – 6,000" class="col-trans">300 – 500</td>
+                                <td data-m="500 – 800" data-y="6,000 – 9,600" class="col-other">500 – 800</td>
+                                <td class="total-aed-cell"><strong data-m="2,700 – 4,100" data-y="32,400 – 49,200"
+                                        class="col-tot-aed">2,700 – 4,100</strong></td>
+                                <td class="total-inr-cell"><span data-m="₹ 60,800 – 92,300"
+                                        data-y="₹ 7,29,600 – 11,07,600" class="col-tot-inr">₹ 60,800 – 92,300</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="city-cell">
+                                        <img src="asset/images/ajman-thumb.jpg" alt="Ajman" class="city-thumb" />
+                                        <div>
+                                            <strong>Ajman</strong>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-m="1,000 – 1,500" data-y="12,000 – 18,000" class="col-acc">1,000 – 1,500</td>
+                                <td data-m="600 – 900" data-y="7,200 – 10,800" class="col-food">600 – 900</td>
+                                <td data-m="300 – 500" data-y="3,600 – 6,000" class="col-trans">300 – 500</td>
+                                <td data-m="500 – 700" data-y="6,000 – 8,400" class="col-other">500 – 700</td>
+                                <td class="total-aed-cell"><strong data-m="2,400 – 3,600" data-y="28,800 – 43,200"
+                                        class="col-tot-aed">2,400 – 3,600</strong></td>
+                                <td class="total-inr-cell"><span data-m="₹ 54,000 – 81,000"
+                                        data-y="₹ 6,48,000 – 9,72,000" class="col-tot-inr">₹ 54,000 – 81,000</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footnote Disclaimer Note -->
+                <div class="fees-footnote-disclaimer">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span><strong>Note:</strong> The above costs are estimated ranges and may vary based on your
+                        lifestyle, accommodation type and exchange rate. 1 AED = ₹22.5 (approx).</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SECTION: ADMISSIONS & REQUIREMENTS ================= -->
+    <section class="uni-admissions-section" id="admissions">
+        <div class="uni-admissions-container">
+
+            <!-- Top Block: Admission Process 4-Step Tracker -->
+            <div class="admission-process-card">
+                <div class="process-header">
+                    <h2>Admission Process</h2>
+                    <p>The admission process for Middlesex University Dubai is simple and completely online.</p>
+                </div>
+
+                <div class="process-steps-flow">
+                    <!-- Step 1 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">01</div>
+                        <div class="step-flow-content">
+                            <h4>Choose your course</h4>
+                            <p>Explore the available programmes and check the entry requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 2 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">02</div>
+                        <div class="step-flow-content">
+                            <h4>Submit your application</h4>
+                            <p>Fill in the online application form and upload the required documents.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 3 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">03</div>
+                        <div class="step-flow-content">
+                            <h4>Receive your offer</h4>
+                            <p>Your application will be reviewed and you will receive an offer letter if you meet the
+                                requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 4 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">04</div>
+                        <div class="step-flow-content">
+                            <h4>Confirm your place</h4>
+                            <p>Accept the offer, pay the deposit and complete any further steps as advised by the
+                                university.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Main Grid: Left Details & Right Sidebar -->
+            <div class="admissions-main-grid">
+
+                <!-- Left Column -->
+                <div class="admissions-left-col">
+
+                    <!-- Entry Requirements Card -->
+                    <div class="entry-req-card">
+                        <div class="req-header">
+                            <h3>Entry Requirements</h3>
+                            <p>The entry requirements may vary depending on the programme. Below are the general
+                                requirements for undergraduate and postgraduate courses.</p>
+                        </div>
+
+                        <!-- Level Tabs -->
+                        <div class="req-level-tabs" id="reqLevelTabs">
+                            <button class="req-tab-btn active" data-level="ug">Undergraduate</button>
+                            <button class="req-tab-btn" data-level="pg">Postgraduate</button>
+                        </div>
+
+                        <!-- Requirements Data Table -->
+                        <div class="req-table-box">
+                            <table class="req-data-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="req-label-td"><strong>Academic Qualifications</strong></td>
+                                        <td class="req-val-td" id="reqAcademicVal">
+                                            High school diploma or equivalent (e.g. A Levels, IB, CBSE, ISC or other
+                                            recognised qualifications).
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="req-label-td"><strong>English Language Proficiency</strong></td>
+                                        <td class="req-val-td" id="reqEnglishVal">
+                                            IELTS 6.0 (with no band below 5.5) or equivalent (e.g. TOEFL, Duolingo).
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="req-label-td"><strong>Additional Requirements</strong></td>
+                                        <td class="req-val-td" id="reqAddVal">
+                                            Some programmes may have subject-specific requirements or require a
+                                            portfolio/interview.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Info Alert Note -->
+                        <div class="req-info-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Entry requirements may vary by course and are subject to change. Please check the
+                                official university website or contact us for the latest information.</span>
+                        </div>
+                    </div>
+
+                    <!-- Key Intakes & Deadlines Card -->
+                    <div class="intakes-deadlines-card">
+                        <div class="intakes-header">
+                            <h3>Key Intakes & Deadlines</h3>
+                            <p>Middlesex University Dubai typically has multiple intakes throughout the year. It's
+                                recommended to apply early to secure your place.</p>
+                        </div>
+
+                        <div class="intakes-table-box">
+                            <table class="intakes-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Intake</th>
+                                        <th>Application Deadline (Approx.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>January Intake</strong></td>
+                                        <td>October – November <small>(Previous Year)</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>May Intake</strong></td>
+                                        <td>February – March</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>September Intake</strong></td>
+                                        <td>June – July</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Sidebar -->
+                <div class="admissions-right-sidebar">
+
+                    <!-- Required Documents Box -->
+                    <div class="required-docs-card">
+                        <h3>Required Documents</h3>
+                        <p>You may need to submit the following documents as part of your application.</p>
+
+                        <ul class="docs-checklist">
+                            <li>Completed application form</li>
+                            <li>Academic transcripts and certificates</li>
+                            <li>Valid passport copy</li>
+                            <li>English language test results (e.g. IELTS)</li>
+                            <li>Personal statement (for some programmes)</li>
+                            <li>CV / Resume (for postgraduate programmes)</li>
+                            <li>Portfolio (for relevant courses, e.g. design)</li>
+                            <li>Reference letters (for postgraduate programmes)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Assistance Lead Banner Card -->
+                    <div class="apply-help-card">
+                        <h4>Need help with your application?</h4>
+                        <p>Get expert guidance on course selection, eligibility, documents and the complete application
+                            process.</p>
+                        <a href="#" class="btn-counselling-blue">
+                            Get Free Counselling <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SECTION: CAMPUS & FACILITIES ================= -->
+    <section class="uni-campus-section" id="campus">
+        <div class="uni-campus-container">
+
+            <!-- Top Header & YouTube Video Card Row -->
+            <div class="campus-hero-header">
+                <div class="campus-header-text">
+                    <span class="campus-eyebrow">CAMPUS & FACILITIES</span>
+                    <h2 class="campus-main-title">Campus & Facilities</h2>
+                    <p class="campus-main-desc">
+                        Middlesex University Dubai offers a modern campus with excellent facilities, designed to support
+                        your academic journey and student life.
+                    </p>
+                </div>
+
+                <!-- YouTube Tour Card -->
+                <div class="campus-video-card">
+                    <img src="asset/images/mdx-tour-thumb.jpg" alt="Middlesex University Dubai - Campus Tour"
+                        class="video-thumb-img" />
+                    <div class="video-overlay">
+                        <div class="video-top-info">
+                            <span>Middlesex University Dubai - Campus Tour (1:52)</span>
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </div>
+                        <button class="play-yt-btn">
+                            <i class="fa-brands fa-youtube"></i>
+                        </button>
+                        <div class="watch-yt-badge">
+                            <span>Watch on</span>
+                            <i class="fa-brands fa-youtube"></i>
+                            <strong>YouTube</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Sub-Nav Tabs -->
+            <div class="campus-tab-bar">
+                <ul class="campus-tabs-list">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#fees">Fees</a></li>
+                    <li><a href="#admissions">Admissions</a></li>
+                    <li class="active"><a href="#campus">Campus</a></li>
+                </ul>
+            </div>
+
+            <!-- Campus Overview & Location Row -->
+            <div class="campus-overview-card">
+                <div class="overview-left-info">
+                    <h3>Campus Overview</h3>
+                    <p>
+                        Located in Dubai Knowledge Park, Middlesex University Dubai offers a modern, purpose-built
+                        campus with a vibrant and diverse student community. The campus provides a safe, supportive and
+                        engaging environment with easy access to transport, dining options and essential services.
+                    </p>
+                </div>
+
+                <div class="location-right-box">
+                    <div class="loc-icon-bubble">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="loc-details">
+                        <h4>Location</h4>
+                        <p>Dubai Knowledge Park<br>Dubai, United Arab Emirates</p>
+                        <a href="#" class="view-map-link">View on Map <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities Section -->
+            <div class="facilities-wrapper">
+                <div class="facilities-header">
+                    <h3>Facilities</h3>
+                    <p>A range of facilities are available on campus to support your academic, personal and social life.
+                    </p>
+                </div>
+
+                <!-- 8-Card Grid -->
+                <div class="facilities-grid-4col">
+
+                    <!-- Card 1 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Free Shuttle Service</h4>
+                        <p>Complimentary shuttle buses connect the campus with key areas in Dubai, making it easy and
+                            convenient to commute.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Gym & Fitness Centre</h4>
+                        <p>Modern gym facilities available for students to maintain a healthy and active lifestyle.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Gaming Café</h4>
+                        <p>A dedicated gaming space where students can relax, play and connect with others.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Study Areas</h4>
+                        <p>Quiet and collaborative study spaces across the campus for individual and group study.</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Library</h4>
+                        <p>A well-equipped library with digital resources, study zones and academic support.</p>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Cafeteria & Dining</h4>
+                        <p>A variety of food and beverage options available on campus and nearby.</p>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Student Support Services</h4>
+                        <p>Academic, personal and career support services available to help you throughout your journey.
+                        </p>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4>Other Facilities</h4>
+                        <p>Common areas, prayer rooms, event spaces and more to enhance your campus experience.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SECTION: ADMISSION GUIDANCE LEAD FORM ================= -->
+    <section class="uni-admission-guidance-section">
+        <div class="guidance-section-container">
+
+            <!-- Left Column: Value Proposition & Locations -->
+            <div class="guidance-left-info">
+                <h2 class="guidance-main-heading">
+                    Looking to get admission in <span>Middlesex University Dubai?</span>
+                </h2>
+                <p class="guidance-sub-heading">
+                    Get personalised guidance from our expert counsellors. We'll help you with course selection, entry
+                    requirements, application process and more.
+                </p>
+
+                <!-- Why Choose Us Block -->
+                <div class="why-choose-us-block">
+                    <h3>Why choose us?</h3>
+
+                    <div class="why-item">
+                        <h4>Personalised guidance</h4>
+                        <p>Get advice based on your interests and goals.</p>
+                    </div>
+
+                    <div class="why-item">
+                        <h4>Application support</h4>
+                        <p>We'll help you with documentation and deadlines.</p>
+                    </div>
+
+                    <div class="why-item">
+                        <h4>End-to-end assistance</h4>
+                        <p>From selecting the right course to visa and travel, we're with you at every step.</p>
+                    </div>
+                </div>
+
+                <!-- Office Locations -->
+                <div class="office-locations-block">
+                    <h3>Our Office Locations</h3>
+                    <div class="locations-grid">
+
+                        <div class="loc-branch-card">
+                            <h4>Dubai Branch</h4>
+                            <p>Office No. 1203, Al Shafar Tower 1,<br>Sheikh Zayed Road,<br>Dubai, UAE</p>
+                            <strong>+971 4 123 4567</strong>
+                        </div>
+
+                        <div class="loc-branch-card loc-divider">
+                            <h4>India Branch</h4>
+                            <p>101, Shreeji Complex,<br>Opp. Railway Station,<br>Ahmedabad, Gujarat – 380001</p>
+                            <strong>+91 98765 43210</strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Glass Form Card -->
+            <div class="guidance-form-card">
+                <div class="form-card-header">
+                    <h3>Get admission guidance</h3>
+                    <p>Fill in your details and our counsellors will get in touch with you.</p>
+                </div>
+
+                <form id="uniGuidanceLeadForm" onsubmit="event.preventDefault();">
+
+                    <!-- Full Name -->
+                    <div class="uni-form-group">
+                        <label>Full name <span>*</span></label>
+                        <input type="text" class="uni-form-input" placeholder="Enter your full name" required />
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="uni-form-group">
+                        <label>Email address <span>*</span></label>
+                        <input type="email" class="uni-form-input" placeholder="you@exemple.com" required />
+                    </div>
+
+                    <!-- Phone / WhatsApp with India (+91) Default Flag -->
+                    <div class="uni-form-group">
+                        <label>Phone number / WhatsApp <span>*</span></label>
+                        <div class="uni-phone-group">
+                            <div class="uni-country-code-box">
+                                <img src="https://flagcdn.com/w40/in.png" alt="India Flag" id="guidanceFlagImg"
+                                    class="mini-flag" />
+                                <select id="guidanceCodeSelect" class="code-dropdown">
+                                    <option value="+91" data-flag="in" selected>+91</option>
+                                    <option value="+971" data-flag="ae">+971</option>
+                                    <option value="+1" data-flag="us">+1</option>
+                                    <option value="+44" data-flag="gb">+44</option>
+                                    <option value="+61" data-flag="au">+61</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down code-arrow"></i>
+                            </div>
+                            <input type="tel" class="uni-form-input phone-input" placeholder="98765 43210" required />
+                        </div>
+                    </div>
+
+                    <!-- Study Level Pills Selector -->
+                    <div class="uni-form-group">
+                        <label>Study level <span>*</span></label>
+                        <div class="level-pills-row" id="studyLevelPills">
+                            <button type="button" class="level-btn active"
+                                data-level="undergraduate">Undergraduate</button>
+                            <button type="button" class="level-btn" data-level="postgraduate">Postgraduate</button>
+                            <button type="button" class="level-btn" data-level="foundation">Foundation</button>
+                        </div>
+                    </div>
+
+                    <!-- Preferred Course -->
+                    <div class="uni-form-group">
+                        <label>Preferred course <span>*</span></label>
+                        <select class="uni-form-input custom-select" required>
+                            <option value="" disabled selected>Select a course</option>
+                            <option value="bsc-business">BSc (Hons) Business Management</option>
+                            <option value="bsc-cs">BSc (Hons) Computer Science</option>
+                            <option value="ba-media">BA (Hons) Media and Communications</option>
+                            <option value="bsc-psychology">BSc (Hons) Psychology</option>
+                            <option value="msc-management">MSc Management</option>
+                            <option value="msc-cs">MSc Computer Science</option>
+                        </select>
+                    </div>
+
+                    <!-- Preferred Intake -->
+                    <div class="uni-form-group">
+                        <label>Preferred intake <span>*</span></label>
+                        <select class="uni-form-input custom-select" required>
+                            <option value="sep-2027" selected>September 2027</option>
+                            <option value="jan-2027">January 2027</option>
+                            <option value="may-2027">May 2027</option>
+                            <option value="sep-2026">September 2026</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-guidance-btn">
+                        Request admission guidance <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Privacy Disclaimer -->
+                    <p class="form-disclaimer-note">
+                        By submitting this form, you agree to be contacted by our team regarding your enquiry. We
+                        respect your privacy and will only use your information for counselling purposes.
+                    </p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Main JavaScript File -->
+    <script src="js/main.js"></script>
+    <script src="universities/university.js"></script>
+</body>
+
+</html>

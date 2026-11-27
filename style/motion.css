@@ -1,0 +1,182 @@
+/* ==========================================================================
+   STAR OVERSEAS — REFINED SCROLL REVEAL & TACTILE HOVER MOTION
+   Pure GPU-accelerated CSS3 (transform & opacity) + prefers-reduced-motion
+   ========================================================================== */
+
+/* 1. Scroll-triggered entrance reveals (applied only to below-the-fold elements) */
+.motion-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--motion-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.motion-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* 2. Refined tactile hover elevation & smooth inner image zoom */
+.uni-card,
+.course-horizontal-card,
+.dest-card,
+.showcase-card,
+.college-card,
+.field-card,
+.process-card,
+.review-card,
+.gallery-card,
+.value-card,
+.benefit-card,
+.info-card {
+    transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+}
+
+.uni-card:hover,
+.course-horizontal-card:hover,
+.dest-card:hover,
+.showcase-card:hover,
+.college-card:hover,
+.value-card:hover,
+.benefit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(0, 70, 173, 0.06);
+}
+
+.uni-thumb img,
+.card-thumb-box img,
+.dest-bg,
+.showcase-thumb-box img,
+.college-img-box img,
+.field-img,
+.gallery-img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.uni-card:hover .uni-thumb img,
+.course-horizontal-card:hover .card-thumb-box img,
+.dest-card:hover .dest-bg,
+.showcase-card:hover .showcase-thumb-box img,
+.college-card:hover .college-img-box img,
+.field-card:hover .field-img,
+.gallery-card:hover .gallery-img {
+    transform: scale(1.03);
+}
+
+/* 3. Smooth tactile button & pill states */
+.btn-primary,
+.submit-btn,
+.process-btn,
+.courses-search-btn,
+.uni-search-btn,
+.submit-guidance-btn,
+.floating-cta-btn,
+.btn-guidance-blue,
+.btn-counselling-blue,
+.hero-cta-btn,
+.btn-primary-start,
+.btn-control-next,
+.btn-control-submit,
+.country-pill,
+.cat-pill {
+    transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease;
+}
+
+.btn-primary:hover,
+.submit-btn:hover,
+.process-btn:hover,
+.courses-search-btn:hover,
+.uni-search-btn:hover,
+.submit-guidance-btn:hover,
+.floating-cta-btn:hover,
+.btn-guidance-blue:hover,
+.btn-counselling-blue:hover,
+.hero-cta-btn:hover,
+.btn-primary-start:hover,
+.btn-control-next:hover,
+.btn-control-submit:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.submit-btn:active,
+.process-btn:active,
+.courses-search-btn:active,
+.uni-search-btn:active,
+.submit-guidance-btn:active,
+.floating-cta-btn:active,
+.btn-guidance-blue:active,
+.btn-counselling-blue:active,
+.hero-cta-btn:active,
+.btn-primary-start:active,
+.btn-control-next:active,
+.btn-control-submit:active,
+.country-pill:active,
+.cat-pill:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* 4. Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+    .motion-reveal,
+    .motion-reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
+        will-change: auto !important;
+    }
+
+    .uni-card,
+    .course-horizontal-card,
+    .dest-card,
+    .showcase-card,
+    .college-card,
+    .field-card,
+    .process-card,
+    .review-card,
+    .gallery-card,
+    .value-card,
+    .benefit-card,
+    .info-card,
+    .uni-thumb img,
+    .card-thumb-box img,
+    .dest-bg,
+    .showcase-thumb-box img,
+    .college-img-box img,
+    .field-img,
+    .gallery-img,
+    .btn-primary,
+    .submit-btn,
+    .process-btn,
+    .courses-search-btn,
+    .uni-search-btn,
+    .submit-guidance-btn,
+    .floating-cta-btn,
+    .btn-guidance-blue,
+    .btn-counselling-blue,
+    .hero-cta-btn,
+    .btn-primary-start,
+    .btn-control-next,
+    .btn-control-submit,
+    .country-pill,
+    .cat-pill,
+    .cs-menu,
+    .cs-chevron {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}

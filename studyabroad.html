@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Abroad Destinations & Global Education Guide | Star Overseas</title>
+    <meta name="description" content="Explore top study abroad destinations including UK, Germany, Australia, and UAE. Compare top universities, tuition fees, visa rules and intakes.">
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/destinations.css">
+    <link rel="stylesheet" href="sections/header.css">
+    <link rel="stylesheet" href="sections/footer.css">
+
+    <style>
+        .studyabroad-guide-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 5% 80px;
+        }
+        .country-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+            margin-top: 36px;
+        }
+        .showcase-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .showcase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+        .showcase-thumb-box {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .showcase-thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .showcase-card:hover .showcase-thumb-box img {
+            transform: scale(1.05);
+        }
+        .showcase-flag-pill {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .showcase-flag-pill img {
+            width: 22px;
+            height: 15px;
+            border-radius: 3px;
+            object-fit: cover;
+        }
+        .showcase-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .showcase-body h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0046ad;
+            margin-bottom: 8px;
+        }
+        .showcase-body p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .showcase-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .spec-item span {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .spec-item strong {
+            display: block;
+            font-size: 13px;
+            color: #1e293b;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .showcase-action-row {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .showcase-link-btn {
+            background: #0046ad;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: none;
+            transition: background 0.2s ease;
+        }
+        .showcase-link-btn:hover {
+            background: #003380;
+        }
+        .showcase-secondary-link {
+            font-size: 13px;
+            color: #0046ad;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .showcase-secondary-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .country-showcase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="style/motion.css">
+</head>
+
+<body>
+
+        <!-- ================= HEADER START ================= -->
+    <header class="site-header">
+        <!-- Top Bar (Desktop) -->
+        <div class="top-bar">
+            <ul class="top-bar-links">
+                <li><a href="#">News &amp; Updates</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="lang-select">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>English</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <nav class="main-nav">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="asset/images/logo.png" alt="Star Overseas Education Consultants">
+                </a>
+            </div>
+
+            <!-- Backdrop Overlay for Mobile Menu -->
+            <div class="nav-overlay" id="navOverlay"></div>
+
+            <!-- Nav Menu Items -->
+            <ul class="nav-menu" id="navMenu">
+                <!-- Mobile Close Button -->
+                <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- 1. Courses (Direct Link) -->
+                <li class="nav-item">
+                    <a href="courses.html" class="nav-link">
+                        Courses
+                    </a>
+                </li>
+
+                <!-- 2. Universities (Direct Link) -->
+                <li class="nav-item">
+                    <a href="universities.html" class="nav-link">
+                        Universities
+                    </a>
+                </li>
+
+                <!-- 3. Destinations (Direct Link) -->
+                <li class="nav-item">
+                    <a href="destinations.html" class="nav-link">
+                        Destinations
+                    </a>
+                </li>
+
+                <!-- 4. Essential Guides (Direct Link) -->
+                <li class="nav-item">
+                    <a href="guides.html" class="nav-link active">
+                        Essential Guides
+                    </a>
+                </li>
+
+                <!-- 5. Student Support (Dropdown) -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        Student Support <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="enquiry.html?service=visa">Visa Assistance</a></li>
+                        <li><a href="enquiry.html?service=loan">Education Loans</a></li>
+                        <li><a href="enquiry.html?service=accommodation">Accommodation</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="nav-actions">
+                <button class="header-search-btn search-trigger-btn" id="globalSearchTrigger" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="enquiry.html" class="cta-btn">Get Free Counselling</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <!-- ================= HEADER END ================= -->
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="dest-hero-section">
+        <div class="dest-hero-container">
+            <div class="dest-hero-content">
+                <ul class="breadcrumb">
+                    <li><a href="index.html">Home</a></li>
+                    <li><i class="fa-solid fa-chevron-right"></i></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><i class="fa-solid fa-chevron-right"></i></li>
+                    <li class="active">Study Abroad Guide</li>
+                </ul>
+
+                <h1 class="dest-hero-title">Global <span>Study Abroad</span><br>Destinations Guide</h1>
+                <p class="dest-hero-subtitle">
+                    Comprehensive overview of world-class universities, tuition costs, post-study work visas, and admission requirements for Indian students.
+                </p>
+            </div>
+
+            <div class="dest-map-wrapper">
+                <img src="asset/images/about-image.png" alt="Explore Destinations Map" class="full-map-img" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COUNTRY SHOWCASE SECTION ================= -->
+    <main class="studyabroad-guide-container">
+        <div class="dest-section-header">
+            <h2>Explore Leading Education Hubs</h2>
+            <p>Select your dream destination to evaluate tuition, visa pathways, and top university opportunities.</p>
+        </div>
+
+        <div class="country-showcase-grid">
+
+            <!-- UAE -->
+            <div class="showcase-card" id="uae">
+                <div class="showcase-thumb-box">
+                    <img src="asset/images/uae-skyline-bg.jpg" alt="Study in UAE" />
+                    <div class="showcase-flag-pill">
+                        <img src="https://flagcdn.com/w40/ae.png" alt="UAE" /> UAE
+                    </div>
+                </div>
+                <div class="showcase-body">
+                    <h3>United Arab Emirates (Dubai)</h3>
+                    <p>Global financial and tech capital offering world-class UK & Australian branch campuses, tax-free career paths, and 100% English medium programs.</p>
+                    <div class="showcase-specs">
+                        <div class="spec-item">
+                            <span>Top Intakes</span>
+                            <strong>Sep &bull; Jan &bull; May</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Avg Tuition</span>
+                            <strong>AED 45,000 - 85,000/yr</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Work Rights</span>
+                            <strong>Part-Time &bull; Post-Study</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Visa Processing</span>
+                            <strong>Fast (2 - 4 Weeks)</strong>
+                        </div>
+                    </div>
+                    <div class="showcase-action-row">
+                        <a href="countries/uae.html" class="showcase-link-btn">View UAE Guide <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="enquiry.html?country=UAE" class="showcase-secondary-link">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- United Kingdom -->
+            <div class="showcase-card" id="uk">
+                <div class="showcase-thumb-box">
+                    <img src="asset/images/uk-bg.jpg" alt="Study in UK" />
+                    <div class="showcase-flag-pill">
+                        <img src="https://flagcdn.com/w40/gb.png" alt="UK" /> United Kingdom
+                    </div>
+                </div>
+                <div class="showcase-body">
+                    <h3>United Kingdom</h3>
+                    <p>Prestigious Russell Group universities with 1-year Master's programs, 2-year Graduate Route work visa, and renowned global recognition.</p>
+                    <div class="showcase-specs">
+                        <div class="spec-item">
+                            <span>Top Intakes</span>
+                            <strong>Sep &bull; Jan</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Avg Tuition</span>
+                            <strong>£13,000 - £26,000/yr</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Work Rights</span>
+                            <strong>20 hrs/wk &bull; 2-Yr PSW</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Degrees</span>
+                            <strong>1-Yr MSc &bull; 3-Yr BSc</strong>
+                        </div>
+                    </div>
+                    <div class="showcase-action-row">
+                        <a href="enquiry.html?country=UK" class="showcase-link-btn">Apply For UK <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="universities.html" class="showcase-secondary-link">Browse UK Unis</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Germany -->
+            <div class="showcase-card" id="germany">
+                <div class="showcase-thumb-box">
+                    <img src="asset/images/germany-bg.jpg" alt="Study in Germany" />
+                    <div class="showcase-flag-pill">
+                        <img src="https://flagcdn.com/w40/de.png" alt="Germany" /> Germany
+                    </div>
+                </div>
+                <div class="showcase-body">
+                    <h3>Germany</h3>
+                    <p>World's top engineering and innovation hub with zero-to-low tuition at state universities, strong industrial economy, and 18-month job search visa.</p>
+                    <div class="showcase-specs">
+                        <div class="spec-item">
+                            <span>Top Intakes</span>
+                            <strong>Winter (Oct) &bull; Summer (Apr)</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Avg Tuition</span>
+                            <strong>€0 - €6,000/yr</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Post-Study</span>
+                            <strong>18-Month Job Seeker Visa</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Economy</span>
+                            <strong>Europe's #1 Industry</strong>
+                        </div>
+                    </div>
+                    <div class="showcase-action-row">
+                        <a href="enquiry.html?country=Germany" class="showcase-link-btn">Apply For Germany <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="universities.html" class="showcase-secondary-link">Explore TU Munich</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Australia -->
+            <div class="showcase-card" id="australia">
+                <div class="showcase-thumb-box">
+                    <img src="asset/images/australia-bg.jpg" alt="Study in Australia" />
+                    <div class="showcase-flag-pill">
+                        <img src="https://flagcdn.com/w40/au.png" alt="Australia" /> Australia
+                    </div>
+                </div>
+                <div class="showcase-body">
+                    <h3>Australia</h3>
+                    <p>Group of Eight world-ranking institutions, vibrant outdoor lifestyle, post-study work streams, and strong career demand across STEM & Healthcare.</p>
+                    <div class="showcase-specs">
+                        <div class="spec-item">
+                            <span>Top Intakes</span>
+                            <strong>Feb &bull; July</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Avg Tuition</span>
+                            <strong>AUD $24,000 - $45,000/yr</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Work Rights</span>
+                            <strong>48 hrs/fortnight &bull; PSWP</strong>
+                        </div>
+                        <div class="spec-item">
+                            <span>Quality</span>
+                            <strong>7 of Top 100 Universities</strong>
+                        </div>
+                    </div>
+                    <div class="showcase-action-row">
+                        <a href="enquiry.html?country=Australia" class="showcase-link-btn">Apply For Australia <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="universities.html" class="showcase-secondary-link">Melbourne & Sydney</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Banner Strip -->
+        <div class="dest-counselling-strip" style="margin-top: 50px;">
+            <div class="strip-icon-box">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="strip-text-box">
+                <h3>Unsure Which Country Suits Your Academic Profile?</h3>
+                <p>Our senior counsellors analyze your GPA, budget, and career goals to find the highest scholarship and visa success rates.</p>
+            </div>
+            <a href="enquiry.html" class="strip-cta-btn" aria-label="Book Free Consultation">
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+
+        <!-- ================= FOOTER SECTION ================= -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Main Footer 2-Column Grid (Brand Left + Links Right) -->
+            <div class="footer-main-grid">
+
+                <!-- Left Column: Brand, Tagline & Socials -->
+                <div class="footer-brand-col">
+                    <a href="index.html">
+                        <img src="asset/images/logo.png" alt="Star Overseas Education Consultants Mumbai"
+                            class="footer-logo" />
+                    </a>
+                    <p class="footer-tagline">
+                        Guiding students towards global opportunities with trusted counselling, university
+                        selection, visa assistance and pre-departure support.
+                    </p>
+                    <div class="social-links-row">
+                        <a href="#" class="social-circle" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><i
+                                class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-circle" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Links Accordion/Grid -->
+                <div class="footer-links-grid">
+
+                    <!-- Group 1: Quick Links -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Quick Links</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="courses.html">All Courses</a></li>
+                            <li><a href="universities.html">Universities</a></li>
+                            <li><a href="destinations.html">Destinations</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2: Our Services -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Our Services</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="enquiry.html">Career Counselling</a></li>
+                            <li><a href="universities.html">University Selection</a></li>
+                            <li><a href="enquiry.html?service=visa">Visa Assistance</a></li>
+                            <li><a href="enquiry.html?service=predeparture">Pre-Departure Support</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3: Study Abroad -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Study Abroad</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="countries/russia.html">Study in Russia</a></li>
+                            <li><a href="countries/georgia.html">Study in Georgia</a></li>
+                            <li><a href="countries/egypt.html">Study in Egypt</a></li>
+                            <li><a href="countries/kazakhstan.html">Study in Kazakhstan</a></li>
+                            <li><a href="countries/nepal.html">Study in Nepal</a></li>
+                            <li><a href="countries/uzbekistan.html">Study in Uzbekistan</a></li>
+                            <li><a href="countries/bangladesh.html">Study in Bangladesh</a></li>
+                            <li><a href="countries/uae.html">Study in UAE</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 4: Get in Touch -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Get in Touch</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+                            <li><a href="mailto:info@staroverseas.in"><i class="fa-solid fa-envelope"></i> info@staroverseas.in</a></li>
+                            <li><a href="contact.html"><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra</a></li>
+                            <li><a href="enquiry.html" style="color: #0046ad; font-weight: 700;"><i class="fa-solid fa-paper-plane"></i> Book Free Consultation</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom-bar">
+                <p class="copyright-text">
+                    © 2026 Star Overseas Education Consultants Mumbai.<br>
+                    <span>Haji Sultan Ahmed Educational Social Welfare Society's</span>
+                </p>
+
+                <div class="legal-links">
+                    <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('refund')">Refund Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="js/main.js"></script>
+
+    <!-- ================= GLOBAL SEARCH POPUP MODAL ================= -->
+    <div class="search-modal-overlay" id="searchModalOverlay">
+        <div class="search-modal-card">
+            <div class="mobile-drag-pill"></div>
+            <button class="search-modal-close" id="searchModalClose" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="search-modal-header">
+                <h2>Find Your Study Path</h2>
+                <p>Search courses, universities or destinations and explore global opportunities.</p>
+            </div>
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder='Try "Germany", "Computer Science" or "TU Munich"' id="popupSearchInput" />
+                <button class="popup-search-btn">
+                    <span>Search</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="search-filter-pills">
+                <button class="filter-pill active" data-filter="all"><i class="fa-solid fa-border-all"></i> All</button>
+                <button class="filter-pill" data-filter="destinations"><i class="fa-solid fa-location-dot"></i> Destinations</button>
+                <button class="filter-pill" data-filter="universities"><i class="fa-solid fa-building-columns"></i> Universities</button>
+                <button class="filter-pill" data-filter="courses"><i class="fa-solid fa-graduation-cap"></i> Courses</button>
+            </div>
+            <div class="search-modal-body">
+                <div class="popup-section" data-section="destinations">
+                    <div class="popup-section-head">
+                        <h3>Popular Destinations</h3>
+                        <a href="destinations.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="popup-destinations-slider">
+                        <button class="slider-arrow prev-arrow" id="popupDestPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="popup-destinations-track" id="popupDestTrack">
+                            <a href="studyabroad.html#germany" class="dest-mini-card">
+                                <img src="asset/images/germany-bg.jpg" alt="Germany" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" />
+                                    <span>Germany</span>
+                                </div>
+                            </a>
+                            <a href="studyabroad.html#uk" class="dest-mini-card">
+                                <img src="asset/images/uk-bg.jpg" alt="UK" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/gb.png" alt="UK Flag" />
+                                    <span>United Kingdom</span>
+                                </div>
+                            </a>
+                            <a href="studyabroad.html#australia" class="dest-mini-card">
+                                <img src="asset/images/australia-bg.jpg" alt="Australia" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" />
+                                    <span>Australia</span>
+                                </div>
+                            </a>
+</div>
+                        <button class="slider-arrow next-arrow" id="popupDestNext"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="popup-split-row">
+                    <div class="popup-section" data-section="universities">
+                        <div class="popup-section-head">
+                            <h3>Popular Universities</h3>
+                            <a href="universities.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="popup-list">
+                            <a href="universities/middlesex-uni-dubai.html" class="popup-list-item">
+                                <div class="item-logo-box"><img src="asset/images/middlesex-logo.png" alt="Middlesex University Dubai" /></div>
+                                <div class="item-info"><h4>Middlesex University Dubai</h4><p><img src="https://flagcdn.com/w40/ae.png" alt="AE" /> Dubai, UAE</p></div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                            <a href="universities.html" class="popup-list-item">
+                                <div class="item-logo-box"><img src="asset/images/tum-logo.png" alt="TU Munich" /></div>
+                                <div class="item-info"><h4>Technical University of Munich</h4><p><img src="https://flagcdn.com/w40/de.png" alt="DE" /> Germany</p></div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                            <a href="universities.html" class="popup-list-item">
+                                <div class="item-logo-box"><img src="asset/images/manchester-logo.png" alt="University of Manchester" /></div>
+                                <div class="item-info"><h4>University of Manchester</h4><p><img src="https://flagcdn.com/w40/gb.png" alt="UK" /> United Kingdom</p></div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="popup-section" data-section="courses">
+                        <div class="popup-section-head">
+                            <h3>Popular Courses</h3>
+                            <a href="courses.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="popup-list">
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box blue-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                                <div class="item-info"><h4>Computer Science & IT</h4><p>1200+ Programs</p></div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box green-icon"><i class="fa-solid fa-chart-line"></i></div>
+                                <div class="item-info"><h4>Business Management</h4><p>900+ Programs</p></div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                            <a href="courses.html" class="popup-list-item">
+                                <div class="item-icon-box purple-icon"><i class="fa-solid fa-user-nurse"></i></div>
+                                <div class="item-info"><h4>Healthcare & Medicine</h4><p>700+ Programs</p></div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM FLOATING COUNSELLOR BAR ================= -->
+    <div class="floating-counsel-bar" id="floatingCounselBar">
+        <div class="floating-bar-inner">
+            <div class="counsel-left">
+                <div class="counsel-headset-icon"><i class="fa-solid fa-headset"></i></div>
+                <div class="counsel-vertical-divider"></div>
+                <div class="counsel-text">
+                    <span>Need Guidance?</span>
+                    <h4><span class="counsel-desktop-words">Talk to our expert counsellors today!</span><span class="counsel-mobile-words">Talk to our experts.</span></h4>
+                </div>
+            </div>
+            <div class="counsel-divider"></div>
+            <div class="counsel-features">
+                <div class="feature-tag"><i class="fa-solid fa-circle-check"></i><span>Course Selection</span></div>
+                <div class="feature-tag"><i class="fa-solid fa-circle-check"></i><span>University Shortlisting</span></div>
+                <div class="feature-tag"><i class="fa-solid fa-circle-check"></i><span>Visa Guidance</span></div>
+            </div>
+            <div class="counsel-right-actions">
+                <a href="enquiry.html" class="floating-cta-btn">
+                    <span class="cta-text-full">Get Free Counselling</span><span class="cta-text-short">Free Counselling</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="js/custom-select.js"></script>
+    <script src="js/motion.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIST Medical College — Study MBBS in Nepal | Fees, Admission, Cut-Off | Star Overseas</title>
+    <meta name="description" content="Study MBBS at KIST Medical College, Nepal. NMC & WHO recognized, English medium clinical training, modern university hospital, and Indian mess facilities. Apply via Star Overseas.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="../sections/header.css">
+    <link rel="stylesheet" href="../sections/footer.css">
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/university.css">
+
+    <style>
+        :root { --scroll-offset: 148px; }
+        #overview, #courses, #fees, #admissions, #campus { scroll-margin-top: var(--scroll-offset); }
+        
+        .uni-sections-wrapper { position: relative; width: 100%; }
+        .uni-subnav-fullwidth {
+            position: sticky; top: 0; z-index: 500;
+            width: 100%; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            display: flex; justify-content: center; align-items: center;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+        .uni-subnav-fullwidth.subnav-hidden {
+            transform: translateY(-100%); opacity: 0; pointer-events: none;
+        }
+        .subnav-center-list {
+            list-style: none; padding: 0; margin: 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            gap: 40px; max-width: 1280px; width: 100%; text-align: center;
+        }
+        .uni-banner-wrapper, .grid-main-img, .side-img-box, .card-left-thumb, .campus-video-card {
+            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+        }
+        .city-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; }
+        .btn-guidance-blue { display: inline-flex; align-items: center; gap: 8px; background: #0046ad; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; }
+        .btn-guidance-blue:hover { background: #003380; transform: translateY(-1px); }
+        .btn-counselling-blue { display: inline-flex; align-items: center; gap: 8px; background: #0046ad; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background 0.2s ease; width: 100%; justify-content: center; }
+        .btn-counselling-blue:hover { background: #003380; }
+        .uni-form-input, select.uni-form-input, select.custom-select {
+            width: 100%; height: 48px; padding: 0 16px; border: 1.5px solid #e2e8f0; border-radius: 12px;
+            font-size: 14px; font-family: 'Manrope', sans-serif; font-weight: 500; color: #1f2937;
+            background: #ffffff; appearance: none; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease; outline: none; cursor: pointer;
+        }
+        input.uni-form-input { background-image: none; cursor: text; }
+        .uni-form-input:focus, select.uni-form-input:focus, select.custom-select:focus { border-color: #0046ad; box-shadow: 0 0 0 3px rgba(0,70,173,0.1); }
+        .uni-form-input.error, select.uni-form-input.error, select.custom-select.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+        .uni-form-group { display: flex; flex-direction: column; gap: 6px; }
+        .uni-form-group label { font-size: 13px; font-weight: 700; color: #1f2937; }
+        .uni-form-group label span { color: #ef4444; }
+        .field-error { font-size: 12px; color: #ef4444; font-weight: 600; display: none; align-items: center; gap: 4px; }
+        .field-error.visible { display: flex; }
+        .uni-phone-group { display: flex; gap: 8px; align-items: stretch; }
+        .uni-country-code-box { position: relative; display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 0 10px; min-width: 110px; cursor: pointer; flex-shrink: 0; transition: border-color 0.2s; }
+        .uni-country-code-box:focus-within { border-color: #0046ad; box-shadow: 0 0 0 3px rgba(0,70,173,0.1); }
+        .mini-flag { width: 22px; height: auto; border-radius: 3px; flex-shrink: 0; }
+        #guidanceCodeSelect { border: none; background: transparent; font-size: 13px; font-family: 'Manrope', sans-serif; font-weight: 700; color: #1f2937; cursor: pointer; outline: none; appearance: none; -webkit-appearance: none; padding-right: 18px; width: 52px; }
+        .code-arrow { position: absolute; right: 8px; font-size: 10px; color: #64748b; pointer-events: none; }
+        .uni-phone-group input.uni-form-input { flex: 1; }
+        .level-pills-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .level-btn { padding: 9px 16px; border: 1.5px solid #e2e8f0; border-radius: 30px; background: #f8fafc; color: #64748b; font-size: 13px; font-family: 'Manrope', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+        .level-btn.active, .level-btn:hover { background: #0046ad; color: #fff; border-color: #0046ad; }
+        .submit-guidance-btn { width: 100%; height: 50px; background: #0046ad; color: #fff; border: none; border-radius: 14px; font-size: 15px; font-family: 'Manrope', sans-serif; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s ease, transform 0.2s ease; margin-top: 4px; }
+        .submit-guidance-btn:hover { background: #003380; transform: translateY(-1px); }
+        .submit-guidance-btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+        .form-success-msg { display: none; text-align: center; padding: 24px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; gap: 12px; flex-direction: column; align-items: center; }
+        .form-success-msg.visible { display: flex; }
+        .form-success-msg i { font-size: 32px; color: #16a34a; }
+        .form-success-msg h4 { font-size: 16px; font-weight: 800; color: #15803d; margin: 0; }
+        .form-success-msg p { font-size: 13px; color: #166534; margin: 0; }
+        .form-disclaimer-note { font-size: 12px; color: #94a3b8; line-height: 1.5; text-align: center; margin-top: 4px; }
+        .campus-tab-bar { display: none; }
+        .sort-select { height: 38px; padding: 0 32px 0 12px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 13px; font-family: 'Manrope', sans-serif; font-weight: 600; color: #1f2937; background: #fff; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; cursor: pointer; outline: none; }
+        .sort-select:focus { border-color: #0046ad; box-shadow: 0 0 0 3px rgba(0,70,173,0.1); }
+        img { max-width: 100%; }
+        
+        .floating-counsel-bar {
+            z-index: 9999 !important;
+        }
+        .floating-counsel-bar.show-bar {
+            pointer-events: auto !important;
+            z-index: 9999 !important;
+        }
+        .floating-counsel-bar.footer-hide {
+            opacity: 0 !important; pointer-events: none !important;
+        }
+        .overview-sidebar-col { position: sticky; top: 160px; }
+        .video-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @media (max-width: 640px) {
+            .subnav-center-list { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 0; scrollbar-width: none; }
+            .subnav-center-list::-webkit-scrollbar { display: none; }
+            .subnav-center-list li a { white-space: nowrap; padding: 14px 12px; }
+        }
+        @media print { .floating-counsel-bar, .uni-subnav-fullwidth { display: none; } }
+        @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+    </style>
+    <link rel="stylesheet" href="../style/motion.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+        <!-- ================= HEADER START ================= -->
+    <header class="site-header">
+        <!-- Top Bar (Desktop) -->
+        <div class="top-bar">
+            <ul class="top-bar-links">
+                <li><a href="#">News &amp; Updates</a></li>
+                <li><a href="../about.html">About Us</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+                <li class="lang-select">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>English</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <nav class="main-nav">
+            <div class="logo-container">
+                <a href="../index.html">
+                    <img src="../asset/images/logo.png" alt="Star Overseas Education Consultants">
+                </a>
+            </div>
+
+            <!-- Backdrop Overlay for Mobile Menu -->
+            <div class="nav-overlay" id="navOverlay"></div>
+
+            <!-- Nav Menu Items -->
+            <ul class="nav-menu" id="navMenu">
+                <!-- Mobile Close Button -->
+                <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <!-- 1. Courses (Direct Link) -->
+                <li class="nav-item">
+                    <a href="../courses.html" class="nav-link">
+                        Courses
+                    </a>
+                </li>
+
+                <!-- 2. Universities (Direct Link) -->
+                <li class="nav-item">
+                    <a href="../universities.html" class="nav-link active">
+                        Universities
+                    </a>
+                </li>
+
+                <!-- 3. Destinations (Direct Link) -->
+                <li class="nav-item">
+                    <a href="../destinations.html" class="nav-link">
+                        Destinations
+                    </a>
+                </li>
+
+                <!-- 4. Essential Guides (Direct Link) -->
+                <li class="nav-item">
+                    <a href="../guides.html" class="nav-link">
+                        Essential Guides
+                    </a>
+                </li>
+
+                <!-- 5. Student Support (Dropdown) -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        Student Support <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../enquiry.html?service=visa">Visa Assistance</a></li>
+                        <li><a href="../enquiry.html?service=loan">Education Loans</a></li>
+                        <li><a href="../enquiry.html?service=accommodation">Accommodation</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="nav-actions">
+                <button class="header-search-btn search-trigger-btn" id="globalSearchTrigger" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="../enquiry.html" class="cta-btn">Get Free Counselling</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <!-- ================= HEADER END ================= -->
+    <!-- HERO SECTION -->
+    <section class="uni-hero-section">
+        <div class="uni-hero-container">
+            <ul class="breadcrumb animated-fade-in">
+                <li><a href="../index.html">Home</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li><a href="../universities.html">Universities</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li><a href="../countries/nepal.html">Nepal</a></li>
+                <li><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="active">KIST Medical College</li>
+            </ul>
+
+            <div class="uni-banner-wrapper animated-fade-in delay-1">
+                <img src="../asset/images/medical-bg.jpg" alt="KIST Medical College Campus" class="uni-banner-img" />
+                <div class="uni-logo-badge">
+                    <img src="../asset/images/medical-bg.jpg" alt="KIST Medical College" style="height:38px;width:auto;border-radius:8px;object-fit:cover;" onerror="this.style.display='none'" />
+                </div>
+                <button class="gallery-trigger-btn" aria-label="View Gallery">
+                    <i class="fa-regular fa-images"></i>
+                    <div><strong>View Gallery</strong><span>5 Photos</span></div>
+                    <i class="fa-solid fa-chevron-right arrow-mini"></i>
+                </button>
+            </div>
+
+            <div class="uni-hero-body-grid animated-fade-in delay-2">
+                <div class="uni-info-col">
+                    <h1 class="uni-title">KIST Medical College</h1>
+                    <div class="uni-meta-row">
+                        <span class="meta-item"><i class="fa-solid fa-location-dot"></i> Patan / Lalitpur, Nepal</span>
+                        <span class="meta-divider">|</span>
+                        <span class="meta-item star-rating"><i class="fa-solid fa-star"></i> 4.8/5 <u>(920 Reviews)</u></span>
+                        <span class="meta-divider">|</span>
+                        <span class="meta-item"><i class="fa-regular fa-comment-dots"></i> 210 Student Q&amp;A</span>
+                    </div>
+                    <div class="rankings-strip">
+                        <div class="rank-item"><strong>Top Govt</strong> <span>Medical University</span></div>
+                        <div class="rank-item"><strong>NMC / WHO</strong> <span>Globally Approved</span></div>
+                        <a href="#" class="rankings-link">View ranking details <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="study-stats-card">
+                        <h3 class="card-head-title">Study at KIST Medical College</h3>
+                        <div class="stats-grid-4col">
+                            <div class="stat-cell">
+                                <label>Annual Tuition Fees</label>
+                                <strong>रू 16,60,000 / yr</strong>
+                                <small>(Full Package: रू 83L – 91L | ₹ 52L – 57L)</small>
+                            </div>
+                            <div class="stat-cell">
+                                <label>Living Cost (Lalitpur)</label>
+                                <strong>रू 24,000 – 35,000 / mo</strong>
+                                <small>(~₹ 15,000 – 21,875 / mo)</small>
+                            </div>
+                            <div class="stat-cell"><label>Recognition</label><strong>NMC &amp; WHO</strong><small>WDOMS & ECFMG Listed</small></div>
+                            <div class="stat-cell"><label>Intakes</label><strong>Sep / Oct &bull; Feb</strong><small>Main Annual Session</small></div>
+                        </div>
+                    </div>
+                    <div class="uni-tags-row">
+                        <span class="tag-pill"><i class="fa-solid fa-building-columns"></i> Private Teaching Medical College (Affiliated with Tribhuvan University)</span>
+                        <span class="tag-pill"><i class="fa-solid fa-location-dot"></i> Patan / Lalitpur, Nepal</span>
+                        <span class="tag-pill"><i class="fa-regular fa-calendar-check"></i> Estd. 2006</span>
+                    </div>
+                </div>
+                <div class="uni-actions-col">
+                    <a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="btn-primary-blue-cta"><i class="fa-regular fa-circle-question"></i> Get Free Guidance <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" class="btn-secondary-outline"><i class="fa-solid fa-download"></i> Download Brochure</a>
+                    <a href="../universities.html" class="btn-secondary-outline"><i class="fa-solid fa-code-compare"></i> Compare University</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN UNIVERSITY TABS CONTENT WRAPPER ================= -->
+    <div class="uni-sections-wrapper" id="uniSectionsWrapper">
+
+    <!-- SUB-NAVIGATION -->
+    <div class="uni-subnav-fullwidth" id="uniSubnav">
+        <ul class="subnav-center-list" id="subnavList">
+            <li class="active" data-section="overview"><a href="#overview">Overview</a></li>
+            <li data-section="courses"><a href="#courses">Courses</a></li>
+            <li data-section="fees"><a href="#fees">Fees</a></li>
+            <li data-section="admissions"><a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS">Admissions</a></li>
+            <li data-section="campus"><a href="#campus">Campus</a></li>
+        </ul>
+    </div>
+
+    <!-- OVERVIEW SECTION -->
+    <section class="uni-overview-section" id="overview">
+        <div class="uni-overview-container">
+            <div class="overview-main-col">
+                <span class="overview-eyebrow">OVERVIEW</span>
+                <h2 class="overview-title">About KIST Medical College</h2>
+                <div class="overview-text-block">
+                        <p>KIST Medical College and Teaching Hospital is located in Lalitpur, right in the Kathmandu Valley. Affiliated with Tribhuvan University, it is recognized for state-of-the-art diagnostic and clinical equipment.</p>
+                        <p>Recognized by the National Medical Commission (NMC, India), World Health Organization (WHO), and international medical directories (WDOMS), the university offers an English-medium medical program preparing graduates for licensing exams worldwide (NExT, USMLE, PLAB).</p>
+                    </div>
+                <div class="overview-image-grid">
+                    <div class="grid-main-img"><img src="../asset/images/medical-bg.jpg" alt="KIST Medical College Campus" /></div>
+                    <div class="grid-side-imgs">
+                        <div class="side-img-box"><img src="../asset/images/medical-bg.jpg" alt="Nepal Medical Facilities" /></div>
+                        <div class="side-img-box"><img src="../asset/images/medical-bg.jpg" alt="Hospital Clinical Training" /></div>
+                    </div>
+                </div>
+                <div class="why-choose-wrapper">
+                    <h3 class="why-title">Why Choose KIST Medical College?</h3>
+                    <div class="why-cards-grid">
+                        <div class="why-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-globe"></i></div>
+                            <div class="why-card-text"><h4>Global Clinical Training</h4><p>Extensive patient interactions & rotations across multi-specialty government hospitals.</p></div>
+                        </div>
+                        <div class="why-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="why-card-text"><h4>World-Class Medical Education</h4><p>European-standard medical curricula fully compliant with NMC & WHO guidelines.</p></div>
+                        </div>
+                        <div class="why-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="why-card-text"><h4>Study in Patan / Lalitpur</h4><p>Situated in the Kathmandu metropolitan valley with top urban amenities, international flight connectivity, and rich cultural heritage.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="overview-sidebar-col">
+                <div class="quick-facts-card">
+                    <h3 class="sidebar-head-title">Quick Facts</h3>
+                    <div class="facts-list">
+                        <div class="fact-item"><div class="fact-icon"><i class="fa-solid fa-location-dot"></i></div><div class="fact-text"><label>Location</label><strong>Imadol, Lalitpur (Kathmandu Valley), Nepal</strong></div></div>
+                        <div class="fact-item"><div class="fact-icon"><i class="fa-solid fa-building-columns"></i></div><div class="fact-text"><label>Institution Type</label><strong>Private Teaching Medical College (Affiliated with Tribhuvan University)</strong></div></div>
+                        <div class="fact-item"><div class="fact-icon"><i class="fa-regular fa-calendar-days"></i></div><div class="fact-text"><label>Established</label><strong>2006</strong></div></div>
+                        <div class="fact-item"><div class="fact-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="fact-text"><label>Study Program</label><strong>General Medicine (MBBS / MD)</strong></div></div>
+                        <div class="fact-item"><div class="fact-icon"><i class="fa-solid fa-users"></i></div><div class="fact-text"><label>Student Community</label><strong>1,200+ Students (350+ Indian Students)</strong></div></div>
+                        <div class="fact-item"><div class="fact-icon"><i class="fa-solid fa-hospital-user"></i></div><div class="fact-text"><label>Clinical Hospital Beds</label><strong>550-Bed Multi-Specialty Hospital</strong></div></div>
+                    </div>
+                    <div class="planning-apply-card">
+                        <div class="apply-card-top">
+                            <div class="apply-icon"><i class="fa-solid fa-user-group"></i></div>
+                            <div class="apply-text"><h4>Planning to apply?</h4><p>Get expert guidance on courses, eligibility and the application process.</p></div>
+                        </div>
+                        <a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="btn-guidance-blue">Get Free Guidance <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- COURSES SECTION -->
+    <section class="uni-courses-section" id="courses">
+        <div class="uni-courses-container">
+            <div class="courses-results-meta">
+                <span class="showing-count-text">Featured Programs at KIST Medical College</span>
+            </div>
+            <div class="courses-cards-stack">
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb"><img src="../asset/images/medical-bg.jpg" alt="MBBS Program" /></div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">MBBS / General Medicine (MD Physician)</h3>
+                        <div class="course-card-meta"><span><i class="fa-solid fa-graduation-cap"></i> Undergraduate Medical</span><span><i class="fa-regular fa-clock"></i> 6 Years (5+1 Clinical Internship)</span></div>
+                        <p class="course-card-desc">Comprehensive English-medium medical training with clinical hospital rotations, anatomy labs, and NMC/FMGE exam preparation.</p>
+                        <div class="course-card-tags"><span class="c-tag">General Medicine</span><span class="c-tag">Clinical Rotations</span><span class="c-tag">NMC Approved</span><span class="c-tag">WHO Listed</span></div>
+                    </div>
+                    <div class="card-right-pricing"><div class="price-box"><label>Annual Tuition Fee</label><strong>$3,500 – $3,800</strong><small>(~₹2,95,000 – ₹3,20,000)</small></div><a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="view-course-link">Apply Now <i class="fa-solid fa-arrow-right"></i></a></div>
+                </div>
+
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb"><img src="../asset/images/medical-bg.jpg" alt="BDS / Dentistry (Stomatology)" /></div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">BDS / Dentistry (Stomatology)</h3>
+                        <div class="course-card-meta"><span><i class="fa-solid fa-graduation-cap"></i> Degree Program</span><span><i class="fa-regular fa-clock"></i> 5 Years</span></div>
+                        <p class="course-card-desc">Advanced clinical and practical curriculum delivered in state-of-the-art dental/specialist hospital clinics.</p>
+                        <div class="course-card-tags"><span class="c-tag">Healthcare</span><span class="c-tag">Clinical Practice</span><span class="c-tag">Hands-on Labs</span></div>
+                    </div>
+                    <div class="card-right-pricing"><div class="price-box"><label>Annual Tuition Fee</label><strong>$3,200 – $3,500 / yr</strong><small>(~₹2,70,000 – ₹2,95,000)</small></div><a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="view-course-link">Apply Now <i class="fa-solid fa-arrow-right"></i></a></div>
+                </div>
+
+                <div class="course-horizontal-card">
+                    <div class="card-left-thumb"><img src="../asset/images/medical-bg.jpg" alt="Pharmacy (PharmD)" /></div>
+                    <div class="card-mid-info">
+                        <h3 class="course-card-title">Pharmacy (PharmD)</h3>
+                        <div class="course-card-meta"><span><i class="fa-solid fa-graduation-cap"></i> Degree Program</span><span><i class="fa-regular fa-clock"></i> 5 Years</span></div>
+                        <p class="course-card-desc">Specialized healthcare degree with clinical training and modern laboratory exposure.</p>
+                        <div class="course-card-tags"><span class="c-tag">Clinical Sciences</span><span class="c-tag">Patient Care</span><span class="c-tag">Hospital Affiliation</span></div>
+                    </div>
+                    <div class="card-right-pricing"><div class="price-box"><label>Annual Tuition Fee</label><strong>$2,800 – $3,000 / yr</strong><small>(~₹2,35,000 – ₹2,50,000)</small></div><a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="view-course-link">Apply Now <i class="fa-solid fa-arrow-right"></i></a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEES SECTION -->
+    <section class="uni-fees-living-section" id="fees">
+        <div class="uni-fees-living-container">
+            <div class="fees-card-wrapper">
+                <div class="fees-card-header">
+                    <div class="header-text-block">
+                        <h2>Course-wise Tuition Fees</h2>
+                        <p>Tuition fees and package details for KIST Medical College (in NPR (रू) & INR).</p>
+                    </div>
+                    <div class="currency-toggle-pill" id="feesCurrencyToggle">
+                        <button class="curr-toggle-btn active" data-curr="npr">NPR (रू)</button>
+                        <button class="curr-toggle-btn" data-curr="inr">INR (₹)</button>
+                    </div>
+                </div>
+                <div class="table-responsive-box">
+                    <table class="fees-data-table">
+                        <thead>
+                            <tr>
+                                <th>Course / Component</th>
+                                <th>Study Level</th>
+                                <th>Duration</th>
+                                <th class="col-fee-npr-head">Fee in NPR (रू)</th>
+                                <th class="col-fee-inr-head">Fee in INR (₹)<br><small>(Approx.)</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>MBBS (Full 5.5-Year Package)</strong></td>
+                                <td>4.5 Yrs + 1-Yr Internship</td>
+                                <td>5.5 Years</td>
+                                <td class="fee-npr">रू 83,00,000 – 91,00,000</td>
+                                <td class="fee-inr">₹ 52,00,000 – 57,00,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Annual Installment Equivalent</strong></td>
+                                <td>Annual Payment Structure</td>
+                                <td>Per Year</td>
+                                <td class="fee-npr">रू 16,60,000 / yr</td>
+                                <td class="fee-inr">₹ 10,40,000 / yr</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BDS / Dental Surgery</strong></td>
+                                <td>Full 5-Year Package</td>
+                                <td>5 Years</td>
+                                <td class="fee-npr">रू 34,00,000 – 38,00,000</td>
+                                <td class="fee-inr">₹ 21,25,000 – 23,75,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+                        <div class="living-cost-card-wrapper">
+                <div class="fees-card-header">
+                    <div class="header-text-block">
+                        <h2>Cost of Living in Popular Student Cities in Nepal</h2>
+                        <p>Estimated living expenses for international medical students across major student cities in Nepal. Fixed Currency Peg: 1 INR = 1.60 NPR (or 1 USD &#8776; 134 NPR).</p>
+                    </div>
+                    <div class="living-toggle-pill" id="livingPeriodToggle">
+                        <button class="living-toggle-btn active" data-period="monthly">Monthly</button>
+                        <button class="living-toggle-btn" data-period="yearly">Yearly</button>
+                    </div>
+                </div>
+                <div class="table-responsive-box">
+                    <table class="living-data-table">
+                        <thead>
+                            <tr>
+                                <th>City / Region</th>
+                                <th>Accommodation<br><small>(NPR)</small></th>
+                                <th>Food / Mess<br><small>(NPR)</small></th>
+                                <th>Transport<br><small>(NPR)</small></th>
+                                <th>Other / Misc<br><small>(NPR)</small></th>
+                                <th>Total (NPR)</th>
+                                <th>Total (INR)<br><small>(Approx.)</small></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><div class="city-cell"><img src="../asset/images/medical-bg.jpg" alt="Dharan" class="city-thumb" /><div><strong>Dharan</strong><span>(Eastern Nepal)</span></div></div></td>
+                                <td data-m="रू 8,000 – 13,000" data-y="रू 96,000 – 1,56,000" class="col-acc">रू 8,000 – 13,000</td>
+                                <td data-m="रू 8,500 – 12,000" data-y="रू 1,02,000 – 1,44,000" class="col-food">रू 8,500 – 12,000</td>
+                                <td data-m="रू 2,000 – 3,000" data-y="रू 24,000 – 36,000" class="col-trans">रू 2,000 – 3,000</td>
+                                <td data-m="रू 1,500 – 2,000" data-y="रू 18,000 – 24,000" class="col-other">रू 1,500 – 2,000</td>
+                                <td class="total-aed-cell"><strong data-m="रू 20,000 – 30,000" data-y="रू 2,40,000 – 3,60,000" class="col-tot-npr">रू 20,000 – 30,000</strong></td>
+                                <td class="total-inr-cell"><span data-m="&#8377; 12,500 – 18,750" data-y="&#8377; 1,50,000 – 2,25,000" class="col-tot-inr">&#8377; 12,500 – 18,750</span></td>
+                            </tr>
+                            <tr>
+                                <td><div class="city-cell"><img src="../asset/images/medical-bg.jpg" alt="Dhulikhel" class="city-thumb" /><div><strong>Dhulikhel</strong><span>(Kathmandu Valley)</span></div></div></td>
+                                <td data-m="रू 9,000 – 14,000" data-y="रू 1,08,000 – 1,68,000" class="col-acc">रू 9,000 – 14,000</td>
+                                <td data-m="रू 9,000 – 13,000" data-y="रू 1,08,000 – 1,56,000" class="col-food">रू 9,000 – 13,000</td>
+                                <td data-m="रू 2,000 – 3,000" data-y="रू 24,000 – 36,000" class="col-trans">रू 2,000 – 3,000</td>
+                                <td data-m="रू 2,000 – 2,000" data-y="रू 24,000 – 24,000" class="col-other">रू 2,000 – 2,000</td>
+                                <td class="total-aed-cell"><strong data-m="रू 22,000 – 32,000" data-y="रू 2,64,000 – 3,84,000" class="col-tot-npr">रू 22,000 – 32,000</strong></td>
+                                <td class="total-inr-cell"><span data-m="&#8377; 13,750 – 20,000" data-y="&#8377; 1,65,000 – 2,40,000" class="col-tot-inr">&#8377; 13,750 – 20,000</span></td>
+                            </tr>
+                            <tr>
+                                <td><div class="city-cell"><img src="../asset/images/medical-bg.jpg" alt="Patan / Lalitpur" class="city-thumb" /><div><strong>Patan / Lalitpur</strong><span>(Kathmandu City)</span></div></div></td>
+                                <td data-m="रू 10,000 – 15,000" data-y="रू 1,20,000 – 1,80,000" class="col-acc">रू 10,000 – 15,000</td>
+                                <td data-m="रू 9,500 – 14,000" data-y="रू 1,14,000 – 1,68,000" class="col-food">रू 9,500 – 14,000</td>
+                                <td data-m="रू 2,500 – 3,500" data-y="रू 30,000 – 42,000" class="col-trans">रू 2,500 – 3,500</td>
+                                <td data-m="रू 2,000 – 2,500" data-y="रू 24,000 – 30,000" class="col-other">रू 2,000 – 2,500</td>
+                                <td class="total-aed-cell"><strong data-m="रू 24,000 – 35,000" data-y="रू 2,88,000 – 4,20,000" class="col-tot-npr">रू 24,000 – 35,000</strong></td>
+                                <td class="total-inr-cell"><span data-m="&#8377; 15,000 – 21,875" data-y="&#8377; 1,80,000 – 2,62,500" class="col-tot-inr">&#8377; 15,000 – 21,875</span></td>
+                            </tr>
+                            <tr>
+                                <td><div class="city-cell"><img src="../asset/images/medical-bg.jpg" alt="Bharatpur" class="city-thumb" /><div><strong>Bharatpur</strong><span>(Chitwan Valley)</span></div></div></td>
+                                <td data-m="रू 8,000 – 12,000" data-y="रू 96,000 – 1,44,000" class="col-acc">रू 8,000 – 12,000</td>
+                                <td data-m="रू 8,000 – 12,000" data-y="रू 96,000 – 1,44,000" class="col-food">रू 8,000 – 12,000</td>
+                                <td data-m="रू 2,000 – 2,500" data-y="रू 24,000 – 30,000" class="col-trans">रू 2,000 – 2,500</td>
+                                <td data-m="रू 2,000 – 2,500" data-y="रू 24,000 – 30,000" class="col-other">रू 2,000 – 2,500</td>
+                                <td class="total-aed-cell"><strong data-m="रू 20,000 – 29,000" data-y="रू 2,40,000 – 3,48,000" class="col-tot-npr">रू 20,000 – 29,000</strong></td>
+                                <td class="total-inr-cell"><span data-m="&#8377; 12,500 – 18,125" data-y="&#8377; 1,50,000 – 2,17,500" class="col-tot-inr">&#8377; 12,500 – 18,125</span></td>
+                            </tr>
+                            <tr>
+                                <td><div class="city-cell"><img src="../asset/images/medical-bg.jpg" alt="Palpa / Tansen" class="city-thumb" /><div><strong>Palpa (Tansen)</strong><span>(Western Region)</span></div></div></td>
+                                <td data-m="रू 7,000 – 11,000" data-y="रू 84,000 – 1,32,000" class="col-acc">रू 7,000 – 11,000</td>
+                                <td data-m="रू 7,500 – 11,000" data-y="रू 90,000 – 1,32,000" class="col-food">रू 7,500 – 11,000</td>
+                                <td data-m="रू 1,800 – 2,200" data-y="रू 21,600 – 26,400" class="col-trans">रू 1,800 – 2,200</td>
+                                <td data-m="रू 1,700 – 1,800" data-y="रू 20,400 – 21,600" class="col-other">रू 1,700 – 1,800</td>
+                                <td class="total-aed-cell"><strong data-m="रू 18,000 – 26,000" data-y="रू 2,16,000 – 3,12,000" class="col-tot-npr">रू 18,000 – 26,000</strong></td>
+                                <td class="total-inr-cell"><span data-m="&#8377; 11,250 – 16,250" data-y="&#8377; 1,35,000 – 1,95,000" class="col-tot-inr">&#8377; 11,250 – 16,250</span></td>
+                            </tr>
+                            <tr>
+                                <td><div class="city-cell"><img src="../asset/images/medical-bg.jpg" alt="Janakpur" class="city-thumb" /><div><strong>Janakpur</strong><span>(Southern Plains)</span></div></div></td>
+                                <td data-m="रू 7,000 – 10,000" data-y="रू 84,000 – 1,20,000" class="col-acc">रू 7,000 – 10,000</td>
+                                <td data-m="रू 7,000 – 11,000" data-y="रू 84,000 – 1,32,000" class="col-food">रू 7,000 – 11,000</td>
+                                <td data-m="रू 1,500 – 2,000" data-y="रू 18,000 – 24,000" class="col-trans">रू 1,500 – 2,000</td>
+                                <td data-m="रू 1,500 – 2,000" data-y="रू 18,000 – 24,000" class="col-other">रू 1,500 – 2,000</td>
+                                <td class="total-aed-cell"><strong data-m="रू 17,000 – 25,000" data-y="रू 2,04,000 – 3,00,000" class="col-tot-npr">रू 17,000 – 25,000</strong></td>
+                                <td class="total-inr-cell"><span data-m="&#8377; 10,625 – 15,625" data-y="&#8377; 1,27,500 – 1,87,500" class="col-tot-inr">&#8377; 10,625 – 15,625</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="fees-footnote-disclaimer">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span><strong>Note:</strong> Fixed Currency Peg: 1 INR = 1.60 NPR (or 1 USD &#8776; 134 NPR). Living expenses vary based on on-campus hostel selection and dining mess options.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION: ADMISSIONS & REQUIREMENTS ================= -->
+    <section class="uni-admissions-section" id="admissions">
+        <div class="uni-admissions-container">
+
+            <!-- Top Block: Admission Process 4-Step Tracker -->
+            <div class="admission-process-card">
+                <div class="process-header">
+                    <span class="campus-eyebrow">ADMISSIONS &amp; REQUIREMENTS</span>
+                    <h2>Admission Process</h2>
+                    <p>The admission process for KIST Medical College is simple, transparent and completely managed by Star Overseas.</p>
+                </div>
+
+                <div class="process-steps-flow">
+                    <!-- Step 1 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">01</div>
+                        <div class="step-flow-content">
+                            <h4>Choose your course</h4>
+                            <p>Explore the available programmes and check the specific entry requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 2 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">02</div>
+                        <div class="step-flow-content">
+                            <h4>Submit your application</h4>
+                            <p>Fill in the application details and upload all verified academic documents.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 3 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">03</div>
+                        <div class="step-flow-content">
+                            <h4>Receive your offer</h4>
+                            <p>Your application is reviewed by admissions and you receive an official offer letter.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-flow-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                    <!-- Step 4 -->
+                    <div class="step-flow-item">
+                        <div class="step-num-badge">04</div>
+                        <div class="step-flow-content">
+                            <h4>Confirm your place</h4>
+                            <p>Accept the offer, secure tuition deposit and initiate student visa processing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Grid: Left Details & Right Sidebar -->
+            <div class="admissions-main-grid">
+
+                <!-- Left Column -->
+                <div class="admissions-left-col">
+
+                    <!-- Entry Requirements Card -->
+                    <div class="entry-req-card">
+                        <div class="req-header">
+                            <h3>Entry Requirements</h3>
+                            <p>Requirements vary depending on the chosen programme. Select your study level below to view typical criteria.</p>
+                        </div>
+
+                        <!-- Level Tabs -->
+                        <div class="req-level-tabs" id="reqLevelTabs">
+                            <button type="button" class="req-tab-btn active" data-level="ug">Undergraduate</button>
+                            <button type="button" class="req-tab-btn" data-level="pg">Postgraduate</button>
+                        </div>
+
+                        <!-- Requirements Data Table -->
+                        <div class="req-table-box">
+                            <table class="req-data-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="req-label-td"><strong>Academic Qualifications</strong></td>
+                                        <td class="req-val-td" id="reqAcademicVal">
+                                            High school diploma or equivalent (e.g. A Levels, IB, CBSE, ISC or other recognised qualifications with minimum 65%).
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="req-label-td"><strong>English Language Proficiency</strong></td>
+                                        <td class="req-val-td" id="reqEnglishVal">
+                                            IELTS 6.0 (with no band below 5.5) or equivalent (e.g. TOEFL 72+, Duolingo 105+).
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="req-label-td"><strong>Additional Requirements</strong></td>
+                                        <td class="req-val-td" id="reqAddVal">
+                                            Some programmes may require subject prerequisites (Maths for Computing) or a creative portfolio / interview.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Info Alert Note -->
+                        <div class="req-info-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>Entry requirements are indicative and may vary by specialization. Please contact our counsellors for exact module criteria.</span>
+                        </div>
+                    </div>
+
+                    <!-- Key Intakes & Deadlines Card -->
+                    <div class="intakes-deadlines-card">
+                        <div class="intakes-header">
+                            <h3>Key Intakes &amp; Deadlines</h3>
+                            <p>KIST Medical College conducts regular admissions for foreign students. Early seat booking is advised for timely document apostille, translation, and visa processing.</p>
+                        </div>
+
+                        <div class="intakes-table-box">
+                            <table class="intakes-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Admission Session</th>
+                                        <th>Application &amp; Equivalence Period</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>January / February Intake (Main)</strong></td>
+                                        <td>September – December</td>
+                                        <td><span class="tag-pill" style="color:#16a34a;background:#dcfce7;border:none;font-size:11px;">Applications Open</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Early Bird Seat Reservation</strong></td>
+                                        <td>July – September (Post-NEET)</td>
+                                        <td><span class="tag-pill" style="color:#0046ad;background:#e0edff;border:none;font-size:11px;">Seats Filling Fast</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Sidebar -->
+                <div class="admissions-right-sidebar">
+
+                    <!-- Required Documents Box -->
+                    <div class="required-docs-card">
+                        <h3>Required Documents</h3>
+                        <p>Prepare certified copies of the following documents to support your university application.</p>
+
+                        <ul class="docs-checklist">
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> Completed Star Overseas application form</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> Official academic transcripts and degree certificates</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> Valid passport copy (minimum 6 months validity)</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> NEET Qualification Scorecard (Mandatory for Indian students)</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> Statement of Purpose (SOP) / Personal statement</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> Updated Resume / CV (for PG &amp; experienced applicants)</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> 2 Academic or Professional Letters of Recommendation</li>
+                            <li><i class="fa-solid fa-circle-check" style="color:#0046ad;margin-right:8px;"></i> Medical Fitness Certificate & HIV/Hepatitis Test Reports</li>
+                        </ul>
+                    </div>
+
+                    <!-- Assistance Lead Banner Card -->
+                    <div class="apply-help-card">
+                        <div class="apply-icon-circle"><i class="fa-solid fa-user-graduate"></i></div>
+                        <h4>Need help with your application?</h4>
+                        <p>Get personalized guidance on course selection, NEET verification, MEA & Embassy document attestation, and Nepal student visa.</p>
+                        <a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="btn-counselling-blue">
+                            Get Free Counselling <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SECTION: CAMPUS & FACILITIES ================= -->
+    <section class="uni-campus-section" id="campus">
+        <div class="uni-campus-container">
+
+            <!-- Top Header & YouTube Video Card Row -->
+            <div class="campus-hero-header">
+                <div class="campus-header-text">
+                    <span class="campus-eyebrow">CAMPUS &amp; FACILITIES</span>
+                    <h2 class="campus-main-title">Campus &amp; Facilities</h2>
+                    <p class="campus-main-desc">
+                        KIST Medical College offers a vibrant campus in Lalitpur, Nepal equipped with contemporary learning spaces, cutting-edge computing labs, and active student clubs designed to enrich your academic and social journey.
+                    </p>
+                </div>
+
+                <!-- Campus Tour Video Card -->
+                <div class="campus-video-card">
+                    <img src="../asset/images/medical-bg.jpg" alt="KIST Medical College - Campus Tour"
+                        class="video-thumb-img" onerror="this.src='../asset/images/medical-bg.jpg'" />
+                    <div class="video-overlay">
+                        <div class="video-top-info">
+                            <span>KIST Medical College - Campus & Clinical Overview</span>
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=0h9b_Mfqw_c" target="_blank" rel="noopener noreferrer" class="play-yt-btn" aria-label="Watch campus video on YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <div class="watch-yt-badge">
+                            <span>Watch on</span>
+                            <i class="fa-brands fa-youtube"></i>
+                            <strong>YouTube</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campus Overview & Location Row -->
+            <div class="campus-overview-card">
+                <div class="overview-left-info">
+                    <h3>Campus Overview</h3>
+                    <p>A modern multi-storeyed academic and hospital campus in Imadol, Lalitpur featuring comprehensive OPD services, critical care, hostels, and modern cafeteria.</p>
+                </div>
+
+                <div class="location-right-box">
+                    <div class="loc-icon-bubble">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="loc-details">
+                        <h4>Campus Location</h4>
+                        <p>Imadol, Lalitpur (Kathmandu Valley), Nepal</p>
+                        <a href="https://maps.google.com/?q=KIST+Medical+College+Imadol+Lalitpur+Nepal" target="_blank" rel="noopener noreferrer" class="view-map-link">View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities Section -->
+            <div class="facilities-wrapper">
+                <div class="facilities-header">
+                    <h3>World-Class Facilities</h3>
+                    <p>Comprehensive on-campus amenities supporting your academic excellence and wellbeing.</p>
+                </div>
+
+                <!-- 8-Card Grid -->
+                <div class="facilities-grid-4col">
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-bus-simple" style="color:#0046ad;margin-right:6px;"></i> Free Shuttle Service</h4>
+                        <p>Complimentary student shuttle buses connecting the university campus to transit stations and designated student housing.</p>
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-dumbbell" style="color:#0046ad;margin-right:6px;"></i> Gym &amp; Fitness Centre</h4>
+                        <p>Modern gym equipment, indoor sports arenas and recreation facilities accessible to all enrolled students.</p>
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-gamepad" style="color:#0046ad;margin-right:6px;"></i> Gaming Caf&eacute; &amp; Lounges</h4>
+                        <p>Dedicated esports lab and student recreation spaces to unwind, network, and engage in extracurricular tournaments.</p>
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-laptop-code" style="color:#0046ad;margin-right:6px;"></i> Tech Labs &amp; Study Areas</h4>
+                        <p>High-performance computing workstations, quiet study zones and collaborative group discussion pods.</p>
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-book-open" style="color:#0046ad;margin-right:6px;"></i> Comprehensive Library</h4>
+                        Access to over 60,000 medical books, clinical reference manuals, and digital access to international medical databases (PubMed, Scopus).
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-utensils" style="color:#0046ad;margin-right:6px;"></i> Cafeteria &amp; Dining</h4>
+                        <p>Diverse international cuisine, coffee shops and food court options conveniently located across campus blocks.</p>
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-briefcase" style="color:#0046ad;margin-right:6px;"></i> Careers &amp; Employability</h4>
+                        Graduates are eligible to practice globally after clearing licensing exams: NExT (India), USMLE (USA), PLAB (UK), and medical boards worldwide.
+                    </div>
+
+                    <div class="facility-card">
+                        <div class="card-blue-bar"></div>
+                        <h4><i class="fa-solid fa-hands-holding-child" style="color:#0046ad;margin-right:6px;"></i> Student Support &amp; Visa</h4>
+                        <p>Dedicated visa processing desk, international student advisory, counselling and mental health support services.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+        </div>
+    <!-- ================= END MAIN UNIVERSITY TABS CONTENT WRAPPER ================= -->
+
+    <!-- ================= SECTION: ADMISSION GUIDANCE LEAD FORM ================= -->
+    <section class="uni-admission-guidance-section" id="guidanceSection">
+        <div class="guidance-section-container">
+
+            <!-- Left Column: Value Proposition & Locations -->
+            <div class="guidance-left-info">
+                <span class="campus-eyebrow" style="color:#0046ad;font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;">GET FREE ADMISSION ASSISTANCE</span>
+                <h2 class="guidance-main-heading">
+                    Looking to get admission in <span>KIST Medical College?</span>
+                </h2>
+                <p class="guidance-sub-heading">
+                    Get personalised guidance from our certified education counsellors. We'll help you with course shortlisting, eligibility verification, scholarship applications, and end-to-end visa filing.
+                </p>
+
+                <!-- Why Choose Us Block -->
+                <div class="why-choose-us-block">
+                    <h3>Why Choose Star Overseas?</h3>
+
+                    <div class="why-item">
+                        <h4><i class="fa-solid fa-check-double" style="color:#0046ad;margin-right:6px;"></i> 100% Free Transparent Counselling</h4>
+                        <p>No hidden charges. We offer complete guidance from university selection to arrival support.</p>
+                    </div>
+
+                    <div class="why-item">
+                        <h4><i class="fa-solid fa-file-circle-check" style="color:#0046ad;margin-right:6px;"></i> Fast-Track Application &amp; Offer Letters</h4>
+                        <p>Direct official representation ensuring expedited application processing and maximum scholarship grants.</p>
+                    </div>
+
+                    <div class="why-item">
+                        <h4><i class="fa-solid fa-passport" style="color:#0046ad;margin-right:6px;"></i> Guaranteed Nepal Student Documentation & MEC Clearance</h4>
+                        <p>Comprehensive document attestation, medical checkup support and high success student visa filing.</p>
+                    </div>
+                </div>
+
+                <!-- Office Locations -->
+                <div class="office-locations-block">
+                    <h3>Our Office Locations</h3>
+                    <div class="locations-grid">
+
+                        <div class="loc-branch-card">
+                            <h4><i class="fa-solid fa-building" style="color:#0046ad;margin-right:6px;"></i> Star Overseas Dubai Office</h4>
+                            <p>Office No. 1203, Al Shafar Tower 1,<br>Barsha Heights / Sheikh Zayed Road,<br>Dubai, United Arab Emirates</p>
+                            <strong><a href="tel:+97141234567" style="color:#0f172a;text-decoration:none;"><i class="fa-solid fa-phone" style="color:#0046ad;margin-right:4px;"></i> +971 4 123 4567</a></strong>
+                        </div>
+
+                        <div class="loc-branch-card loc-divider">
+                            <h4><i class="fa-solid fa-building" style="color:#0046ad;margin-right:6px;"></i> India Branch (Head Office)</h4>
+                            <p>101, Shreeji Complex, Opp. Railway Station,<br>Ahmedabad, Gujarat &ndash; 380001, India</p>
+                            <strong><a href="tel:+919876543210" style="color:#0f172a;text-decoration:none;"><i class="fa-solid fa-phone" style="color:#0046ad;margin-right:4px;"></i> +91 98765 43210</a></strong>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Glass Form Card -->
+            <div class="guidance-form-card">
+                <div class="form-card-header">
+                    <h3>Request Admission Guidance</h3>
+                    <p>Fill in your details and an expert counsellor will contact you within 24 hours.</p>
+                </div>
+
+                <form id="uniGuidanceLeadForm" novalidate autocomplete="on">
+
+                    <!-- Full Name -->
+                    <div class="uni-form-group">
+                        <label for="guidanceName">Full Name <span>*</span></label>
+                        <input type="text" id="guidanceName" name="fullName" class="uni-form-input" placeholder="e.g. John Doe" required />
+                        <span class="field-error" id="nameError"><i class="fa-solid fa-circle-exclamation"></i> Please enter your name (minimum 2 letters, alphabets only).</span>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="uni-form-group">
+                        <label for="guidanceEmail">Email Address <span>*</span></label>
+                        <input type="email" id="guidanceEmail" name="email" class="uni-form-input" placeholder="e.g. john.doe@example.com" required />
+                        <span class="field-error" id="emailError"><i class="fa-solid fa-circle-exclamation"></i> Please enter a valid email address.</span>
+                    </div>
+
+                    <!-- Phone / WhatsApp with India (+91) Default -->
+                    <div class="uni-form-group">
+                        <label for="guidancePhone">Phone / WhatsApp Number <span>*</span></label>
+                        <div class="uni-phone-group">
+                            <div class="uni-country-code-box">
+                                <img src="https://flagcdn.com/w40/in.png" alt="India Flag" id="guidanceFlagImg" class="mini-flag" />
+                                <select id="guidanceCodeSelect" name="countryCode" class="code-dropdown" aria-label="Select Country Code">
+                                    <option value="+91" data-flag="in" data-min="10" data-max="10" selected>+91</option>
+                                    <option value="+971" data-flag="ae" data-min="9" data-max="9">+971</option>
+                                    <option value="+1" data-flag="us" data-min="10" data-max="10">+1</option>
+                                    <option value="+44" data-flag="gb" data-min="10" data-max="11">+44</option>
+                                    <option value="+61" data-flag="au" data-min="9" data-max="9">+61</option>
+                                    <option value="+49" data-flag="de" data-min="10" data-max="11">+49</option>
+                                    <option value="+353" data-flag="ie" data-min="9" data-max="9">+353</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down code-arrow"></i>
+                            </div>
+                            <input type="tel" id="guidancePhone" name="phone" class="uni-form-input phone-input" placeholder="98765 43210" inputmode="numeric" maxlength="15" required />
+                        </div>
+                        <span class="field-error" id="phoneError"><i class="fa-solid fa-circle-exclamation"></i> Please enter a valid phone number (digits only, 10 digits for India).</span>
+                    </div>
+
+                    <!-- Study Level Pills Selector -->
+                    <div class="uni-form-group">
+                        <label>Study Level <span>*</span></label>
+                        <div class="level-pills-row" id="studyLevelPills">
+                            <button type="button" class="level-btn active" data-level="undergraduate">Undergraduate</button>
+                            <button type="button" class="level-btn" data-level="postgraduate">Postgraduate</button>
+                            <button type="button" class="level-btn" data-level="foundation">Foundation</button>
+                        </div>
+                        <input type="hidden" id="guidanceStudyLevel" name="studyLevel" value="undergraduate" />
+                    </div>
+
+                    <!-- Preferred Course -->
+                    <div class="uni-form-group">
+                        <label for="guidanceCourse">Preferred Course <span>*</span></label>
+                        <select id="guidanceCourse" name="course" class="uni-form-input custom-select" required>
+                            <option value="" disabled>Select a medical programme</option>
+                            <option value="mbbs" selected>MBBS (5 Years + 1-Year Internship)</option>
+                            <option value="bds">BDS / Dentistry</option>
+                            <option value="other">Other Healthcare Specialization</option>
+                        </select>
+                        <span class="field-error" id="courseError"><i class="fa-solid fa-circle-exclamation"></i> Please select your preferred course.</span>
+                    </div>
+
+                    <!-- Preferred Intake -->
+                    <div class="uni-form-group">
+                        <label for="guidanceIntake">Preferred Intake <span>*</span></label>
+                        <select id="guidanceIntake" name="intake" class="uni-form-input custom-select" required>
+                            <option value="" disabled>Select an intake</option>
+                            <option value="jan-feb" selected>January / February (Main Intake)</option>
+                            <option value="early-bird">Early Seat Booking (Upcoming Session)</option>
+                        </select>
+                        <span class="field-error" id="intakeError"><i class="fa-solid fa-circle-exclamation"></i> Please select an intake session.</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="guidanceSubmitBtn" class="submit-guidance-btn">
+                        <span>Request Admission Guidance</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Success Confirmation Card -->
+                    <div class="form-success-msg" id="guidanceSuccessMsg" role="alert">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h4>Application Guidance Requested!</h4>
+                        <p>Thank you for submitting your details. Our Middle East education counsellor will call you shortly to discuss your admission and scholarship eligibility.</p>
+                    </div>
+
+                    <!-- Privacy Disclaimer -->
+                    <p class="form-disclaimer-note">
+                        <i class="fa-solid fa-shield-halved" style="color:#0046ad;margin-right:4px;"></i> By submitting this form, you agree to be contacted by Star Overseas consultants regarding your enquiry. We never share your data.
+                    </p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+        <!-- ================= FOOTER SECTION ================= -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <!-- Main Footer 2-Column Grid (Brand Left + Links Right) -->
+            <div class="footer-main-grid">
+
+                <!-- Left Column: Brand, Tagline & Socials -->
+                <div class="footer-brand-col">
+                    <a href="../index.html">
+                        <img src="../asset/images/logo.png" alt="Star Overseas Education Consultants Mumbai"
+                            class="footer-logo" />
+                    </a>
+                    <p class="footer-tagline">
+                        Guiding students towards global opportunities with trusted counselling, university
+                        selection, visa assistance and pre-departure support.
+                    </p>
+                    <div class="social-links-row">
+                        <a href="#" class="social-circle" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-circle" aria-label="YouTube"><i
+                                class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-circle" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-circle" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Links Accordion/Grid -->
+                <div class="footer-links-grid">
+
+                    <!-- Group 1: Quick Links -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Quick Links</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="../index.html">Home</a></li>
+                            <li><a href="../courses.html">All Courses</a></li>
+                            <li><a href="../universities.html">Universities</a></li>
+                            <li><a href="../destinations.html">Destinations</a></li>
+                            <li><a href="../contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2: Our Services -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Our Services</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="../enquiry.html">Career Counselling</a></li>
+                            <li><a href="../universities.html">University Selection</a></li>
+                            <li><a href="../enquiry.html?service=visa">Visa Assistance</a></li>
+                            <li><a href="../enquiry.html?service=predeparture">Pre-Departure Support</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3: Study Abroad -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Study Abroad</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="../countries/russia.html">Study in Russia</a></li>
+                            <li><a href="../countries/georgia.html">Study in Georgia</a></li>
+                            <li><a href="../countries/egypt.html">Study in Egypt</a></li>
+                            <li><a href="../countries/kazakhstan.html">Study in Kazakhstan</a></li>
+                            <li><a href="../countries/nepal.html">Study in Nepal</a></li>
+                            <li><a href="../countries/uzbekistan.html">Study in Uzbekistan</a></li>
+                            <li><a href="../countries/bangladesh.html">Study in Bangladesh</a></li>
+                            <li><a href="../countries/uae.html">Study in UAE</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 4: Get in Touch -->
+                    <div class="footer-nav-col">
+                        <div class="footer-accordion-header">
+                            <h4>Get in Touch</h4>
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                        <ul class="footer-links-list">
+                            <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+                            <li><a href="mailto:info@staroverseas.in"><i class="fa-solid fa-envelope"></i> info@staroverseas.in</a></li>
+                            <li><a href="../contact.html"><i class="fa-solid fa-location-dot"></i> Mumbai, Maharashtra</a></li>
+                            <li><a href="../enquiry.html" style="color: #0046ad; font-weight: 700;"><i class="fa-solid fa-paper-plane"></i> Book Free Consultation</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="footer-bottom-bar">
+                <p class="copyright-text">
+                    © 2026 Star Overseas Education Consultants Mumbai.<br>
+                    <span>Haji Sultan Ahmed Educational Social Welfare Society's</span>
+                </p>
+
+                <div class="legal-links">
+                    <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+                    <span>|</span>
+                    <a href="javascript:void(0)" onclick="openLegalModal('refund')">Refund Policy</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ================= GLOBAL SEARCH POPUP MODAL ================= -->
+    <div class="search-modal-overlay" id="searchModalOverlay">
+        <div class="search-modal-card">
+
+            <!-- Absolute Close Button & Mobile Drag Bar -->
+            <div class="mobile-drag-pill"></div>
+            <button class="search-modal-close" id="searchModalClose" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Header Content -->
+            <div class="search-modal-header">
+                <h2>Find Your Study Path</h2>
+                <p>Search courses, universities or destinations and explore global opportunities.</p>
+            </div>
+
+            <!-- Search Input Bar -->
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder='Try "Nepal", "MBBS" or "Patan / Lalitpur"'
+                    id="popupSearchInput" />
+                <button class="popup-search-btn" aria-label="Perform search">
+                    <span>Search</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="search-filter-pills">
+                <button class="filter-pill active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i> All
+                </button>
+                <button class="filter-pill" data-filter="destinations">
+                    <i class="fa-solid fa-location-dot"></i> Destinations
+                </button>
+                <button class="filter-pill" data-filter="universities">
+                    <i class="fa-solid fa-building-columns"></i> Universities
+                </button>
+                <button class="filter-pill" data-filter="courses">
+                    <i class="fa-solid fa-graduation-cap"></i> Courses
+                </button>
+            </div>
+
+            <!-- Scrollable Modal Body -->
+            <div class="search-modal-body">
+
+                <!-- Section 1: Popular Destinations -->
+                <div class="popup-section" data-section="destinations">
+                    <div class="popup-section-head">
+                        <h3>Popular Destinations</h3>
+                        <a href="../destinations.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="popup-destinations-slider">
+                        <button class="slider-arrow prev-arrow" id="popupDestPrev" aria-label="Previous destination"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+
+                        <div class="popup-destinations-track" id="popupDestTrack">
+                            <a href="../countries/bangladesh.html" class="dest-mini-card">
+                                <img src="../asset/images/medical-bg.jpg" alt="Nepal" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/bd.png" alt="Nepal Flag" />
+                                    <span>Bangladesh</span>
+                                </div>
+                            </a>
+                            <a href="../countries/uzbekistan.html" class="dest-mini-card">
+                                <img src="../asset/images/medical-bg.jpg" alt="Uzbekistan" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/uz.png" alt="Uzbekistan Flag" />
+                                    <span>Uzbekistan</span>
+                                </div>
+                            </a>
+
+                            <a href="../destinations.html" class="dest-mini-card">
+                                <img src="../asset/images/germany-bg.jpg" alt="Germany" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/de.png" alt="Germany Flag" />
+                                    <span>Germany</span>
+                                </div>
+                            </a>
+
+                            <a href="../destinations.html" class="dest-mini-card">
+                                <img src="../asset/images/uk-bg.jpg" alt="UK" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/gb.png" alt="UK Flag" />
+                                    <span>United Kingdom</span>
+                                </div>
+                            </a>
+
+                            <a href="../destinations.html" class="dest-mini-card">
+                                <img src="../asset/images/australia-bg.jpg" alt="Australia" />
+                                <div class="dest-mini-overlay"></div>
+                                <div class="dest-mini-info">
+                                    <img src="https://flagcdn.com/w40/au.png" alt="Australia Flag" />
+                                    <span>Australia</span>
+                                </div>
+                            </a>
+
+</div>
+
+                        <button class="slider-arrow next-arrow" id="popupDestNext" aria-label="Next destination"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Split Row for Universities & Courses -->
+                <div class="popup-split-row">
+
+                    <!-- Popular Universities -->
+                    <div class="popup-section" data-section="universities">
+                        <div class="popup-section-head">
+                            <h3>Popular Universities</h3>
+                            <a href="../universities.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="popup-list">
+                            <a href="dhaka-national-medical-college.html" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="../asset/images/medical-bg.jpg" alt="KIST Medical College" onerror="this.style.display='none'" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>KIST Medical College</h4>
+                                    <p><img src="https://flagcdn.com/w40/uz.png" alt="UZ" /> Patan / Lalitpur, Nepal</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="#" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="../asset/images/tum-thumb.jpg" alt="TU Munich" onerror="this.style.display='none'" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>Technical University of Munich</h4>
+                                    <p><img src="https://flagcdn.com/w40/de.png" alt="DE" /> Germany</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="#" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="../asset/images/manchester-thumb.jpg" alt="University of Manchester" onerror="this.style.display='none'" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>University of Manchester</h4>
+                                    <p><img src="https://flagcdn.com/w40/gb.png" alt="UK" /> United Kingdom</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="#" class="popup-list-item">
+                                <div class="item-logo-box">
+                                    <img src="../asset/images/melbourne-thumb.jpg" alt="University of Melbourne" onerror="this.style.display='none'" />
+                                </div>
+                                <div class="item-info">
+                                    <h4>University of Melbourne</h4>
+                                    <p><img src="https://flagcdn.com/w40/au.png" alt="AU" /> Australia</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Popular Courses -->
+                    <div class="popup-section" data-section="courses">
+                        <div class="popup-section-head">
+                            <h3>Popular Courses</h3>
+                            <a href="../courses.html" class="view-all-btn">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="popup-list">
+                            <a href="../courses.html" class="popup-list-item">
+                                <div class="item-icon-box blue-icon">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Computer Science</h4>
+                                    <p>1200+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="../courses.html" class="popup-list-item">
+                                <div class="item-icon-box green-icon">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Business Management</h4>
+                                    <p>900+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+
+                            <a href="../courses.html" class="popup-list-item">
+                                <div class="item-icon-box purple-icon">
+                                    <i class="fa-solid fa-user-nurse"></i>
+                                </div>
+                                <div class="item-info">
+                                    <h4>Healthcare &amp; Medicine</h4>
+                                    <p>700+ Programs</p>
+                                </div>
+                                <i class="fa-solid fa-chevron-right item-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= BOTTOM FLOATING COUNSELLOR BAR ================= -->
+    <div class="floating-counsel-bar" id="floatingCounselBar">
+        <div class="floating-bar-inner">
+
+            <!-- Left Info Section -->
+            <div class="counsel-left">
+                <div class="counsel-headset-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="counsel-vertical-divider"></div>
+                <div class="counsel-text">
+                    <span>Need Guidance?</span>
+                    <h4><span class="counsel-desktop-words">Talk to our expert counsellors today!</span><span class="counsel-mobile-words">Talk to our experts.</span></h4>
+                </div>
+            </div>
+
+            <div class="counsel-divider"></div>
+
+            <!-- Center Features Checklist (Desktop View) -->
+            <div class="counsel-features">
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Course Selection</span>
+                </div>
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>University Shortlisting</span>
+                </div>
+                <div class="feature-tag">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Visa Guidance</span>
+                </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="counsel-right-actions">
+                <a href="../enquiry.html?uni=KIST%20Medical%20College&course=MBBS" class="floating-cta-btn">
+                    <span class="cta-text-full">Get Free Counselling</span><span class="cta-text-short">Free Counselling</span> <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <!-- Scroll To Top Button -->
+                <button class="scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../js/main.js"></script>
+    <script src="university.js"></script>
+
+    <script src="../js/custom-select.js"></script>
+    <script src="../js/motion.js"></script>
+</body>
+
+</html>
