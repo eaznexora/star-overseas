@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Country flags and phone rules map
     const countryData = {
-        '+91': { flag: 'in', min: 10, max: 10, placeholder: '98765 43210', name: 'India' },
+        '+91': { flag: 'in', min: 10, max: 10, placeholder: '98504 58236', name: 'India' },
         '+971': { flag: 'ae', min: 9, max: 9, placeholder: '50 123 4567', name: 'UAE' },
         '+1': { flag: 'us', min: 10, max: 10, placeholder: '202 555 0123', name: 'USA/Canada' },
         '+44': { flag: 'gb', min: 10, max: 11, placeholder: '7911 123456', name: 'UK' },
