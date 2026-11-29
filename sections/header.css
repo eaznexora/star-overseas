@@ -150,7 +150,17 @@
     padding: 8px 0;
 }
 
+@media (min-width: 993px) and (max-width: 1180px) {
+    .nav-menu {
+        gap: 18px;
+    }
+}
+
 @media (min-width: 993px) {
+    .cta-btn {
+        white-space: nowrap;
+    }
+
     .dropdown-menu {
         position: absolute;
         top: 100%;
