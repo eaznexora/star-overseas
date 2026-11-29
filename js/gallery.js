@@ -529,6 +529,7 @@
         renderLightboxSlide(index);
         lightboxEl.classList.add('is-open');
         lightboxEl.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('gl-lightbox-open');
         document.body.style.overflow = 'hidden';
         if (lightboxClose) lightboxClose.focus();
     }
@@ -537,6 +538,7 @@
         if (!lightboxEl || !lightboxEl.classList.contains('is-open')) return;
         lightboxEl.classList.remove('is-open');
         lightboxEl.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('gl-lightbox-open');
         document.body.style.overflow = '';
         resetLightboxMedia();
         if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {

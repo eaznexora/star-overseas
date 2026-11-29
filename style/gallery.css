@@ -563,14 +563,24 @@
 }
 
 /* ── Unified Full-Screen Dark Frosted Lightbox ─────────────────────────── */
+body.gl-lightbox-open #floatingCounselBar,
+body.gl-lightbox-open .floating-counsel-bar,
+body.gl-lightbox-open .floating-counsel-bar.show-bar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+    transform: translateX(-50%) translateY(140px) !important;
+}
+
 .gl-lightbox {
     position: fixed;
     inset: 0;
-    z-index: 3200;
+    z-index: 99999;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -596,7 +606,9 @@
     z-index: 2;
     width: 100%;
     max-width: 1040px;
-    max-height: 92vh;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    padding-bottom: 8px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -666,7 +678,8 @@
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    max-height: 68vh;
+    max-height: min(68vh, calc(100vh - 200px));
+    max-height: min(68dvh, calc(100dvh - 200px));
     background: rgba(15, 23, 42, 0.65);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
@@ -678,7 +691,8 @@
 
 .gl-lb-media {
     max-width: 100%;
-    max-height: 68vh;
+    max-height: min(68vh, calc(100vh - 200px));
+    max-height: min(68dvh, calc(100dvh - 200px));
     width: auto;
     height: auto;
     object-fit: contain;
@@ -800,11 +814,13 @@
     }
 
     .gl-lb-stage {
-        max-height: 58vh;
+        max-height: min(56vh, calc(100vh - 260px));
+        max-height: min(56dvh, calc(100dvh - 260px));
     }
 
     .gl-lb-media {
-        max-height: 58vh;
+        max-height: min(56vh, calc(100vh - 260px));
+        max-height: min(56dvh, calc(100dvh - 260px));
     }
 
     .gl-cta-band {
