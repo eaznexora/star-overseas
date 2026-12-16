@@ -890,6 +890,276 @@ body {
     gap: 10px;
 }
 
+/* ── Custom Toast Stack ─────────────────────────────────────────────────── */
+.adm-toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 250;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(380px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+.adm-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--adm-border);
+    box-shadow: 0 16px 38px rgba(10, 37, 64, 0.16);
+    color: var(--adm-ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    animation: admToastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes admToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.adm-toast-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.adm-toast--success .adm-toast-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.adm-toast--error .adm-toast-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.adm-toast--info .adm-toast-icon {
+    background: #eef4ff;
+    color: #0044b8;
+}
+
+.adm-toast-msg {
+    flex: 1 1 auto;
+}
+
+.adm-toast-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px;
+    line-height: 1;
+}
+
+.adm-toast-close:hover {
+    color: var(--adm-ink);
+}
+
+/* ── Lead Details Modal & Confirm Delete Modal ──────────────────────────── */
+.adm-details-card {
+    max-width: 680px;
+    max-height: 90vh;
+    gap: 16px;
+}
+
+.adm-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--adm-border);
+}
+
+.adm-modal-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--adm-blue);
+    margin-bottom: 2px;
+}
+
+.adm-details-scroll {
+    overflow-y: auto;
+    max-height: calc(90vh - 170px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-right: 4px;
+}
+
+.adm-details-grid,
+.adm-extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.adm-kv-box {
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 0;
+}
+
+.adm-kv-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--adm-muted);
+    margin-bottom: 3px;
+}
+
+.adm-kv-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--adm-ink);
+    word-break: break-word;
+}
+
+.adm-details-section h4 {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--adm-muted);
+    margin-bottom: 8px;
+}
+
+.adm-details-msg {
+    background: #f8fafc;
+    border: 1px solid var(--adm-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--adm-ink);
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.adm-notes-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.adm-confirm-card {
+    max-width: 410px;
+    align-items: center;
+    text-align: center;
+    padding: 28px 24px;
+}
+
+.adm-confirm-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.adm-confirm-desc {
+    font-size: 13.5px;
+    color: var(--adm-muted);
+    line-height: 1.5;
+}
+
+.adm-confirm-pill {
+    background: #f1f5f9;
+    border: 1px solid var(--adm-border);
+    color: var(--adm-navy);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.adm-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 10px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+.adm-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.extra-count-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #0044b8;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #dbeafe;
+    cursor: pointer;
+}
+
+.extra-count-pill:hover {
+    background: #dbeafe;
+}
+
+.lead-student-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lead-student-btn:hover .lead-student-name {
+    color: var(--adm-blue);
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .adm-details-grid,
+    .adm-extra-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ── Responsive Breakpoints ─────────────────────────────────────────────── */
 @media (max-width: 1200px) {
     .kpi-grid {

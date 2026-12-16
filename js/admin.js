@@ -1,5 +1,6 @@
 /**
  * Star Overseas Education Consultants — Executive Admin Dashboard Script
+ * Zero native browser popups (custom confirm modal, full lead details modal, toast stack).
  */
 (function () {
     'use strict';
@@ -30,6 +31,7 @@
     const logoutBtn = document.getElementById('logoutBtn');
     const refreshBtn = document.getElementById('refreshBtn');
     const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const toastContainer = document.getElementById('toastContainer');
 
     // KPIs & Analytics
     const kpiTotal = document.getElementById('kpiTotalLeads');
@@ -53,17 +55,72 @@
     const prevPageBtn = document.getElementById('prevPageBtn');
     const nextPageBtn = document.getElementById('nextPageBtn');
 
-    // Notes Modal
-    const notesModal = document.getElementById('notesModal');
-    const notesLeadTitle = document.getElementById('notesLeadTitle');
+    // Lead Details & Notes Modal
+    const detailsModal = document.getElementById('leadDetailsModal');
+    const detailsCloseBtn = document.getElementById('detailsCloseBtn');
+    const detailsFormType = document.getElementById('detailsFormType');
+    const detailsStudentName = document.getElementById('detailsStudentName');
+    const detailsCoreGrid = document.getElementById('detailsCoreGrid');
+    const detailsMessageBody = document.getElementById('detailsMessageBody');
+    const detailsExtraSection = document.getElementById('detailsExtraSection');
+    const detailsExtraGrid = document.getElementById('detailsExtraGrid');
+    const detailsStatusSelect = document.getElementById('detailsStatusSelect');
     const notesTextarea = document.getElementById('notesTextarea');
     const notesCancelBtn = document.getElementById('notesCancelBtn');
     const notesSaveBtn = document.getElementById('notesSaveBtn');
 
+    // Delete Confirm Modal
+    const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+    const confirmDeleteTarget = document.getElementById('confirmDeleteTarget');
+    const confirmDeleteCancelBtn = document.getElementById('confirmDeleteCancelBtn');
+    const confirmDeleteSubmitBtn = document.getElementById('confirmDeleteSubmitBtn');
+
     let currentPage = 1;
     let totalPages = 1;
     let editingLeadId = null;
+    let pendingDeleteId = null;
     let searchDebounceTimer = null;
+
+    // ── Custom Toast Notification System (Zero Native Alert) ─────────────────
+    function showToast(message, type = 'info') {
+        if (!toastContainer || !message) return;
+
+        const icons = {
+            success: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+            error: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>',
+            info: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>'
+        };
+
+        const toast = document.createElement('div');
+        toast.className = `adm-toast adm-toast--${type}`;
+        toast.setAttribute('role', 'status');
+
+        const iconWrap = document.createElement('span');
+        iconWrap.className = 'adm-toast-icon';
+        iconWrap.innerHTML = icons[type] || icons.info;
+
+        const msgSpan = document.createElement('span');
+        msgSpan.className = 'adm-toast-msg';
+        msgSpan.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'adm-toast-close';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+        const removeToast = () => {
+            if (toast.parentNode) toast.remove();
+        };
+
+        closeBtn.addEventListener('click', removeToast);
+        toast.appendChild(iconWrap);
+        toast.appendChild(msgSpan);
+        toast.appendChild(closeBtn);
+        toastContainer.appendChild(toast);
+
+        setTimeout(removeToast, 3800);
+    }
 
     function getToken() {
         return sessionStorage.getItem(TOKEN_KEY) || '';
@@ -82,13 +139,16 @@
         const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
         if (res.status === 401 && endpoint !== '/api/admin/login') {
             setToken('');
-            showLoginView('Session expired. Please sign in again.');
+            showLoginView('Your admin session expired. Please sign in again.');
+            showToast('Session expired. Please sign in again.', 'error');
             throw new Error('Unauthorized');
         }
         return res;
     }
 
     function showLoginView(message) {
+        closeLeadDetailsModal();
+        closeDeleteConfirmModal();
         if (dashboardApp) dashboardApp.hidden = true;
         if (loginGate) loginGate.hidden = false;
         if (loginError) {
@@ -214,7 +274,9 @@
             renderBreakdownList(sourceBreakdownEl, data.topSourcePages, true);
             renderTrendBars(data.dailyTrend);
         } catch (err) {
-            if (err.message !== 'Unauthorized') console.error('[Stats]', err);
+            if (err.message !== 'Unauthorized') {
+                showToast('Unable to refresh dashboard statistics.', 'error');
+            }
         }
     }
 
@@ -241,6 +303,96 @@
             hour: '2-digit',
             minute: '2-digit'
         });
+    }
+
+    function createKvBox(label, value) {
+        const box = document.createElement('div');
+        box.className = 'adm-kv-box';
+
+        const lbl = document.createElement('span');
+        lbl.className = 'adm-kv-label';
+        lbl.textContent = label;
+
+        const val = document.createElement('div');
+        val.className = 'adm-kv-value';
+        val.textContent = value || '—';
+
+        box.appendChild(lbl);
+        box.appendChild(val);
+        return box;
+    }
+
+    // ── Custom Lead Details & Notes Modal ────────────────────────────────────
+    function openLeadDetailsModal(lead) {
+        if (!detailsModal || !lead) return;
+        editingLeadId = lead._id;
+
+        if (detailsFormType) detailsFormType.textContent = lead.formType || 'Enquiry Details';
+        if (detailsStudentName) detailsStudentName.textContent = lead.fullName || 'Unnamed Lead';
+
+        if (detailsCoreGrid) {
+            detailsCoreGrid.innerHTML = '';
+            detailsCoreGrid.appendChild(createKvBox('Submitted (IST)', formatIstDate(lead.createdAt)));
+            detailsCoreGrid.appendChild(createKvBox('Phone / WhatsApp', lead.phone || '—'));
+            detailsCoreGrid.appendChild(createKvBox('Email Address', lead.email || '—'));
+            detailsCoreGrid.appendChild(createKvBox('Preferred Destination', lead.destination || 'General Enquiry'));
+            detailsCoreGrid.appendChild(createKvBox('Target University', lead.university || '—'));
+            detailsCoreGrid.appendChild(createKvBox('Course / Program', lead.course || '—'));
+            detailsCoreGrid.appendChild(createKvBox('Source Page', lead.sourcePage || 'Website'));
+            detailsCoreGrid.appendChild(createKvBox('Source URL', lead.sourceUrl || '—'));
+        }
+
+        if (detailsMessageBody) {
+            detailsMessageBody.textContent = lead.message || 'No additional message provided.';
+        }
+
+        const extraEntries =
+            lead.extraFields && typeof lead.extraFields === 'object'
+                ? Object.entries(lead.extraFields).filter(([, v]) => String(v || '').trim() !== '')
+                : [];
+
+        if (detailsExtraSection && detailsExtraGrid) {
+            detailsExtraGrid.innerHTML = '';
+            if (extraEntries.length > 0) {
+                extraEntries.forEach(([k, v]) => {
+                    detailsExtraGrid.appendChild(createKvBox(k, String(v)));
+                });
+                detailsExtraSection.hidden = false;
+            } else {
+                detailsExtraSection.hidden = true;
+            }
+        }
+
+        if (detailsStatusSelect) {
+            detailsStatusSelect.value = lead.status || 'New';
+            detailsStatusSelect.setAttribute('data-status', lead.status || 'New');
+        }
+        if (notesTextarea) {
+            notesTextarea.value = lead.notes || '';
+        }
+
+        detailsModal.hidden = false;
+    }
+
+    function closeLeadDetailsModal() {
+        if (detailsModal) detailsModal.hidden = true;
+        editingLeadId = null;
+    }
+
+    // ── Custom Delete Confirmation Modal (Zero window.confirm) ───────────────
+    function openDeleteConfirmModal(lead) {
+        if (!confirmDeleteModal || !lead) return;
+        pendingDeleteId = lead._id;
+        if (confirmDeleteTarget) {
+            confirmDeleteTarget.textContent = `${lead.fullName || 'Student'} · ${lead.phone || 'No phone'}`;
+        }
+        confirmDeleteModal.hidden = false;
+        if (confirmDeleteCancelBtn) confirmDeleteCancelBtn.focus();
+    }
+
+    function closeDeleteConfirmModal() {
+        if (confirmDeleteModal) confirmDeleteModal.hidden = true;
+        pendingDeleteId = null;
     }
 
     function renderLeadsTable(data) {
@@ -284,9 +436,15 @@
 
             // 2. Student & Contact
             const studentTd = document.createElement('td');
+            const nameBtn = document.createElement('button');
+            nameBtn.type = 'button';
+            nameBtn.className = 'lead-student-btn';
+            nameBtn.title = 'Click to view full captured details';
             const nameDiv = document.createElement('div');
             nameDiv.className = 'lead-student-name';
             nameDiv.textContent = lead.fullName || 'Unnamed';
+            nameBtn.appendChild(nameDiv);
+            nameBtn.addEventListener('click', () => openLeadDetailsModal(lead));
 
             const contactRow = document.createElement('div');
             contactRow.className = 'lead-contact-row';
@@ -311,7 +469,7 @@
                 contactRow.appendChild(waLink);
             }
 
-            studentTd.appendChild(nameDiv);
+            studentTd.appendChild(nameBtn);
             studentTd.appendChild(contactRow);
 
             if (lead.email) {
@@ -349,18 +507,25 @@
                 srcTd.appendChild(formDiv);
             }
 
-            // 5. Message & Notes preview
+            // 5. Message, Notes & Dynamic Extra Fields Pill
             const msgTd = document.createElement('td');
             const msgDiv = document.createElement('div');
             msgDiv.className = 'lead-msg-preview';
             msgDiv.textContent = lead.message || lead.notes || '—';
             msgDiv.title = lead.message || lead.notes || '';
             msgTd.appendChild(msgDiv);
-            if (lead.notes && lead.message) {
-                const noteHint = document.createElement('div');
-                noteHint.className = 'lead-sub-meta';
-                noteHint.textContent = `Note: ${lead.notes}`;
-                msgTd.appendChild(noteHint);
+
+            const extraCount =
+                lead.extraFields && typeof lead.extraFields === 'object'
+                    ? Object.keys(lead.extraFields).filter((k) => lead.extraFields[k]).length
+                    : 0;
+            if (extraCount > 0) {
+                const pillBtn = document.createElement('button');
+                pillBtn.type = 'button';
+                pillBtn.className = 'extra-count-pill';
+                pillBtn.textContent = `+${extraCount} captured fields`;
+                pillBtn.addEventListener('click', () => openLeadDetailsModal(lead));
+                msgTd.appendChild(pillBtn);
             }
 
             // 6. Status selector
@@ -379,6 +544,7 @@
             });
 
             sel.addEventListener('change', async () => {
+                const prevStatus = sel.getAttribute('data-status') || 'New';
                 const newStatus = sel.value;
                 sel.setAttribute('data-status', newStatus);
                 try {
@@ -387,29 +553,35 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ status: newStatus })
                     });
-                    if (res.ok) loadStats();
-                } catch (_) {}
+                    if (res.ok) {
+                        lead.status = newStatus;
+                        loadStats();
+                        showToast(`Updated ${lead.fullName} status to ${newStatus}.`, 'success');
+                    } else {
+                        sel.value = prevStatus;
+                        sel.setAttribute('data-status', prevStatus);
+                        showToast('Failed to update lead status.', 'error');
+                    }
+                } catch (_) {
+                    sel.value = prevStatus;
+                    sel.setAttribute('data-status', prevStatus);
+                }
             });
             statusTd.appendChild(sel);
 
-            // 7. Row Actions (Notes + Delete)
+            // 7. Row Actions (View Details + Delete)
             const actTd = document.createElement('td');
             const actRow = document.createElement('div');
             actRow.className = 'row-actions';
 
-            const noteBtn = document.createElement('button');
-            noteBtn.type = 'button';
-            noteBtn.className = 'icon-action-btn';
-            noteBtn.title = 'View or edit counsellor notes';
-            noteBtn.setAttribute('aria-label', 'Edit notes');
-            noteBtn.innerHTML =
-                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
-            noteBtn.addEventListener('click', () => {
-                editingLeadId = lead._id;
-                if (notesLeadTitle) notesLeadTitle.textContent = `Notes for ${lead.fullName}`;
-                if (notesTextarea) notesTextarea.value = lead.notes || '';
-                if (notesModal) notesModal.hidden = false;
-            });
+            const viewBtn = document.createElement('button');
+            viewBtn.type = 'button';
+            viewBtn.className = 'icon-action-btn';
+            viewBtn.title = 'View full lead details & counsellor notes';
+            viewBtn.setAttribute('aria-label', 'View full lead details');
+            viewBtn.innerHTML =
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+            viewBtn.addEventListener('click', () => openLeadDetailsModal(lead));
 
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
@@ -418,13 +590,9 @@
             delBtn.setAttribute('aria-label', 'Delete lead');
             delBtn.innerHTML =
                 '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
-            delBtn.addEventListener('click', async () => {
-                if (!window.confirm(`Delete enquiry from "${lead.fullName}"?`)) return;
-                const res = await apiFetch(`/api/admin/leads/${lead._id}`, { method: 'DELETE' });
-                if (res.ok) loadAllData();
-            });
+            delBtn.addEventListener('click', () => openDeleteConfirmModal(lead));
 
-            actRow.appendChild(noteBtn);
+            actRow.appendChild(viewBtn);
             actRow.appendChild(delBtn);
             actTd.appendChild(actRow);
 
@@ -447,7 +615,9 @@
             const data = await res.json();
             renderLeadsTable(data);
         } catch (err) {
-            if (err.message !== 'Unauthorized') console.error('[Leads]', err);
+            if (err.message !== 'Unauthorized') {
+                showToast('Unable to load leads from server.', 'error');
+            }
         }
     }
 
@@ -458,12 +628,17 @@
 
     async function handleExportCsv() {
         if (!exportCsvBtn) return;
-        const originalText = exportCsvBtn.textContent;
+        const labelSpan = exportCsvBtn.querySelector('span');
+        const originalLabel = labelSpan ? labelSpan.textContent : 'Export CSV';
         exportCsvBtn.disabled = true;
+        if (labelSpan) labelSpan.textContent = 'Exporting...';
         try {
             const params = buildFilterParams(false);
             const res = await apiFetch(`/api/admin/leads/export.csv?${params.toString()}`);
-            if (!res.ok) return;
+            if (!res.ok) {
+                showToast('CSV export failed. Please check backend connection.', 'error');
+                return;
+            }
             const blob = await res.blob();
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -473,9 +648,14 @@
             a.click();
             a.remove();
             URL.revokeObjectURL(url);
+            showToast('CSV report downloaded with all captured fields.', 'success');
+        } catch (err) {
+            if (err.message !== 'Unauthorized') {
+                showToast('Unable to export CSV right now.', 'error');
+            }
         } finally {
             exportCsvBtn.disabled = false;
-            if (originalText) exportCsvBtn.lastChild.textContent = ` ${originalText.trim()}`;
+            if (labelSpan) labelSpan.textContent = originalLabel;
         }
     }
 
@@ -508,6 +688,7 @@
                 }
                 setToken(data.token);
                 showDashboardView();
+                showToast('Signed in to Star Overseas Lead Desk.', 'success');
             } catch (_) {
                 if (loginError) {
                     loginError.textContent = 'Cannot reach backend server. Ensure Express server is running on port 5050.';
@@ -523,11 +704,15 @@
         logoutBtn.addEventListener('click', () => {
             setToken('');
             showLoginView('');
+            showToast('Logged out cleanly.', 'info');
         });
     }
 
     if (refreshBtn) {
-        refreshBtn.addEventListener('click', loadAllData);
+        refreshBtn.addEventListener('click', () => {
+            loadAllData();
+            showToast('Dashboard refreshed.', 'info');
+        });
     }
 
     if (exportCsvBtn) {
@@ -562,6 +747,7 @@
             if (filterTo) filterTo.value = '';
             currentPage = 1;
             loadLeads();
+            showToast('Filters reset.', 'info');
         });
     }
 
@@ -583,28 +769,81 @@
         });
     }
 
-    if (notesCancelBtn) {
-        notesCancelBtn.addEventListener('click', () => {
-            if (notesModal) notesModal.hidden = true;
-            editingLeadId = null;
+    // Lead Details Modal Event Listeners
+    if (detailsStatusSelect) {
+        detailsStatusSelect.addEventListener('change', () => {
+            detailsStatusSelect.setAttribute('data-status', detailsStatusSelect.value);
+        });
+    }
+    if (detailsCloseBtn) detailsCloseBtn.addEventListener('click', closeLeadDetailsModal);
+    if (notesCancelBtn) notesCancelBtn.addEventListener('click', closeLeadDetailsModal);
+    if (detailsModal) {
+        detailsModal.addEventListener('click', (e) => {
+            if (e.target === detailsModal) closeLeadDetailsModal();
         });
     }
 
     if (notesSaveBtn) {
         notesSaveBtn.addEventListener('click', async () => {
             if (!editingLeadId) return;
-            const res = await apiFetch(`/api/admin/leads/${editingLeadId}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ notes: notesTextarea ? notesTextarea.value : '' })
-            });
-            if (res.ok) {
-                if (notesModal) notesModal.hidden = true;
-                editingLeadId = null;
-                loadLeads();
+            notesSaveBtn.disabled = true;
+            try {
+                const res = await apiFetch(`/api/admin/leads/${editingLeadId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        status: detailsStatusSelect ? detailsStatusSelect.value : undefined,
+                        notes: notesTextarea ? notesTextarea.value : ''
+                    })
+                });
+                if (res.ok) {
+                    closeLeadDetailsModal();
+                    loadAllData();
+                    showToast('Lead details & notes saved.', 'success');
+                } else {
+                    showToast('Could not save lead updates.', 'error');
+                }
+            } finally {
+                notesSaveBtn.disabled = false;
             }
         });
     }
+
+    // Delete Confirm Modal Event Listeners
+    if (confirmDeleteCancelBtn) confirmDeleteCancelBtn.addEventListener('click', closeDeleteConfirmModal);
+    if (confirmDeleteModal) {
+        confirmDeleteModal.addEventListener('click', (e) => {
+            if (e.target === confirmDeleteModal) closeDeleteConfirmModal();
+        });
+    }
+    if (confirmDeleteSubmitBtn) {
+        confirmDeleteSubmitBtn.addEventListener('click', async () => {
+            if (!pendingDeleteId) return;
+            confirmDeleteSubmitBtn.disabled = true;
+            try {
+                const res = await apiFetch(`/api/admin/leads/${pendingDeleteId}`, { method: 'DELETE' });
+                if (res.ok) {
+                    closeDeleteConfirmModal();
+                    loadAllData();
+                    showToast('Lead deleted permanently.', 'success');
+                } else {
+                    showToast('Failed to delete lead.', 'error');
+                }
+            } finally {
+                confirmDeleteSubmitBtn.disabled = false;
+            }
+        });
+    }
+
+    // Escape key closes open Admin Modals cleanly
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (confirmDeleteModal && !confirmDeleteModal.hidden) {
+            closeDeleteConfirmModal();
+        } else if (detailsModal && !detailsModal.hidden) {
+            closeLeadDetailsModal();
+        }
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         if (getToken()) {

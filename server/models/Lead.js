@@ -53,11 +53,21 @@ const leadSchema = new mongoose.Schema(
             trim: true,
             maxlength: 240
         },
+        sourceUrl: {
+            type: String,
+            trim: true,
+            default: '',
+            maxlength: 500
+        },
         formType: {
             type: String,
             trim: true,
             default: 'Counselling Form',
             maxlength: 100
+        },
+        extraFields: {
+            type: mongoose.Schema.Types.Mixed,
+            default: {}
         },
         status: {
             type: String,

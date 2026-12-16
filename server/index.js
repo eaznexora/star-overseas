@@ -225,6 +225,24 @@ app.get('/api/health', (_req, res) => {
     });
 });
 
+function sanitizeExtraFields(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    let count = 0;
+    for (const [k, v] of Object.entries(raw)) {
+        if (count >= 40) break;
+        const cleanKey = String(k || '').trim().slice(0, 80);
+        const cleanVal = Array.isArray(v)
+            ? v.map((x) => String(x || '').trim()).filter(Boolean).join(', ').slice(0, 400)
+            : String(v === undefined || v === null ? '' : v).trim().slice(0, 400);
+        if (cleanKey && cleanVal) {
+            out[cleanKey] = cleanVal;
+            count++;
+        }
+    }
+    return out;
+}
+
 app.post('/api/leads', publicLeadLimiter, async (req, res) => {
     if (!ensureDbConnected(res)) return;
 
@@ -241,6 +259,8 @@ app.post('/api/leads', publicLeadLimiter, async (req, res) => {
             return res.status(400).json({ error: 'Please provide a valid phone number.' });
         }
 
+        const extraFields = sanitizeExtraFields(body.extraFields);
+
         const lead = await Lead.create({
             fullName,
             phone,
@@ -250,7 +270,9 @@ app.post('/api/leads', publicLeadLimiter, async (req, res) => {
             course: String(body.course || '').trim().slice(0, 200),
             message: String(body.message || '').trim().slice(0, 1500),
             sourcePage: String(body.sourcePage || 'Website').trim().slice(0, 240) || 'Website',
+            sourceUrl: String(body.sourceUrl || '').trim().slice(0, 500),
             formType: String(body.formType || 'Counselling Form').trim().slice(0, 100) || 'Counselling Form',
+            extraFields,
             status: 'New'
         });
 
@@ -485,6 +507,16 @@ app.get('/api/admin/leads/export.csv', requireAdmin, async (req, res) => {
         const filter = buildLeadFilter(req.query);
         const leads = await Lead.find(filter).sort({ createdAt: -1 }).lean();
 
+        const extraKeySet = new Set();
+        for (const lead of leads) {
+            if (lead.extraFields && typeof lead.extraFields === 'object') {
+                Object.keys(lead.extraFields).forEach((k) => {
+                    if (k) extraKeySet.add(k);
+                });
+            }
+        }
+        const extraKeys = Array.from(extraKeySet).sort((a, b) => a.localeCompare(b));
+
         const headers = [
             'Date (IST)',
             'Full Name',
@@ -494,10 +526,12 @@ app.get('/api/admin/leads/export.csv', requireAdmin, async (req, res) => {
             'University',
             'Course',
             'Source Page',
+            'Source URL',
             'Form Type',
             'Status',
             'Message',
-            'Counsellor Notes'
+            'Counsellor Notes',
+            ...extraKeys
         ];
 
         const rows = [headers.map(csvEscapeText).join(',')];
@@ -514,6 +548,9 @@ app.get('/api/admin/leads/export.csv', requireAdmin, async (req, res) => {
                   })
                 : '';
 
+            const ef = lead.extraFields && typeof lead.extraFields === 'object' ? lead.extraFields : {};
+            const extraCells = extraKeys.map((k) => csvEscapeText(ef[k] || ''));
+
             rows.push(
                 [
                     csvEscapeText(istDate),
@@ -524,10 +561,12 @@ app.get('/api/admin/leads/export.csv', requireAdmin, async (req, res) => {
                     csvEscapeText(lead.university),
                     csvEscapeText(lead.course),
                     csvEscapeText(lead.sourcePage),
+                    csvEscapeText(lead.sourceUrl),
                     csvEscapeText(lead.formType),
                     csvEscapeText(lead.status),
                     csvEscapeText(lead.message),
-                    csvEscapeText(lead.notes)
+                    csvEscapeText(lead.notes),
+                    ...extraCells
                 ].join(',')
             );
         }

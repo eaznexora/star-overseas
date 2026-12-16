@@ -16,6 +16,9 @@
 
 <body>
 
+    <!-- ================= CUSTOM TOAST STACK ================= -->
+    <div class="adm-toast-stack" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
     <!-- ================= LOGIN GATE ================= -->
     <main class="login-shell" id="loginGate">
         <div class="login-card">
@@ -94,7 +97,7 @@
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
                         </svg>
-                        Export CSV
+                        <span>Export CSV</span>
                     </button>
                     <button type="button" class="adm-btn-secondary adm-btn-logout" id="logoutBtn">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -257,7 +260,7 @@
                                 <th>Student &amp; Contact</th>
                                 <th>Destination / University</th>
                                 <th>Source Page</th>
-                                <th>Message / Notes</th>
+                                <th>Message / Details</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -277,14 +280,71 @@
         </main>
     </div>
 
-    <!-- Counsellor Notes Modal -->
-    <div class="adm-modal-backdrop" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesLeadTitle" hidden>
-        <div class="adm-modal-card">
-            <h3 id="notesLeadTitle">Counsellor Notes</h3>
-            <textarea id="notesTextarea" placeholder="Add call notes, university preferences, NEET score, or follow-up date..."></textarea>
+    <!-- ================= FULL LEAD DETAILS & NOTES MODAL ================= -->
+    <div class="adm-modal-backdrop" id="leadDetailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsStudentName" hidden>
+        <div class="adm-modal-card adm-details-card">
+            <div class="adm-modal-header">
+                <div>
+                    <span class="adm-modal-kicker" id="detailsFormType">Enquiry Details</span>
+                    <h3 id="detailsStudentName">Student Name</h3>
+                </div>
+                <button type="button" class="icon-action-btn" id="detailsCloseBtn" aria-label="Close lead details">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="adm-details-scroll">
+                <div class="adm-details-grid" id="detailsCoreGrid"></div>
+
+                <div class="adm-details-section" id="detailsMessageSection">
+                    <h4>Message &amp; Enquiry Summary</h4>
+                    <p class="adm-details-msg" id="detailsMessageBody">—</p>
+                </div>
+
+                <div class="adm-details-section" id="detailsExtraSection" hidden>
+                    <h4>Captured Form Fields &amp; URL Parameters</h4>
+                    <div class="adm-extra-grid" id="detailsExtraGrid"></div>
+                </div>
+
+                <div class="adm-details-section">
+                    <div class="adm-notes-row">
+                        <label class="adm-field-label" for="detailsStatusSelect" style="margin:0;">Lead Status</label>
+                        <select id="detailsStatusSelect" class="status-select" data-status="New">
+                            <option value="New">New</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Converted">Converted</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                    <label class="adm-field-label" for="notesTextarea" style="margin-top:10px;">Counsellor Notes</label>
+                    <textarea id="notesTextarea" placeholder="Add call notes, university preferences, NEET score, or follow-up date..."></textarea>
+                </div>
+            </div>
+
             <div class="adm-modal-actions">
-                <button type="button" class="adm-btn-secondary" id="notesCancelBtn">Cancel</button>
-                <button type="button" class="adm-btn-primary" id="notesSaveBtn" style="height:38px;">Save Notes</button>
+                <button type="button" class="adm-btn-secondary" id="notesCancelBtn">Close</button>
+                <button type="button" class="adm-btn-primary" id="notesSaveBtn" style="height:40px;">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOM DELETE CONFIRMATION MODAL ================= -->
+    <div class="adm-modal-backdrop" id="confirmDeleteModal" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle" hidden>
+        <div class="adm-modal-card adm-confirm-card">
+            <div class="adm-confirm-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
+                </svg>
+            </div>
+            <h3 id="confirmDeleteTitle">Delete Student Lead?</h3>
+            <p class="adm-confirm-desc" id="confirmDeleteDesc">This action permanently removes the lead from MongoDB Atlas.</p>
+            <div class="adm-confirm-pill" id="confirmDeleteTarget">Student · Phone</div>
+            <div class="adm-modal-actions" style="width:100%;margin-top:6px;">
+                <button type="button" class="adm-btn-secondary" id="confirmDeleteCancelBtn" style="flex:1;justify-content:center;">Cancel</button>
+                <button type="button" class="adm-btn-danger" id="confirmDeleteSubmitBtn" style="flex:1;justify-content:center;">Delete Lead</button>
             </div>
         </div>
     </div>
