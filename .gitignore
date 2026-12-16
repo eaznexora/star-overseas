@@ -1,0 +1,10 @@
+# Dependencies & Environment Secrets
+server/.env
+server/node_modules/
+node_modules/
+.env
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

@@ -224,12 +224,20 @@
                         expert guidance all in one place.
                     </p>
 
-                    <!-- Dynamic Search Bar -->
-                    <div class="hero-search-box animate-on-load delay-4">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="dynamicSearchInput"
-                            placeholder="Search courses, universities, destinations..." />
-                        <button type="button" class="hero-search-btn" id="heroSearchBtn">Search</button>
+                    <!-- Dynamic Smart Search Bar -->
+                    <div class="hero-search-wrapper animate-on-load delay-4" id="heroSearchWrapper">
+                        <div class="hero-search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="dynamicSearchInput"
+                                placeholder="Search courses, universities, destinations..."
+                                role="combobox" autocomplete="off" aria-autocomplete="list"
+                                aria-expanded="false" aria-controls="heroSearchResults" />
+                            <button type="button" class="hero-search-clear" id="heroSearchClear" aria-label="Clear search" hidden>
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <button type="button" class="hero-search-btn" id="heroSearchBtn">Search</button>
+                        </div>
+                        <div class="hero-search-results" id="heroSearchResults" role="listbox" aria-label="Search suggestions" hidden></div>
                     </div>
 
                 </div>
@@ -1521,6 +1529,8 @@
 
             <!-- Scrollable Modal Body -->
             <div class="search-modal-body">
+                <!-- Smart Live Search Results (Managed by js/main.js & js/search-index.js) -->
+                <div class="popup-dynamic-results" id="popupDynamicResults" hidden></div>
 
                 <!-- Section 1: Popular Destinations -->
                 <div class="popup-section" data-section="destinations">
@@ -1754,8 +1764,10 @@
         </div>
     </div>
     <!-- Deferred Scripts -->
+    <script src="js/search-index.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/motion.js" defer></script>
+    <script src="js/lead-capture.js" defer></script>
 </body>
 
 </html>

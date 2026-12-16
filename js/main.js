@@ -135,7 +135,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const searchInputEl = document.getElementById('dynamicSearchInput');
   const heroSearchBtn = document.getElementById('heroSearchBtn');
+  const heroSearchWrapper = document.getElementById('heroSearchWrapper');
+  const heroResultsEl = document.getElementById('heroSearchResults');
+  const heroClearBtn = document.getElementById('heroSearchClear');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let typingPaused = false;
 
   function typeSearchEffect() {
     if (!searchInputEl) return;
@@ -144,8 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    if (document.hidden) {
-      setTimeout(typeSearchEffect, 1000);
+    if (document.hidden || typingPaused || searchInputEl.value.length > 0) {
+      setTimeout(typeSearchEffect, 700);
       return;
     }
 
@@ -175,34 +179,347 @@ document.addEventListener('DOMContentLoaded', () => {
 
   typeSearchEffect();
 
-  // Wire Hero Search Button & Enter key to Global Search Modal
-  function triggerHeroSearch() {
-    const query = searchInputEl ? searchInputEl.value.trim() : '';
-    const modalOverlay = document.getElementById('searchModalOverlay');
-    const popupInput = document.getElementById('popupSearchInput');
+  // Shared Helpers for Highlighting & Result Icons
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-    if (modalOverlay) {
-      modalOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      if (popupInput) {
-        popupInput.value = query;
-        popupInput.dispatchEvent(new Event('input', { bubbles: true }));
-        setTimeout(() => popupInput.focus(), 180);
-      }
-    } else if (query) {
-      window.location.href = 'universities.html';
+  function highlightMatch(text, rawQuery) {
+    const safeText = escapeHtml(text);
+    const terms = String(rawQuery || '').trim().split(/\s+/).filter(t => t.length >= 2);
+    if (!terms.length) return safeText;
+    const escapedTerms = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
+    return safeText.replace(re, '<mark>$1</mark>');
+  }
+
+  function buildIconNode(item) {
+    const box = document.createElement('div');
+    box.className = 'hero-result-icon';
+    if (item.flag) {
+      const img = document.createElement('img');
+      img.src = item.flag;
+      img.alt = '';
+      img.width = 24;
+      img.height = 16;
+      img.loading = 'lazy';
+      box.appendChild(img);
+    } else {
+      const icon = document.createElement('i');
+      icon.className = `fa-solid ${item.icon || 'fa-graduation-cap'}`;
+      box.appendChild(icon);
     }
+    return box;
   }
 
-  if (heroSearchBtn) {
-    heroSearchBtn.addEventListener('click', triggerHeroSearch);
+  function getCategoryClass(category) {
+    const c = (category || '').toLowerCase();
+    if (c === 'country') return 'cat-country';
+    if (c === 'university') return 'cat-university';
+    if (c === 'course') return 'cat-course';
+    return 'cat-guide';
   }
-  if (searchInputEl) {
-    searchInputEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        triggerHeroSearch();
+
+  function buildResultLink(item, rawQuery, className) {
+    const a = document.createElement('a');
+    a.className = className;
+    a.href = item.resolvedUrl || (window.starResolveUrl ? window.starResolveUrl(item.url) : item.url);
+    a.setAttribute('role', 'option');
+    a.setAttribute('aria-selected', 'false');
+
+    a.appendChild(buildIconNode(item));
+
+    const main = document.createElement('div');
+    main.className = 'hero-result-main';
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'hero-result-title-row';
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'hero-result-title';
+    titleEl.innerHTML = highlightMatch(item.title, rawQuery);
+
+    const badge = document.createElement('span');
+    badge.className = `search-cat-pill ${getCategoryClass(item.category)}`;
+    badge.textContent = item.category;
+
+    titleRow.appendChild(titleEl);
+    titleRow.appendChild(badge);
+
+    const subEl = document.createElement('div');
+    subEl.className = 'hero-result-sub';
+    subEl.textContent = item.subtitle || '';
+
+    main.appendChild(titleRow);
+    main.appendChild(subEl);
+    a.appendChild(main);
+
+    const arrow = document.createElement('i');
+    arrow.className = 'fa-solid fa-arrow-right hero-result-arrow';
+    a.appendChild(arrow);
+
+    return a;
+  }
+
+  function buildFallbackBox(rawQuery, boxClass) {
+    const wrap = document.createElement('div');
+    wrap.className = boxClass;
+
+    const p = document.createElement('p');
+    p.innerHTML = `Showing top recommended programs &amp; destinations for "<strong>${escapeHtml(rawQuery)}</strong>"`;
+
+    const actions = document.createElement('div');
+    actions.className = 'fallback-actions-row';
+
+    const waBtn = document.createElement('a');
+    waBtn.className = 'fallback-wa-btn';
+    waBtn.href = `https://wa.me/919850458236?text=${encodeURIComponent(`Hello Star Overseas, I would like counselling regarding "${rawQuery}".`)}`;
+    waBtn.target = '_blank';
+    waBtn.rel = 'noopener noreferrer';
+    waBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> Ask a Counsellor about "' + escapeHtml(rawQuery) + '" on WhatsApp';
+
+    const enqBtn = document.createElement('a');
+    enqBtn.className = 'fallback-counselling-btn';
+    enqBtn.href = window.starResolveUrl ? window.starResolveUrl('enquiry.html') : 'enquiry.html';
+    enqBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Get Free Counselling';
+
+    actions.appendChild(waBtn);
+    actions.appendChild(enqBtn);
+    wrap.appendChild(p);
+    wrap.appendChild(actions);
+    return wrap;
+  }
+
+  window.starSearchUI = {
+    buildResultLink,
+    buildFallbackBox
+  };
+
+  // --- HERO LIVE INSTANT SEARCH DROPDOWN ---
+  if (searchInputEl && heroResultsEl && heroSearchWrapper) {
+    let activeResultIdx = -1;
+    let currentTopResult = null;
+    let currentIsFallback = false;
+
+    const getHeroOptionItems = () => Array.from(heroResultsEl.querySelectorAll('.hero-result-item'));
+
+    const setActiveItem = (idx) => {
+      const items = getHeroOptionItems();
+      items.forEach((el, i) => {
+        const active = i === idx;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) el.scrollIntoView({ block: 'nearest' });
+      });
+      activeResultIdx = idx;
+    };
+
+    const closeHeroDropdown = () => {
+      heroResultsEl.hidden = true;
+      searchInputEl.setAttribute('aria-expanded', 'false');
+      activeResultIdx = -1;
+    };
+
+    const openHeroDropdown = () => {
+      renderHeroResults(searchInputEl.value);
+      heroResultsEl.hidden = false;
+      searchInputEl.setAttribute('aria-expanded', 'true');
+    };
+
+    function renderHeroResults(rawQuery) {
+      if (heroClearBtn) heroClearBtn.hidden = !String(rawQuery || '').trim();
+      heroResultsEl.innerHTML = '';
+      activeResultIdx = -1;
+
+      const trimmed = String(rawQuery || '').trim();
+      const searchEngine = window.starSmartSearch;
+
+      if (!trimmed) {
+        currentTopResult = null;
+        currentIsFallback = false;
+
+        const chipsSec = document.createElement('div');
+        chipsSec.className = 'hero-chips-section';
+        const chipsTitle = document.createElement('span');
+        chipsTitle.className = 'hero-chips-title';
+        chipsTitle.textContent = 'Popular Quick Picks';
+        const chipsRow = document.createElement('div');
+        chipsRow.className = 'hero-chips-row';
+
+        (window.STAR_SEARCH_CHIPS || []).forEach(chip => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hero-quick-chip';
+          btn.textContent = chip.label;
+          btn.addEventListener('click', () => {
+            searchInputEl.value = chip.query;
+            renderHeroResults(chip.query);
+            searchInputEl.focus();
+          });
+          chipsRow.appendChild(btn);
+        });
+
+        chipsSec.appendChild(chipsTitle);
+        chipsSec.appendChild(chipsRow);
+        heroResultsEl.appendChild(chipsSec);
+
+        if (searchEngine) {
+          const topLabel = document.createElement('span');
+          topLabel.className = 'hero-group-label';
+          topLabel.textContent = 'Featured Destinations & Universities';
+          heroResultsEl.appendChild(topLabel);
+          const { results } = searchEngine('', 'all');
+          results.slice(0, 5).forEach(item => {
+            heroResultsEl.appendChild(buildResultLink(item, '', 'hero-result-item'));
+          });
+        }
+        return;
       }
+
+      if (!searchEngine) return;
+      const { results, isFallback } = searchEngine(trimmed, 'all');
+      currentIsFallback = isFallback;
+      currentTopResult = !isFallback && results.length ? results[0] : null;
+
+      if (isFallback) {
+        heroResultsEl.appendChild(buildFallbackBox(trimmed, 'hero-fallback-banner'));
+        const recLabel = document.createElement('span');
+        recLabel.className = 'hero-group-label';
+        recLabel.textContent = 'Top Recommended Programs & Destinations';
+        heroResultsEl.appendChild(recLabel);
+        results.slice(0, 5).forEach(item => {
+          heroResultsEl.appendChild(buildResultLink(item, trimmed, 'hero-result-item'));
+        });
+      } else {
+        const grouped = new Map();
+        results.slice(0, 8).forEach(item => {
+          if (!grouped.has(item.category)) grouped.set(item.category, []);
+          grouped.get(item.category).push(item);
+        });
+
+        grouped.forEach((items, catName) => {
+          const groupLabel = document.createElement('span');
+          groupLabel.className = 'hero-group-label';
+          groupLabel.textContent = catName === 'Country' ? 'Destinations' : `${catName} Results`;
+          heroResultsEl.appendChild(groupLabel);
+          items.forEach(item => {
+            heroResultsEl.appendChild(buildResultLink(item, trimmed, 'hero-result-item'));
+          });
+        });
+      }
+
+      const footer = document.createElement('div');
+      footer.className = 'hero-results-footer';
+      const countSpan = document.createElement('span');
+      countSpan.style.fontSize = '12px';
+      countSpan.style.color = '#64748b';
+      countSpan.textContent = isFallback ? 'Need direct advice? Chat with us above' : `${results.length} matching page${results.length === 1 ? '' : 's'}`;
+
+      const fullSearchBtn = document.createElement('button');
+      fullSearchBtn.type = 'button';
+      fullSearchBtn.innerHTML = 'Open Full Search <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+      fullSearchBtn.addEventListener('click', () => {
+        closeHeroDropdown();
+        if (window.openGlobalSearchWithQuery) window.openGlobalSearchWithQuery(trimmed);
+      });
+
+      footer.appendChild(countSpan);
+      footer.appendChild(fullSearchBtn);
+      heroResultsEl.appendChild(footer);
+    }
+
+    searchInputEl.addEventListener('focus', () => {
+      typingPaused = true;
+      openHeroDropdown();
+    });
+
+    searchInputEl.addEventListener('blur', () => {
+      typingPaused = false;
+    });
+
+    searchInputEl.addEventListener('input', () => {
+      openHeroDropdown();
+    });
+
+    if (heroClearBtn) {
+      heroClearBtn.addEventListener('click', () => {
+        searchInputEl.value = '';
+        openHeroDropdown();
+        searchInputEl.focus();
+      });
+    }
+
+    searchInputEl.addEventListener('keydown', (e) => {
+      const items = getHeroOptionItems();
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (heroResultsEl.hidden) openHeroDropdown();
+        const nextItems = getHeroOptionItems();
+        if (nextItems.length) {
+          setActiveItem((activeResultIdx + 1) % nextItems.length);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (heroResultsEl.hidden) openHeroDropdown();
+        const nextItems = getHeroOptionItems();
+        if (nextItems.length) {
+          setActiveItem((activeResultIdx - 1 + nextItems.length) % nextItems.length);
+        }
+      } else if (e.key === 'Escape') {
+        if (!heroResultsEl.hidden) {
+          e.preventDefault();
+          closeHeroDropdown();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (activeResultIdx >= 0 && items[activeResultIdx]) {
+          window.location.href = items[activeResultIdx].href;
+          return;
+        }
+        const q = searchInputEl.value.trim();
+        if (!q) {
+          openHeroDropdown();
+          return;
+        }
+        if (currentTopResult && !currentIsFallback) {
+          window.location.href = currentTopResult.resolvedUrl;
+        } else if (window.openGlobalSearchWithQuery) {
+          closeHeroDropdown();
+          window.openGlobalSearchWithQuery(q);
+        }
+      }
+    });
+
+    if (heroSearchBtn) {
+      heroSearchBtn.addEventListener('click', () => {
+        const items = getHeroOptionItems();
+        if (!heroResultsEl.hidden && activeResultIdx >= 0 && items[activeResultIdx]) {
+          window.location.href = items[activeResultIdx].href;
+          return;
+        }
+        const q = searchInputEl.value.trim();
+        closeHeroDropdown();
+        if (window.openGlobalSearchWithQuery) {
+          window.openGlobalSearchWithQuery(q);
+        } else if (!q) {
+          openHeroDropdown();
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!heroSearchWrapper.contains(e.target)) {
+        closeHeroDropdown();
+      }
+    });
+  } else if (heroSearchBtn) {
+    heroSearchBtn.addEventListener('click', () => {
+      const q = searchInputEl ? searchInputEl.value.trim() : '';
+      if (window.openGlobalSearchWithQuery) window.openGlobalSearchWithQuery(q);
     });
   }
 
@@ -610,6 +927,18 @@ document.addEventListener('DOMContentLoaded', () => {
         whatsappCta.href = `https://wa.me/919850458236?text=${encodeURIComponent(waLines.join('\n'))}`;
       }
 
+      if (typeof window.submitStarLead === 'function') {
+        window.submitStarLead({
+          fullName: nameVal,
+          phone: phoneVal,
+          email: emailVal,
+          destination: destLabel,
+          message: msgVal,
+          sourcePage: 'Home Page',
+          formType: 'Homepage Lead Form'
+        });
+      }
+
       leadForm.hidden = true;
       if (confirmCard) confirmCard.hidden = false;
     });
@@ -631,29 +960,116 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// --- GLOBAL SEARCH MODAL INTERACTIVITY ---
+// --- GLOBAL SEARCH MODAL INTERACTIVITY (53-PAGE SMART INDEX) ---
 document.addEventListener('DOMContentLoaded', () => {
   const modalOverlay = document.getElementById('searchModalOverlay');
   const modalClose = document.getElementById('searchModalClose');
-  // Header me search button or icon search trigger
   const searchTriggers = document.querySelectorAll('.search-trigger-btn, .header-search-icon, #globalSearchTrigger');
 
   if (!modalOverlay) return;
 
-  // Open Modal
+  const modalBody = modalOverlay.querySelector('.search-modal-body');
+  let dynamicResultsContainer = document.getElementById('popupDynamicResults');
+  if (!dynamicResultsContainer && modalBody) {
+    dynamicResultsContainer = document.createElement('div');
+    dynamicResultsContainer.id = 'popupDynamicResults';
+    dynamicResultsContainer.className = 'popup-dynamic-results';
+    dynamicResultsContainer.hidden = true;
+    modalBody.prepend(dynamicResultsContainer);
+  }
+
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const defaultDestSection = modalOverlay.querySelector('.popup-section[data-section="destinations"]');
+  const defaultSplitRow = modalOverlay.querySelector('.popup-split-row');
+  const popupInputEl = document.getElementById('popupSearchInput');
+  const popupSearchBtn = modalOverlay.querySelector('.popup-search-btn');
+  let activeFilter = 'all';
+  let lastDirectTopUrl = null;
+
+  function setDefaultSectionsVisible(visible) {
+    if (defaultDestSection) defaultDestSection.style.display = visible ? '' : 'none';
+    if (defaultSplitRow) defaultSplitRow.style.display = visible ? '' : 'none';
+  }
+
+  function renderPopupSearchResults() {
+    const query = popupInputEl ? popupInputEl.value.trim() : '';
+    const hasEngine = typeof window.starSmartSearch === 'function' && window.starSearchUI;
+
+    if (!hasEngine) return;
+
+    if (!query && activeFilter === 'all') {
+      if (dynamicResultsContainer) {
+        dynamicResultsContainer.hidden = true;
+        dynamicResultsContainer.innerHTML = '';
+      }
+      setDefaultSectionsVisible(true);
+      lastDirectTopUrl = null;
+      return;
+    }
+
+    setDefaultSectionsVisible(false);
+    if (!dynamicResultsContainer) return;
+
+    dynamicResultsContainer.hidden = false;
+    dynamicResultsContainer.innerHTML = '';
+
+    const { results, isFallback } = window.starSmartSearch(query, activeFilter);
+    lastDirectTopUrl = !isFallback && results.length ? results[0].resolvedUrl : null;
+
+    if (isFallback && query) {
+      dynamicResultsContainer.appendChild(window.starSearchUI.buildFallbackBox(query, 'popup-fallback-box'));
+    }
+
+    const grouped = new Map();
+    results.slice(0, 18).forEach(item => {
+      if (!grouped.has(item.category)) grouped.set(item.category, []);
+      grouped.get(item.category).push(item);
+    });
+
+    grouped.forEach((items, catName) => {
+      const groupDiv = document.createElement('div');
+      groupDiv.className = 'popup-smart-group';
+
+      const head = document.createElement('div');
+      head.className = 'popup-section-head';
+      const h3 = document.createElement('h3');
+      h3.textContent = isFallback
+        ? `Recommended ${catName === 'Country' ? 'Destinations' : `${catName}s`}`
+        : `${catName === 'Country' ? 'Destinations' : `${catName}s`} (${items.length})`;
+      head.appendChild(h3);
+      groupDiv.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'popup-smart-grid';
+      items.forEach(item => {
+        grid.appendChild(window.starSearchUI.buildResultLink(item, query, 'popup-smart-card'));
+      });
+      groupDiv.appendChild(grid);
+      dynamicResultsContainer.appendChild(groupDiv);
+    });
+  }
+
+  function openModal(initialQuery) {
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (popupInputEl && typeof initialQuery === 'string') {
+      popupInputEl.value = initialQuery;
+    }
+    renderPopupSearchResults();
+    setTimeout(() => {
+      if (popupInputEl) popupInputEl.focus();
+    }, 180);
+  }
+
+  window.openGlobalSearchWithQuery = (query) => openModal(query || '');
+
   searchTriggers.forEach(trigger => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
-      modalOverlay.classList.add('open');
-      document.body.style.overflow = 'hidden'; // Prevent page background scroll
-      setTimeout(() => {
-        const input = document.getElementById('popupSearchInput');
-        if (input) input.focus();
-      }, 200);
+      openModal();
     });
   });
 
-  // Close Modal
   function closeModal() {
     modalOverlay.classList.remove('open');
     document.body.style.overflow = '';
@@ -661,12 +1077,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
 
-  // Close on Backdrop Click
   modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) closeModal();
   });
 
-  // Close on Escape Key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
       closeModal();
@@ -687,41 +1101,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Filter Pills Logic & Live Query Filter inside Search Modal
-  const filterPills = document.querySelectorAll('.filter-pill');
-  const sections = document.querySelectorAll('.popup-section');
-  const popupInputEl = document.getElementById('popupSearchInput');
-  const popupSearchBtn = modalOverlay.querySelector('.popup-search-btn');
-
   if (popupInputEl) {
-    popupInputEl.addEventListener('input', () => {
-      const q = popupInputEl.value.trim().toLowerCase();
-      modalOverlay.querySelectorAll('.popup-list-item, .dest-mini-card').forEach(el => {
-        const txt = el.textContent.toLowerCase();
-        el.style.display = (!q || txt.includes(q)) ? '' : 'none';
-      });
-    });
-
+    popupInputEl.addEventListener('input', renderPopupSearchResults);
     popupInputEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        const q = popupInputEl.value.trim().toLowerCase();
-        if (q.includes('course') || q.includes('mbbs') || q.includes('mba') || q.includes('computer') || q.includes('business')) {
-          window.location.href = 'courses.html';
-        } else {
-          window.location.href = 'universities.html';
+        renderPopupSearchResults();
+        if (lastDirectTopUrl) {
+          window.location.href = lastDirectTopUrl;
         }
       }
     });
   }
 
-  if (popupSearchBtn && popupInputEl) {
+  if (popupSearchBtn) {
     popupSearchBtn.addEventListener('click', () => {
-      const q = popupInputEl.value.trim().toLowerCase();
-      if (q.includes('course') || q.includes('mbbs') || q.includes('mba') || q.includes('computer') || q.includes('business')) {
-        window.location.href = 'courses.html';
-      } else {
-        window.location.href = 'universities.html';
+      renderPopupSearchResults();
+      if (lastDirectTopUrl) {
+        window.location.href = lastDirectTopUrl;
       }
     });
   }
@@ -730,17 +1127,8 @@ document.addEventListener('DOMContentLoaded', () => {
     pill.addEventListener('click', () => {
       filterPills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
-
-      const filter = pill.getAttribute('data-filter');
-
-      sections.forEach(sec => {
-        const secType = sec.getAttribute('data-section');
-        if (filter === 'all' || filter === secType) {
-          sec.style.display = 'block';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
+      activeFilter = pill.getAttribute('data-filter') || 'all';
+      renderPopupSearchResults();
     });
   });
 });

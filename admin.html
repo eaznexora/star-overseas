@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Leads Admin Portal | Star Overseas Education Consultants</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style/admin.css">
+</head>
+
+<body>
+
+    <!-- ================= LOGIN GATE ================= -->
+    <main class="login-shell" id="loginGate">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="login-logo-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Star Overseas CRM</h1>
+                    <p>Admissions &amp; Lead Desk</p>
+                </div>
+            </div>
+
+            <div class="login-intro">
+                <h2>Executive Sign In</h2>
+                <p>Enter the counsellor admin password to view live enquiries and export reports.</p>
+            </div>
+
+            <div class="adm-error-box" id="loginErrorBox" role="alert" hidden></div>
+
+            <form class="login-form" id="adminLoginForm">
+                <div>
+                    <label class="adm-field-label" for="adminPasswordInput">Admin Password</label>
+                    <div class="adm-input-wrap">
+                        <input type="password" id="adminPasswordInput" class="adm-input" placeholder="Enter admin password" autocomplete="current-password" required />
+                    </div>
+                </div>
+                <button type="submit" class="adm-btn-primary" id="loginSubmitBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    Unlock Dashboard
+                </button>
+            </form>
+
+            <div class="login-footer-link">
+                <a href="index.html">Return to staroverseaseducation.com</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= EXECUTIVE DASHBOARD ================= -->
+    <div id="dashboardApp" hidden>
+        <header class="adm-topbar">
+            <div class="adm-topbar-inner">
+                <div class="adm-brand-row">
+                    <div class="login-logo-mark" aria-hidden="true" style="width:38px;height:38px;border-radius:10px;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Star Overseas Lead Desk</h1>
+                    </div>
+                    <span class="adm-brand-badge">Live Atlas Sync</span>
+                </div>
+
+                <div class="adm-top-actions">
+                    <a href="index.html" class="adm-btn-secondary">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+                        </svg>
+                        View Site
+                    </a>
+                    <button type="button" class="adm-btn-secondary" id="refreshBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                        </svg>
+                        Refresh
+                    </button>
+                    <button type="button" class="adm-btn-export" id="exportCsvBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button type="button" class="adm-btn-secondary adm-btn-logout" id="logoutBtn">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="adm-main">
+            <!-- KPI Row (5 Summary Cards) -->
+            <section class="kpi-grid" aria-label="Lead summary metrics">
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Total Leads</span>
+                        <div class="kpi-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="kpiTotalLeads">0</div>
+                    <div class="kpi-sub">All-time enquiries</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Today's Leads</span>
+                        <div class="kpi-icon green" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="kpiTodayLeads">0</div>
+                    <div class="kpi-sub">Received today</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Last 7 Days</span>
+                        <div class="kpi-icon amber" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="kpi7DaysLeads">0</div>
+                    <div class="kpi-sub">Rolling weekly intake</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Converted Leads</span>
+                        <div class="kpi-icon green" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-value" id="kpiConvertedLeads">0</div>
+                    <div class="kpi-sub">Admissions confirmed</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Top Destination</span>
+                        <div class="kpi-icon purple" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="kpi-value kpi-text-val" id="kpiTopDestination">—</div>
+                    <div class="kpi-sub">Highest student demand</div>
+                </article>
+            </section>
+
+            <!-- Analytics Row -->
+            <section class="analytics-grid" aria-label="Lead breakdowns">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2>Leads by Destination</h2>
+                        <span>Top countries</span>
+                    </div>
+                    <div class="breakdown-list" id="destBreakdownList"></div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2>Leads by Page Source</h2>
+                        <span>Landing attribution</span>
+                    </div>
+                    <div class="breakdown-list" id="sourceBreakdownList"></div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h2>14-Day Lead Trend</h2>
+                        <span>Daily submissions</span>
+                    </div>
+                    <div class="trend-bars" id="dailyTrendBars" aria-label="14-day daily submissions chart"></div>
+                </div>
+            </section>
+
+            <!-- Leads Filter & Data Table -->
+            <section class="table-card" aria-label="Captured student enquiries">
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label for="filterSearch">Search Leads</label>
+                        <div class="search-control-wrap">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                            </svg>
+                            <input type="text" id="filterSearch" class="filter-control" placeholder="Search name, phone, email, university, source..." />
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterStatus">Status</label>
+                        <select id="filterStatus" class="filter-control">
+                            <option value="All">All Statuses</option>
+                            <option value="New">New</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Converted">Converted</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterDestination">Destination</label>
+                        <select id="filterDestination" class="filter-control">
+                            <option value="All">All Destinations</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterFromDate">From Date</label>
+                        <input type="date" id="filterFromDate" class="filter-control" />
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="filterToDate">To Date</label>
+                        <input type="date" id="filterToDate" class="filter-control" />
+                    </div>
+
+                    <div>
+                        <button type="button" class="adm-btn-secondary" id="resetFiltersBtn" style="height:40px;">Reset</button>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="leads-table">
+                        <thead>
+                            <tr>
+                                <th>Date / Time</th>
+                                <th>Student &amp; Contact</th>
+                                <th>Destination / University</th>
+                                <th>Source Page</th>
+                                <th>Message / Notes</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leadsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span class="table-count-text" id="tableCountText">Loading leads...</span>
+                    <div class="pagination-btns">
+                        <button type="button" class="page-btn" id="prevPageBtn" disabled>Previous</button>
+                        <button type="button" class="page-btn" id="nextPageBtn" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Counsellor Notes Modal -->
+    <div class="adm-modal-backdrop" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesLeadTitle" hidden>
+        <div class="adm-modal-card">
+            <h3 id="notesLeadTitle">Counsellor Notes</h3>
+            <textarea id="notesTextarea" placeholder="Add call notes, university preferences, NEET score, or follow-up date..."></textarea>
+            <div class="adm-modal-actions">
+                <button type="button" class="adm-btn-secondary" id="notesCancelBtn">Cancel</button>
+                <button type="button" class="adm-btn-primary" id="notesSaveBtn" style="height:38px;">Save Notes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js" defer></script>
+</body>
+
+</html>
