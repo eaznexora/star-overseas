@@ -31,7 +31,7 @@
         '.faq-item'
     ].join(',');
 
-    const COUNTER_SELECTORS = '.stat-box h2, .stat-pill strong';
+    const COUNTER_SELECTORS = '.stat-box h2, .stat-box .stat-number, .stat-pill strong';
 
     function isInsideHero(el) {
         return Boolean(

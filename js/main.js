@@ -134,9 +134,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const delayBetween = 2000;
 
   const searchInputEl = document.getElementById('dynamicSearchInput');
+  const heroSearchBtn = document.getElementById('heroSearchBtn');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function typeSearchEffect() {
     if (!searchInputEl) return;
+    if (reducedMotion) {
+      searchInputEl.setAttribute('placeholder', 'Search courses, universities, destinations...');
+      return;
+    }
+
+    if (document.hidden) {
+      setTimeout(typeSearchEffect, 1000);
+      return;
+    }
 
     const currentWord = searchWords[wordIndex];
 
@@ -164,6 +175,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   typeSearchEffect();
 
+  // Wire Hero Search Button & Enter key to Global Search Modal
+  function triggerHeroSearch() {
+    const query = searchInputEl ? searchInputEl.value.trim() : '';
+    const modalOverlay = document.getElementById('searchModalOverlay');
+    const popupInput = document.getElementById('popupSearchInput');
+
+    if (modalOverlay) {
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (popupInput) {
+        popupInput.value = query;
+        popupInput.dispatchEvent(new Event('input', { bubbles: true }));
+        setTimeout(() => popupInput.focus(), 180);
+      }
+    } else if (query) {
+      window.location.href = 'universities.html';
+    }
+  }
+
+  if (heroSearchBtn) {
+    heroSearchBtn.addEventListener('click', triggerHeroSearch);
+  }
+  if (searchInputEl) {
+    searchInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerHeroSearch();
+      }
+    });
+  }
+
   // --- 2. COUNTRY CAROUSEL (15 Seconds Rotation) ---
   const cards = document.querySelectorAll('.country-card');
   const dots = document.querySelectorAll('.dot');
@@ -188,6 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function startCarousel() {
     if (carouselTimer) clearInterval(carouselTimer);
     carouselTimer = setInterval(() => {
+      if (document.hidden) return;
       showSlide(currentCard + 1);
     }, 15000); // 15 Seconds
   }
@@ -245,8 +288,9 @@ document.addEventListener('DOMContentLoaded', () => {
     track.style.transform = `translateX(-${percentage}%)`;
   }
 
-  // Auto Rotation every 7 Seconds
+  // Auto Rotation every 7 Seconds (paused when tab hidden)
   setInterval(() => {
+    if (document.hidden) return;
     currentIndex = (currentIndex + 1) % totalPages;
     goToPage(currentIndex);
   }, 7000);
@@ -308,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function resetAutoRotate() {
     clearInterval(autoTimer);
     autoTimer = setInterval(() => {
+      if (document.hidden) return;
       currentIndex = (currentIndex + 1) % totalPages;
       goToPage(currentIndex);
     }, 7000);
@@ -344,86 +389,246 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// --- GALLERY 10-SECOND IMAGE CROSS-FADE ---
-document.addEventListener('DOMContentLoaded', () => {
-  const faders = document.querySelectorAll('.card-image-fader');
-
-  if (faders.length === 0) return;
-
-  setInterval(() => {
-    faders.forEach(fader => {
-      const images = fader.querySelectorAll('.gallery-img');
-      if (images.length < 2) return;
-
-      let activeIndex = 0;
-      images.forEach((img, idx) => {
-        if (img.classList.contains('active')) {
-          activeIndex = idx;
-        }
-      });
-
-      // Switch to next image
-      images[activeIndex].classList.remove('active');
-      const nextIndex = (activeIndex + 1) % images.length;
-      images[nextIndex].classList.add('active');
-    });
-  }, 10000); // 10 Seconds Interval
-});
-
-
-// --- FIXED CUSTOM DROPDOWN INTERACTIVITY ---
+// --- ACCESSIBLE CUSTOM DROPDOWN & HOMEPAGE LEAD FORM ---
 document.addEventListener('DOMContentLoaded', () => {
   const trigger = document.getElementById('customSelectTrigger');
   const menu = document.getElementById('customOptionsMenu');
   const hiddenInput = document.getElementById('destinationInput');
 
-  if (!trigger || !menu) return;
+  if (trigger && menu) {
+    const options = Array.from(menu.querySelectorAll('.option-item'));
+    let activeOptIndex = -1;
 
-  // Toggle Dropdown Menu
-  trigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = menu.classList.contains('open');
-
-    // Close any other open dropdowns first
-    document.querySelectorAll('.custom-options-menu').forEach(m => m.classList.remove('open'));
-    document.querySelectorAll('.custom-select-trigger').forEach(t => t.classList.remove('active-trigger'));
-
-    if (!isOpen) {
-      menu.classList.add('open');
-      trigger.classList.add('active-trigger');
-    }
-  });
-
-  // Handle Option Selection using Event Delegation
-  menu.addEventListener('click', (e) => {
-    const item = e.target.closest('.option-item');
-    if (!item) return;
-
-    const value = item.getAttribute('data-value');
-    const text = item.querySelector('span') ? item.querySelector('span').innerText : item.innerText;
-    const selectedSpan = trigger.querySelector('.selected-value');
-
-    if (selectedSpan) {
-      selectedSpan.innerText = text;
-      selectedSpan.style.color = '#1f2937';
-    }
-
-    if (hiddenInput) {
-      hiddenInput.value = value;
-    }
-
-    // Close menu after selection
-    menu.classList.remove('open');
-    trigger.classList.remove('active-trigger');
-  });
-
-  // Close when clicking anywhere outside
-  document.addEventListener('click', (e) => {
-    if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+    const closeDropdown = (restoreFocus) => {
       menu.classList.remove('open');
       trigger.classList.remove('active-trigger');
+      trigger.setAttribute('aria-expanded', 'false');
+      activeOptIndex = -1;
+      if (restoreFocus) trigger.focus();
+    };
+
+    const openDropdown = () => {
+      document.querySelectorAll('.custom-options-menu').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.custom-select-trigger').forEach(t => {
+        t.classList.remove('active-trigger');
+        t.setAttribute('aria-expanded', 'false');
+      });
+      menu.classList.add('open');
+      trigger.classList.add('active-trigger');
+      trigger.setAttribute('aria-expanded', 'true');
+      trigger.classList.remove('is-error');
+    };
+
+    const selectOption = (item) => {
+      if (!item) return;
+      const value = item.getAttribute('data-value') || '';
+      const text = item.querySelector('span') ? item.querySelector('span').innerText.trim() : item.innerText.trim();
+      const selectedSpan = trigger.querySelector('.selected-value');
+
+      if (selectedSpan) {
+        selectedSpan.innerText = text;
+        selectedSpan.style.color = '#1f2937';
+      }
+
+      if (hiddenInput) {
+        hiddenInput.value = value;
+      }
+
+      options.forEach(opt => opt.setAttribute('aria-selected', opt === item ? 'true' : 'false'));
+      closeDropdown(true);
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menu.classList.contains('open')) {
+        closeDropdown(false);
+      } else {
+        openDropdown();
+      }
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (menu.classList.contains('open')) closeDropdown(false);
+        else {
+          openDropdown();
+          if (options[0]) {
+            activeOptIndex = 0;
+            options[0].focus();
+          }
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!menu.classList.contains('open')) openDropdown();
+        activeOptIndex = Math.min(options.length - 1, activeOptIndex + 1);
+        if (options[activeOptIndex]) options[activeOptIndex].focus();
+      } else if (e.key === 'Escape' && menu.classList.contains('open')) {
+        e.preventDefault();
+        closeDropdown(true);
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeDropdown(true);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeOptIndex = (activeOptIndex + 1) % options.length;
+        if (options[activeOptIndex]) options[activeOptIndex].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeOptIndex = (activeOptIndex - 1 + options.length) % options.length;
+        if (options[activeOptIndex]) options[activeOptIndex].focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        const focused = document.activeElement;
+        if (focused && focused.classList.contains('option-item')) {
+          e.preventDefault();
+          selectOption(focused);
+        }
+      }
+    });
+
+    menu.addEventListener('click', (e) => {
+      const item = e.target.closest('.option-item');
+      if (item) selectOption(item);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+        closeDropdown(false);
+      }
+    });
+  }
+
+  // Homepage Lead Form Validation & Instant WhatsApp Confirmation
+  const leadForm = document.getElementById('homepageLeadForm');
+  if (leadForm) {
+    const nameInput = document.getElementById('leadName');
+    const phoneInput = document.getElementById('leadPhone');
+    const emailInput = document.getElementById('leadEmail');
+    const messageInput = document.getElementById('leadMessage');
+    const charCount = document.getElementById('leadCharCount');
+    const errorBanner = document.getElementById('leadFormError');
+    const confirmCard = document.getElementById('leadConfirmCard');
+    const confirmSummary = document.getElementById('leadConfirmSummary');
+    const whatsappCta = document.getElementById('leadWhatsappCta');
+    const resetBtn = document.getElementById('leadResetBtn');
+
+    if (messageInput && charCount) {
+      messageInput.addEventListener('input', () => {
+        charCount.textContent = `${messageInput.value.length}/300`;
+      });
     }
-  });
+
+    const clearFieldError = (el) => {
+      if (!el) return;
+      const box = el.closest('.input-box');
+      if (box) box.classList.remove('is-error');
+      el.classList.remove('is-error');
+      if (errorBanner) errorBanner.hidden = true;
+    };
+
+    [nameInput, phoneInput, emailInput].forEach(el => {
+      if (el) el.addEventListener('input', () => clearFieldError(el));
+    });
+
+    leadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      const phoneVal = phoneInput ? phoneInput.value.trim() : '';
+      const digitsOnly = phoneVal.replace(/\D/g, '');
+      const emailVal = emailInput ? emailInput.value.trim() : '';
+      const destCode = hiddenInput ? hiddenInput.value.trim() : '';
+      const destLabel = trigger && trigger.querySelector('.selected-value')
+        ? trigger.querySelector('.selected-value').innerText.trim()
+        : destCode;
+      const msgVal = messageInput ? messageInput.value.trim() : '';
+
+      const errors = [];
+      [nameInput, phoneInput, emailInput, trigger].forEach(el => {
+        if (!el) return;
+        const box = el.closest('.input-box');
+        if (box) box.classList.remove('is-error');
+        el.classList.remove('is-error');
+      });
+
+      if (nameVal.length < 2) {
+        errors.push('Please enter your full name.');
+        if (nameInput && nameInput.closest('.input-box')) nameInput.closest('.input-box').classList.add('is-error');
+      }
+      if (digitsOnly.length < 10) {
+        errors.push('Please enter a valid 10+ digit phone number.');
+        if (phoneInput && phoneInput.closest('.input-box')) phoneInput.closest('.input-box').classList.add('is-error');
+      }
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        errors.push('Please enter a valid email address.');
+        if (emailInput && emailInput.closest('.input-box')) emailInput.closest('.input-box').classList.add('is-error');
+      }
+      if (!destCode) {
+        errors.push('Please choose your preferred study destination.');
+        if (trigger) trigger.classList.add('is-error');
+      }
+
+      if (errors.length > 0) {
+        if (errorBanner) {
+          errorBanner.textContent = errors[0];
+          errorBanner.hidden = false;
+        }
+        return;
+      }
+
+      if (errorBanner) errorBanner.hidden = true;
+
+      if (confirmSummary) {
+        confirmSummary.innerHTML = '';
+        [
+          { icon: 'fa-user', text: nameVal },
+          { icon: 'fa-earth-americas', text: destLabel },
+          { icon: 'fa-phone', text: phoneVal }
+        ].forEach(pill => {
+          const span = document.createElement('span');
+          span.className = 'lead-confirm-pill';
+          const icon = document.createElement('i');
+          icon.className = `fa-solid ${pill.icon}`;
+          span.appendChild(icon);
+          span.appendChild(document.createTextNode(' ' + pill.text));
+          confirmSummary.appendChild(span);
+        });
+      }
+
+      const waLines = [
+        'Hello Star Overseas Education Consultants,',
+        `Name: ${nameVal}`,
+        `Phone: ${phoneVal}`,
+        `Preferred Destination: ${destLabel}`
+      ];
+      if (emailVal) waLines.push(`Email: ${emailVal}`);
+      if (msgVal) waLines.push(`Goals / Notes: ${msgVal}`);
+      if (whatsappCta) {
+        whatsappCta.href = `https://wa.me/919850458236?text=${encodeURIComponent(waLines.join('\n'))}`;
+      }
+
+      leadForm.hidden = true;
+      if (confirmCard) confirmCard.hidden = false;
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        leadForm.reset();
+        if (hiddenInput) hiddenInput.value = '';
+        if (trigger && trigger.querySelector('.selected-value')) {
+          const span = trigger.querySelector('.selected-value');
+          span.innerText = 'Preferred Destination';
+          span.style.color = '';
+        }
+        if (charCount) charCount.textContent = '0/300';
+        if (confirmCard) confirmCard.hidden = true;
+        leadForm.hidden = false;
+      });
+    }
+  }
 });
 
 // --- GLOBAL SEARCH MODAL INTERACTIVITY ---
@@ -482,9 +687,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Filter Pills Logic
+  // Filter Pills Logic & Live Query Filter inside Search Modal
   const filterPills = document.querySelectorAll('.filter-pill');
   const sections = document.querySelectorAll('.popup-section');
+  const popupInputEl = document.getElementById('popupSearchInput');
+  const popupSearchBtn = modalOverlay.querySelector('.popup-search-btn');
+
+  if (popupInputEl) {
+    popupInputEl.addEventListener('input', () => {
+      const q = popupInputEl.value.trim().toLowerCase();
+      modalOverlay.querySelectorAll('.popup-list-item, .dest-mini-card').forEach(el => {
+        const txt = el.textContent.toLowerCase();
+        el.style.display = (!q || txt.includes(q)) ? '' : 'none';
+      });
+    });
+
+    popupInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = popupInputEl.value.trim().toLowerCase();
+        if (q.includes('course') || q.includes('mbbs') || q.includes('mba') || q.includes('computer') || q.includes('business')) {
+          window.location.href = 'courses.html';
+        } else {
+          window.location.href = 'universities.html';
+        }
+      }
+    });
+  }
+
+  if (popupSearchBtn && popupInputEl) {
+    popupSearchBtn.addEventListener('click', () => {
+      const q = popupInputEl.value.trim().toLowerCase();
+      if (q.includes('course') || q.includes('mbbs') || q.includes('mba') || q.includes('computer') || q.includes('business')) {
+        window.location.href = 'courses.html';
+      } else {
+        window.location.href = 'universities.html';
+      }
+    });
+  }
 
   filterPills.forEach(pill => {
     pill.addEventListener('click', () => {
@@ -523,8 +763,9 @@ document.addEventListener('DOMContentLoaded', () => {
         footerTop = footer.getBoundingClientRect().top;
       }
 
-      // If at or above hero threshold or footer in view: always hide
-      if (scrollY <= getHeroThreshold() || footerTop <= window.innerHeight - 40) {
+      // If at or above hero threshold or footer in view: hide earlier on mobile so bottom bar never overlaps footer
+      const footerBuffer = window.innerWidth <= 768 ? 20 : 0;
+      if (scrollY <= getHeroThreshold() || footerTop <= window.innerHeight + footerBuffer) {
         floatingBar.classList.remove('show-bar');
       } else if (scrollY < lastScrollY - scrollDelta) {
         // Scrolling UP -> SHOW
@@ -736,6 +977,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const videoTitle = card.getAttribute('data-video-title') || 'Student Journey';
 
             if (videoSrc) {
+                modalVideo.removeAttribute('hidden');
                 modalVideo.src = videoSrc;
                 modalTitle.textContent = videoTitle;
                 videoModal.classList.add('active');
@@ -751,7 +993,9 @@ document.addEventListener('DOMContentLoaded', () => {
         videoModal.classList.remove('active');
         videoModal.setAttribute('aria-hidden', 'true');
         modalVideo.pause();
-        modalVideo.src = '';
+        modalVideo.removeAttribute('src');
+        modalVideo.load();
+        modalVideo.setAttribute('hidden', '');
         document.body.style.overflow = '';
     }
 
@@ -799,6 +1043,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentIdx = idx;
 
         const item = galleryItems[currentIdx];
+        lightboxImg.removeAttribute('hidden');
         lightboxImg.src = item.src;
         lightboxImg.alt = item.title;
         if (lightboxTitle) lightboxTitle.textContent = item.title;
@@ -817,6 +1062,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeLightbox() {
         lightboxModal.classList.remove('active');
         lightboxModal.setAttribute('aria-hidden', 'true');
+        lightboxImg.removeAttribute('src');
+        lightboxImg.setAttribute('hidden', '');
         document.body.style.overflow = '';
     }
 
