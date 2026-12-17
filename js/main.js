@@ -570,17 +570,19 @@ document.addEventListener('DOMContentLoaded', () => {
 // --- TESTIMONIALS 7-SECOND CAROUSEL ---
 document.addEventListener('DOMContentLoaded', () => {
   const track = document.getElementById('reviewsTrack');
+  const windowEl = track ? track.parentElement : null;
   const dotsContainer = document.getElementById('reviewsDots');
-  const cards = document.querySelectorAll('.review-card');
+  const cards = track ? track.querySelectorAll('.review-card') : [];
 
-  if (!track || cards.length === 0) return;
+  if (!track || !windowEl || cards.length === 0) return;
 
   let currentIndex = 0;
   let cardsPerPage = window.innerWidth <= 992 ? 1 : 3;
   let totalPages = Math.ceil(cards.length / cardsPerPage);
+  let autoTimer;
 
-  // Build Dots
   function buildDots() {
+    if (!dotsContainer) return;
     dotsContainer.innerHTML = '';
     cardsPerPage = window.innerWidth <= 992 ? 1 : 3;
     totalPages = Math.ceil(cards.length / cardsPerPage);
@@ -588,35 +590,50 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = 0; i < totalPages; i++) {
       const dot = document.createElement('span');
       dot.classList.add('dot');
-      if (i === 0) dot.classList.add('active');
-      dot.addEventListener('click', () => goToPage(i));
+      if (i === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        goToPage(i);
+        resetAutoRotate();
+      });
       dotsContainer.appendChild(dot);
     }
   }
 
   function goToPage(pageIndex) {
-    currentIndex = pageIndex;
-    const dots = dotsContainer.querySelectorAll('.dot');
-    dots.forEach(d => d.classList.remove('active'));
-    if (dots[pageIndex]) dots[pageIndex].classList.add('active');
+    currentIndex = Math.max(0, Math.min(pageIndex, totalPages - 1));
+    if (dotsContainer) {
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[currentIndex]) dots[currentIndex].classList.add('active');
+    }
 
-    // Slide distance
-    const percentage = pageIndex * 100;
-    track.style.transform = `translateX(-${percentage}%)`;
+    // Align target card with maxOffset clamp so the final slide fills cleanly with zero blank gaps
+    const targetCardIndex = Math.min(currentIndex * cardsPerPage, cards.length - 1);
+    const maxOffset = Math.max(0, track.scrollWidth - windowEl.clientWidth);
+    const offset = Math.min(cards[targetCardIndex].offsetLeft, maxOffset);
+    track.style.transform = `translateX(-${offset}px)`;
   }
 
-  // Auto Rotation every 7 Seconds (paused when tab hidden)
-  setInterval(() => {
-    if (document.hidden) return;
-    currentIndex = (currentIndex + 1) % totalPages;
-    goToPage(currentIndex);
-  }, 7000);
+  function resetAutoRotate() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      if (document.hidden) return;
+      currentIndex = (currentIndex + 1) % totalPages;
+      goToPage(currentIndex);
+    }, 7000);
+  }
 
   buildDots();
+  goToPage(0);
+  resetAutoRotate();
 
   window.addEventListener('resize', () => {
-    buildDots();
-    goToPage(0);
+    const nextCardsPerPage = window.innerWidth <= 992 ? 1 : 3;
+    if (nextCardsPerPage !== cardsPerPage) {
+      currentIndex = 0;
+      buildDots();
+    }
+    goToPage(currentIndex);
   });
 });
 
@@ -1206,7 +1223,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // --- GLOBAL LEGAL MODAL HANDLER ---
-window.openLegalModal = function(type) {
+window.openLegalModal = function (type) {
   let title = 'Star Overseas Legal Policy';
   let content = '';
 
@@ -1250,7 +1267,7 @@ window.openLegalModal = function(type) {
   document.body.style.overflow = 'hidden';
 };
 
-window.closeLegalModal = function() {
+window.closeLegalModal = function () {
   const modal = document.getElementById('starLegalModal');
   if (modal) {
     modal.classList.remove('open');
@@ -1337,134 +1354,134 @@ document.addEventListener('DOMContentLoaded', () => {
 // STAR OVERSEAS — VIDEO REELS MODAL & HOVER PREVIEW
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
-    const reelCards = document.querySelectorAll('.reel-card');
-    const videoModal = document.getElementById('videoPlayerModal');
-    const modalVideo = document.getElementById('modalVideoPlayer');
-    const modalTitle = document.getElementById('modalVideoTitle');
-    const modalCloseBtn = document.getElementById('videoModalCloseBtn');
-    const modalBackdrop = document.getElementById('videoModalBackdrop');
+  const reelCards = document.querySelectorAll('.reel-card');
+  const videoModal = document.getElementById('videoPlayerModal');
+  const modalVideo = document.getElementById('modalVideoPlayer');
+  const modalTitle = document.getElementById('modalVideoTitle');
+  const modalCloseBtn = document.getElementById('videoModalCloseBtn');
+  const modalBackdrop = document.getElementById('videoModalBackdrop');
 
-    if (!videoModal || !modalVideo) return;
+  if (!videoModal || !modalVideo) return;
 
-    // Hover to preview video quietly (muted)
-    reelCards.forEach(card => {
-        const video = card.querySelector('.reel-video');
-        if (video) {
-            card.addEventListener('mouseenter', () => {
-                video.play().catch(() => {});
-            });
-            card.addEventListener('mouseleave', () => {
-                video.pause();
-                video.currentTime = 0;
-            });
-        }
-
-        // Click to open in Full Video Modal with sound
-        card.addEventListener('click', () => {
-            const videoSrc = card.getAttribute('data-video-src');
-            const videoTitle = card.getAttribute('data-video-title') || 'Student Journey';
-
-            if (videoSrc) {
-                modalVideo.removeAttribute('hidden');
-                modalVideo.src = videoSrc;
-                modalTitle.textContent = videoTitle;
-                videoModal.classList.add('active');
-                videoModal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-
-                modalVideo.play().catch(() => {});
-            }
-        });
-    });
-
-    function closeVideoModal() {
-        videoModal.classList.remove('active');
-        videoModal.setAttribute('aria-hidden', 'true');
-        modalVideo.pause();
-        modalVideo.removeAttribute('src');
-        modalVideo.load();
-        modalVideo.setAttribute('hidden', '');
-        document.body.style.overflow = '';
+  // Hover to preview video quietly (muted)
+  reelCards.forEach(card => {
+    const video = card.querySelector('.reel-video');
+    if (video) {
+      card.addEventListener('mouseenter', () => {
+        video.play().catch(() => { });
+      });
+      card.addEventListener('mouseleave', () => {
+        video.pause();
+        video.currentTime = 0;
+      });
     }
 
-    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeVideoModal);
-    if (modalBackdrop) modalBackdrop.addEventListener('click', closeVideoModal);
+    // Click to open in Full Video Modal with sound
+    card.addEventListener('click', () => {
+      const videoSrc = card.getAttribute('data-video-src');
+      const videoTitle = card.getAttribute('data-video-title') || 'Student Journey';
 
-    window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && videoModal.classList.contains('active')) {
-            closeVideoModal();
-        }
+      if (videoSrc) {
+        modalVideo.removeAttribute('hidden');
+        modalVideo.src = videoSrc;
+        modalTitle.textContent = videoTitle;
+        videoModal.classList.add('active');
+        videoModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        modalVideo.play().catch(() => { });
+      }
     });
+  });
+
+  function closeVideoModal() {
+    videoModal.classList.remove('active');
+    videoModal.setAttribute('aria-hidden', 'true');
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+    modalVideo.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeVideoModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeVideoModal);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+      closeVideoModal();
+    }
+  });
 });
 
 // ==========================================================================
 // STAR OVERSEAS — GALLERY FULL-VIEW LIGHTBOX MODAL
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
-    const galleryCards = document.querySelectorAll('.gallery-card');
-    const lightboxModal = document.getElementById('galleryLightboxModal');
-    const lightboxImg = document.getElementById('lightboxImage');
-    const lightboxTitle = document.getElementById('lightboxTitle');
-    const lightboxCounter = document.getElementById('lightboxCounter');
-    const closeBtn = document.getElementById('lightboxCloseBtn');
-    const backdrop = document.getElementById('lightboxBackdrop');
-    const prevBtn = document.getElementById('lightboxPrevBtn');
-    const nextBtn = document.getElementById('lightboxNextBtn');
+  const galleryCards = document.querySelectorAll('.gallery-card');
+  const lightboxModal = document.getElementById('galleryLightboxModal');
+  const lightboxImg = document.getElementById('lightboxImage');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const closeBtn = document.getElementById('lightboxCloseBtn');
+  const backdrop = document.getElementById('lightboxBackdrop');
+  const prevBtn = document.getElementById('lightboxPrevBtn');
+  const nextBtn = document.getElementById('lightboxNextBtn');
 
-    if (!lightboxModal || !lightboxImg || galleryCards.length === 0) return;
+  if (!lightboxModal || !lightboxImg || galleryCards.length === 0) return;
 
-    // Collect gallery items data
-    const galleryItems = [];
-    galleryCards.forEach(card => {
-        const src = card.getAttribute('data-gallery-src') || (card.querySelector('img') ? card.querySelector('img').src : '');
-        const title = card.getAttribute('data-gallery-title') || (card.querySelector('img') ? card.querySelector('img').alt : '');
-        if (src) {
-            galleryItems.push({ src, title });
-        }
-    });
-
-    let currentIdx = 0;
-
-    function showItem(idx) {
-        if (idx < 0) idx = galleryItems.length - 1;
-        if (idx >= galleryItems.length) idx = 0;
-        currentIdx = idx;
-
-        const item = galleryItems[currentIdx];
-        lightboxImg.removeAttribute('hidden');
-        lightboxImg.src = item.src;
-        lightboxImg.alt = item.title;
-        if (lightboxTitle) lightboxTitle.textContent = item.title;
-        if (lightboxCounter) lightboxCounter.textContent = `${currentIdx + 1} / ${galleryItems.length}`;
+  // Collect gallery items data
+  const galleryItems = [];
+  galleryCards.forEach(card => {
+    const src = card.getAttribute('data-gallery-src') || (card.querySelector('img') ? card.querySelector('img').src : '');
+    const title = card.getAttribute('data-gallery-title') || (card.querySelector('img') ? card.querySelector('img').alt : '');
+    if (src) {
+      galleryItems.push({ src, title });
     }
+  });
 
-    galleryCards.forEach((card, idx) => {
-        card.addEventListener('click', () => {
-            showItem(idx);
-            lightboxModal.classList.add('active');
-            lightboxModal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        });
+  let currentIdx = 0;
+
+  function showItem(idx) {
+    if (idx < 0) idx = galleryItems.length - 1;
+    if (idx >= galleryItems.length) idx = 0;
+    currentIdx = idx;
+
+    const item = galleryItems[currentIdx];
+    lightboxImg.removeAttribute('hidden');
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    if (lightboxTitle) lightboxTitle.textContent = item.title;
+    if (lightboxCounter) lightboxCounter.textContent = `${currentIdx + 1} / ${galleryItems.length}`;
+  }
+
+  galleryCards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      showItem(idx);
+      lightboxModal.classList.add('active');
+      lightboxModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     });
+  });
 
-    function closeLightbox() {
-        lightboxModal.classList.remove('active');
-        lightboxModal.setAttribute('aria-hidden', 'true');
-        lightboxImg.removeAttribute('src');
-        lightboxImg.setAttribute('hidden', '');
-        document.body.style.overflow = '';
-    }
+  function closeLightbox() {
+    lightboxModal.classList.remove('active');
+    lightboxModal.setAttribute('aria-hidden', 'true');
+    lightboxImg.removeAttribute('src');
+    lightboxImg.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
 
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-    if (backdrop) backdrop.addEventListener('click', closeLightbox);
-    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showItem(currentIdx - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showItem(currentIdx + 1); });
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (backdrop) backdrop.addEventListener('click', closeLightbox);
+  if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showItem(currentIdx - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showItem(currentIdx + 1); });
 
-    // Keyboard navigation
-    window.addEventListener('keydown', (e) => {
-        if (!lightboxModal.classList.contains('active')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') showItem(currentIdx - 1);
-        if (e.key === 'ArrowRight') showItem(currentIdx + 1);
-    });
+  // Keyboard navigation
+  window.addEventListener('keydown', (e) => {
+    if (!lightboxModal.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showItem(currentIdx - 1);
+    if (e.key === 'ArrowRight') showItem(currentIdx + 1);
+  });
 });

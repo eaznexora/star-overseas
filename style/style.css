@@ -1350,6 +1350,7 @@
 .reviews-dots {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 10px;
 }
