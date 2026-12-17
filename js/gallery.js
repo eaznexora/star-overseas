@@ -5,6 +5,20 @@
     'use strict';
 
     const MEDIA_ITEMS = [
+        // ── Featured Honor & Felicitation Milestone ──
+        {
+            id: 'felicitation-aziz-shaikh-ias-haj-house',
+            type: 'photo',
+            src: 'new-image-1.jpeg',
+            title: 'Felicitation of Honourable Mr. Aziz Shaikh (IAS) at Haj House, Mumbai',
+            alt: 'Felicitation of Honourable Mr Aziz Shaikh Saheb IAS by Shakeel Sir, Farukh Khatik Sir and Dr Sadique Patel at Haj House Mumbai',
+            badge: 'Events & Office',
+            category: 'events',
+            bento: 'tall',
+            objectPosition: 'center 22%',
+            caption: 'Honourable Mr Aziz Shaikh Saheb (IAS Officer) is felicitated by Shakeel Sir (CEO, Star Overseas Education), Farukh Khatik Sir & Honourable Dr. Sadique Patel (Dean, JJ Medical College Mumbai) at Haj House, Mumbai.'
+        },
+
         // ── Featured Additions from asset/gallery-asset/ ──
         {
             id: 'arrival-manas-airport-1',
@@ -362,9 +376,10 @@
             const img = document.createElement('img');
             img.className = 'gl-media';
             img.src = item.src;
-            img.alt = item.title;
+            img.alt = item.alt || item.title;
             img.loading = 'lazy';
             img.decoding = 'async';
+            img.style.objectPosition = item.objectPosition || 'center 22%';
             mediaWrap.appendChild(img);
         } else {
             const vid = document.createElement('video');
@@ -513,7 +528,7 @@
         } else {
             lightboxImg.hidden = false;
             lightboxImg.src = item.src;
-            lightboxImg.alt = item.title;
+            lightboxImg.alt = item.alt || item.title;
         }
 
         if (lightboxBadge) lightboxBadge.textContent = item.badge;
