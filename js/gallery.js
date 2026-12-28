@@ -14,7 +14,9 @@
             alt: 'Felicitation of Honourable Mr Aziz Shaikh Saheb IAS by Shakeel Sir, Farukh Khatik Sir and Dr Sadique Patel at Haj House Mumbai',
             badge: 'Events & Office',
             category: 'events',
+            band: 'navy',
             bento: 'tall',
+            portrait: true,
             objectPosition: 'center 22%',
             caption: 'Honourable Mr Aziz Shaikh Saheb (IAS Officer) is felicitated by Shakeel Sir (CEO, Star Overseas Education), Farukh Khatik Sir & Honourable Dr. Sadique Patel (Dean, JJ Medical College Mumbai) at Haj House, Mumbai.'
         },
@@ -27,6 +29,7 @@
             title: 'Student Arrival Welcome at Manas International Airport',
             badge: 'Kyrgyzstan Arrival',
             category: 'batches',
+            band: 'blue',
             bento: 'wide',
             caption: 'Director Shakeel Sir personally welcoming newly landed Indian MBBS students at Manas International Airport, Bishkek.'
         },
@@ -38,6 +41,7 @@
             title: 'Indian MBBS Student Review at South Kazakhstan Medical Academy',
             badge: 'Kazakhstan Campus',
             category: 'campus',
+            band: 'teal',
             bento: 'tall',
             caption: 'Candid academic and campus walkthrough shared by an Indian MBBS student outside South Kazakhstan Medical Academy (SKMA), Shymkent.'
         },
@@ -48,6 +52,7 @@
             title: 'Star Overseas Kurla Corporate Office Showcase',
             badge: 'Mumbai Office',
             category: 'events',
+            band: 'charcoal',
             bento: 'wide',
             caption: 'Festive celebration at Star Overseas / SOE Consultants Corporate Office (UGB 49, Phoenix Paragon Plaza, Kurla West, Mumbai).'
         },
@@ -59,6 +64,7 @@
             title: 'On-Ground Student Welfare Check-In Abroad',
             badge: 'Student Welfare',
             category: 'batches',
+            band: 'navy',
             bento: 'tall',
             caption: 'Director Shakeel Sir meeting an Indian female MBBS student right outside her university hostel to review academics and accommodation.'
         },
@@ -69,6 +75,7 @@
             title: 'Cultural Orientation Tour at Bishkek Central Mosque',
             badge: 'Student Life',
             category: 'batches',
+            band: 'steel',
             bento: '',
             caption: 'Director Shakeel Sir guiding first-year Indian medical students during their cultural orientation walk in Bishkek, Kyrgyzstan.'
         },
@@ -79,6 +86,7 @@
             title: 'Safe Airport Reception & Batch Transfer',
             badge: 'Travel Support',
             category: 'batches',
+            band: 'teal',
             bento: '',
             caption: 'Direct airport pickup, SIM card setup, and hostel transfer support for Indian students arriving in Kyrgyzstan.'
         },
@@ -91,6 +99,7 @@
             title: 'Director Shakeel Sir at Bukhara State Medical Institute',
             badge: 'University Delegation',
             category: 'campus',
+            band: 'blue',
             bento: 'wide',
             caption: 'Official international partnership delegation at Bukhara State Medical Institute, Uzbekistan.'
         },
@@ -101,6 +110,7 @@
             title: 'Campus Inspection & Hospital Delegation Visit',
             badge: 'Uzbekistan Visit',
             category: 'campus',
+            band: 'charcoal',
             bento: '',
             caption: 'Inspecting affiliated teaching hospitals, laboratories, and student hostels to ensure high clinical standards.'
         },
@@ -111,6 +121,7 @@
             title: 'Prestigious Felicitation Ceremony by Mr. Aaka',
             badge: 'Honor & Recognition',
             category: 'events',
+            band: 'navy',
             bento: '',
             caption: 'Honoring Star Overseas leadership for transparent admissions and student welfare across overseas medical universities.'
         },
@@ -121,6 +132,7 @@
             title: 'Star Overseas Leadership & Counseling Strategy',
             badge: 'Leadership Meeting',
             category: 'events',
+            band: 'blue',
             bento: '',
             caption: 'Senior leadership reviewing admissions checklists, NMC/WHO university compliance, and personalized counseling workflows.'
         },
@@ -131,6 +143,7 @@
             title: 'Star Overseas Indian Medical Students in Georgia',
             badge: 'Student Batch',
             category: 'batches',
+            band: 'steel',
             bento: 'wide',
             caption: 'Smiling cohort of Indian MBBS scholars flourishing across accredited medical campuses in Tbilisi, Georgia.'
         },
@@ -141,6 +154,7 @@
             title: 'Russian Federal Medical University Tour',
             badge: 'Russia Campus',
             category: 'campus',
+            band: 'teal',
             bento: '',
             caption: 'Campus visit showcasing lecture halls, simulation centers, and Indian student dormitories in Russia.'
         },
@@ -151,6 +165,7 @@
             title: 'University of Cyberjaya Malaysia Global Partnership',
             badge: 'International Tie-up',
             category: 'campus',
+            band: 'blue',
             bento: '',
             caption: 'Formalizing global academic exchange and student support avenues with University of Cyberjaya.'
         },
@@ -161,6 +176,7 @@
             title: 'RMC Aviation Academy Delegation Visit',
             badge: 'Aviation Training',
             category: 'events',
+            band: 'charcoal',
             bento: '',
             caption: 'Expanding specialized pilot and commercial aviation pathway programs alongside international partner academies.'
         },
@@ -174,6 +190,7 @@
             title: 'Medical Campus & Student Life Abroad',
             badge: 'Campus Life',
             category: 'campus',
+            band: 'steel',
             bento: '',
             caption: 'Daily student life, international classrooms, and supportive peer community abroad.'
         },
@@ -185,6 +202,7 @@
             title: 'Director Shakeel Sir Advising MBBS Aspirants',
             badge: 'Director Message',
             category: 'events',
+            band: 'navy',
             bento: '',
             caption: 'Key guidance from Founder & Managing Director Shakeel Sir on selecting recognized NMC-compliant universities.'
         },
@@ -196,6 +214,7 @@
             title: 'Life & Clinical Rotations for Indian Students',
             badge: 'Student Experience',
             category: 'batches',
+            band: 'teal',
             bento: '',
             caption: 'Practical ward exposure and supervised clinical training for international MBBS cohorts.'
         },
@@ -207,6 +226,7 @@
             title: 'Seamless Visa Stamping & Airport Reception',
             badge: 'Visa Success',
             category: 'batches',
+            band: 'charcoal',
             bento: '',
             caption: 'From transparent documentation in Mumbai to smooth airport reception and hostel check-in.'
         },
@@ -218,6 +238,7 @@
             title: 'On-Campus Hostels & Indian Food Mess',
             badge: 'Hostel Tour',
             category: 'batches',
+            band: 'steel',
             bento: '',
             caption: 'Safe, heated student accommodations and hygienic Indian dining halls on campus.'
         },
@@ -229,6 +250,7 @@
             title: 'Overseas Medical Classrooms & Anatomy Labs',
             badge: 'Academic Labs',
             category: 'campus',
+            band: 'navy',
             bento: '',
             caption: 'Modern digital anatomy tables, smart lecture theatres, and simulation training labs.'
         },
@@ -240,6 +262,7 @@
             title: 'Personalized 1-on-1 MBBS Counseling Session',
             badge: 'Counseling',
             category: 'events',
+            band: 'charcoal',
             bento: '',
             caption: 'Transparent budget planning, NEET scorecard review, and university comparison sessions.'
         },
@@ -251,6 +274,7 @@
             title: 'Preparing for NExT, USMLE & Global Licensing',
             badge: 'Global Career',
             category: 'campus',
+            band: 'teal',
             bento: '',
             caption: 'Academic roadmap and licensing exam readiness built into our partner university programs.'
         }
@@ -284,14 +308,15 @@
     const lightboxClose = document.getElementById('glLightboxClose');
     const lightboxPrev = document.getElementById('glLightboxPrev');
     const lightboxNext = document.getElementById('glLightboxNext');
-    const lightboxPrevMobile = document.getElementById('glLightboxPrevMobile');
-    const lightboxNextMobile = document.getElementById('glLightboxNextMobile');
     const lightboxImg = document.getElementById('glLightboxImg');
     const lightboxVideo = document.getElementById('glLightboxVideo');
+    const lightboxType = document.getElementById('glLightboxType');
     const lightboxBadge = document.getElementById('glLightboxBadge');
     const lightboxCounter = document.getElementById('glLightboxCounter');
     const lightboxTitle = document.getElementById('glLightboxTitle');
     const lightboxCaption = document.getElementById('glLightboxCaption');
+    const lightboxMetaNote = document.getElementById('glLightboxMetaNote');
+    const lightboxFullLink = document.getElementById('glLightboxFullLink');
     const lightboxStage = document.getElementById('glLightboxStage');
 
     function matchesFilter(item, filterKey) {
@@ -360,9 +385,13 @@
     }
 
     function createGalleryCard(item, indexInVisible) {
+        const band = item.band || (item.type === 'video' ? 'steel' : 'navy');
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'gl-card';
+        card.className = 'gl-card gl-card--band-' + band;
+        if (item.portrait) {
+            card.classList.add('gl-card--portrait');
+        }
         if (activeFilter === 'all' && item.bento) {
             card.classList.add('gl-card--' + item.bento);
         }
@@ -381,6 +410,13 @@
             img.decoding = 'async';
             img.style.objectPosition = item.objectPosition || 'center 22%';
             mediaWrap.appendChild(img);
+
+            // Minimal hover-only expand affordance (zero overlay on photos by default)
+            const hoverIcon = document.createElement('span');
+            hoverIcon.className = 'gl-photo-hover-icon';
+            hoverIcon.setAttribute('aria-hidden', 'true');
+            hoverIcon.innerHTML = '<i class="fa-solid fa-expand"></i>';
+            mediaWrap.appendChild(hoverIcon);
         } else {
             const vid = document.createElement('video');
             vid.className = 'gl-media';
@@ -399,6 +435,7 @@
             }, { once: true });
             mediaWrap.appendChild(vid);
 
+            // Single clean centered play button + compact top-right duration pill
             const playBtn = document.createElement('span');
             playBtn.className = 'gl-play-overlay';
             playBtn.setAttribute('aria-hidden', 'true');
@@ -406,6 +443,14 @@
             playIcon.className = 'fa-solid fa-play';
             playBtn.appendChild(playIcon);
             mediaWrap.appendChild(playBtn);
+
+            if (item.duration) {
+                const durationPill = document.createElement('span');
+                durationPill.className = 'gl-duration-pill';
+                durationPill.setAttribute('aria-label', 'Video duration ' + item.duration);
+                durationPill.textContent = item.duration;
+                mediaWrap.appendChild(durationPill);
+            }
 
             // Desktop pointer hover preview only
             const canHover = window.matchMedia('(hover: hover)').matches &&
@@ -422,57 +467,47 @@
             }
         }
 
-        // Top badges row
-        const topBadges = document.createElement('div');
-        topBadges.className = 'gl-top-badges';
+        // Dedicated bottom caption band (unobstructed photo above, clean editorial band below)
+        const captionBand = document.createElement('div');
+        captionBand.className = 'gl-caption-band gl-caption-band--' + band;
 
-        const catPill = document.createElement('span');
-        catPill.className = 'gl-cat-pill';
-        const catIcon = document.createElement('i');
-        catIcon.className = item.type === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-camera';
-        catPill.appendChild(catIcon);
-        catPill.appendChild(document.createTextNode(' ' + item.badge));
-
-        const typePill = document.createElement('span');
-        typePill.className = 'gl-type-pill';
+        const tagEl = document.createElement('span');
+        tagEl.className = 'gl-cap-tag';
         if (item.type === 'video') {
-            typePill.innerHTML = '<i class="fa-solid fa-play"></i> ' + (item.duration || 'Video');
+            tagEl.innerHTML = '<i class="fa-solid fa-video" aria-hidden="true"></i> Video &middot; ';
+            tagEl.appendChild(document.createTextNode(item.badge));
+        } else if (band === 'navy') {
+            tagEl.innerHTML = '<i class="fa-solid fa-award" aria-hidden="true"></i> ';
+            tagEl.appendChild(document.createTextNode(item.badge));
+        } else if (band === 'blue') {
+            tagEl.innerHTML = '<i class="fa-solid fa-location-dot" aria-hidden="true"></i> ';
+            tagEl.appendChild(document.createTextNode(item.badge));
         } else {
-            typePill.innerHTML = '<i class="fa-solid fa-expand"></i> Photo';
+            tagEl.textContent = item.badge;
         }
-
-        topBadges.appendChild(catPill);
-        topBadges.appendChild(typePill);
-        mediaWrap.appendChild(topBadges);
-
-        // Bottom caption overlay
-        const overlay = document.createElement('div');
-        overlay.className = 'gl-card-overlay';
+        captionBand.appendChild(tagEl);
 
         const titleEl = document.createElement('h3');
-        titleEl.className = 'gl-card-title';
+        titleEl.className = 'gl-cap-title';
         titleEl.textContent = item.title;
+        captionBand.appendChild(titleEl);
 
-        const footerRow = document.createElement('div');
-        footerRow.className = 'gl-card-footer-row';
-
-        const subEl = document.createElement('span');
-        subEl.className = 'gl-card-sub';
-        subEl.textContent = item.caption;
-
-        const viewChip = document.createElement('span');
-        viewChip.className = 'gl-view-chip';
-        viewChip.innerHTML = item.type === 'video'
-            ? '<i class="fa-solid fa-play"></i> Watch'
-            : '<i class="fa-solid fa-magnifying-glass-plus"></i> Full View';
-
-        footerRow.appendChild(subEl);
-        footerRow.appendChild(viewChip);
-        overlay.appendChild(titleEl);
-        overlay.appendChild(footerRow);
-        mediaWrap.appendChild(overlay);
+        if (item.type === 'photo' && band === 'navy') {
+            // Distinguished multi-line caption readable without truncation
+            const subEl = document.createElement('p');
+            subEl.className = 'gl-cap-text gl-cap-text--full';
+            subEl.textContent = item.caption;
+            captionBand.appendChild(subEl);
+        } else {
+            // Clean 1-line light editorial subtitle on rich brand bands
+            const subEl = document.createElement('p');
+            subEl.className = 'gl-cap-text gl-cap-text--single';
+            subEl.textContent = item.caption;
+            captionBand.appendChild(subEl);
+        }
 
         card.appendChild(mediaWrap);
+        card.appendChild(captionBand);
 
         card.addEventListener('click', () => {
             openLightbox(indexInVisible, card);
@@ -525,10 +560,32 @@
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch(() => {});
             }
+            if (lightboxType) {
+                lightboxType.innerHTML = '<i class="fa-solid fa-video" aria-hidden="true"></i> Video';
+            }
+            if (lightboxFullLink) {
+                lightboxFullLink.hidden = true;
+                lightboxFullLink.removeAttribute('href');
+            }
+            if (lightboxMetaNote) {
+                lightboxMetaNote.hidden = false;
+                lightboxMetaNote.textContent = (item.duration ? 'Duration: ' + item.duration + ' · ' : '') + 'Official Star Overseas Video Reel';
+            }
         } else {
             lightboxImg.hidden = false;
             lightboxImg.src = item.src;
             lightboxImg.alt = item.alt || item.title;
+            if (lightboxType) {
+                lightboxType.innerHTML = '<i class="fa-solid fa-camera" aria-hidden="true"></i> Photo';
+            }
+            if (lightboxFullLink) {
+                lightboxFullLink.hidden = false;
+                lightboxFullLink.href = item.src;
+            }
+            if (lightboxMetaNote) {
+                lightboxMetaNote.hidden = true;
+                lightboxMetaNote.textContent = '';
+            }
         }
 
         if (lightboxBadge) lightboxBadge.textContent = item.badge;
@@ -571,8 +628,6 @@
         if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
         if (lightboxPrev) lightboxPrev.addEventListener('click', () => stepSlide(-1));
         if (lightboxNext) lightboxNext.addEventListener('click', () => stepSlide(1));
-        if (lightboxPrevMobile) lightboxPrevMobile.addEventListener('click', () => stepSlide(-1));
-        if (lightboxNextMobile) lightboxNextMobile.addEventListener('click', () => stepSlide(1));
 
         document.addEventListener('keydown', (e) => {
             if (!lightboxEl || !lightboxEl.classList.contains('is-open')) return;

@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="sections/header.css">
     <link rel="stylesheet" href="sections/footer.css">
     <link rel="stylesheet" href="style/style.css">
-    <link rel="stylesheet" href="style/gallery.css">
+    <link rel="stylesheet" href="style/gallery.css?v=20261229c">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style/motion.css">
 </head>
@@ -513,18 +513,13 @@
     <div class="gl-lightbox" id="glLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="glLightboxTitle">
         <div class="gl-lightbox-backdrop" id="glLightboxBackdrop"></div>
         <div class="gl-lightbox-shell">
-            <div class="gl-lightbox-topbar">
-                <div class="gl-lightbox-meta">
-                    <span class="gl-lb-badge" id="glLightboxBadge">Category</span>
-                    <span class="gl-lb-counter" id="glLightboxCounter">1 / 22</span>
-                </div>
-                <button class="gl-lb-close" id="glLightboxClose" type="button" aria-label="Close lightbox">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+            <button class="gl-lb-close" id="glLightboxClose" type="button" aria-label="Close lightbox">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-            <div class="gl-lightbox-stage-row">
-                <button class="gl-lb-nav" id="glLightboxPrev" type="button" aria-label="Previous item">
+            <!-- Left / Top: Dark Editorial Media Stage -->
+            <div class="gl-lb-media-pane">
+                <button class="gl-lb-nav gl-lb-nav--prev" id="glLightboxPrev" type="button" aria-label="Previous item">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
 
@@ -533,27 +528,40 @@
                     <video id="glLightboxVideo" class="gl-lb-media" controls playsinline hidden></video>
                 </div>
 
-                <button class="gl-lb-nav" id="glLightboxNext" type="button" aria-label="Next item">
+                <button class="gl-lb-nav gl-lb-nav--next" id="glLightboxNext" type="button" aria-label="Next item">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
             </div>
 
-            <div class="gl-lb-mobile-nav">
-                <button class="gl-lb-nav" id="glLightboxPrevMobile" type="button" aria-label="Previous item">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <span class="gl-lb-swipe-hint">Swipe or tap arrows</span>
-                <button class="gl-lb-nav" id="glLightboxNextMobile" type="button" aria-label="Next item">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
+            <!-- Right / Bottom: Crisp White Editorial Info Panel -->
+            <aside class="gl-lb-info-pane">
+                <div class="gl-lb-panel-body">
+                    <div class="gl-lb-panel-top">
+                        <span class="gl-lb-type-pill" id="glLightboxType">
+                            <i class="fa-solid fa-camera" aria-hidden="true"></i> Photo
+                        </span>
+                        <span class="gl-lb-badge" id="glLightboxBadge">Events &amp; Office</span>
+                        <span class="gl-lb-counter" id="glLightboxCounter">1 / 23</span>
+                    </div>
 
-            <div class="gl-lightbox-caption">
-                <div>
-                    <h3 id="glLightboxTitle">Title</h3>
-                    <p id="glLightboxCaption">Caption</p>
+                    <h3 class="gl-lb-title" id="glLightboxTitle">Title</h3>
+                    <p class="gl-lb-caption" id="glLightboxCaption">Caption</p>
                 </div>
-            </div>
+
+                <div class="gl-lb-panel-footer">
+                    <p class="gl-lb-meta-note" id="glLightboxMetaNote" hidden></p>
+                    <div class="gl-lb-actions">
+                        <a class="gl-lb-action-secondary" id="glLightboxFullLink" href="#" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            <span>Download / Open Full Size</span>
+                        </a>
+                        <a class="gl-lb-action-primary" href="enquiry.html">
+                            <span>Enquire About This Program</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </aside>
         </div>
     </div>
 
@@ -562,7 +570,7 @@
     <script src="js/main.js"></script>
     <script src="js/custom-select.js"></script>
     <script src="js/motion.js"></script>
-    <script src="js/gallery.js?v=20261217"></script>
+    <script src="js/gallery.js?v=20261229c"></script>
 </body>
 
 </html>
